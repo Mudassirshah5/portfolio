@@ -31,4 +31,21 @@
     <priority>0.9</priority>
   </url>
   
+      <!-- BEGIN PUBLIC: detail-urls -->
+  <url><loc>https://mudassirshah5.github.io/portfolio/work/project-1791294824950.html</loc></url>
+  <url><loc>https://mudassirshah5.github.io/portfolio/work/project-1791289391125.html</loc></url>
+  <url><loc>https://mudassirshah5.github.io/portfolio/work/project-1791287972675.html</loc></url>
+  <url><loc>https://mudassirshah5.github.io/portfolio/work/proj-2.html</loc></url>
+  <url><loc>https://mudassirshah5.github.io/portfolio/work/proj-3.html</loc></url>
+  <url><loc>https://mudassirshah5.github.io/portfolio/work/proj-4.html</loc></url>
+  <url><loc>https://mudassirshah5.github.io/portfolio/work/proj-5.html</loc></url>
+  <url><loc>https://mudassirshah5.github.io/portfolio/work/proj-6.html</loc></url>
+  <url><loc>https://mudassirshah5.github.io/portfolio/work/proj-7.html</loc></url>
+  <url><loc>https://mudassirshah5.github.io/portfolio/work/proj-8.html</loc></url>
+  <url><loc>https://mudassirshah5.github.io/portfolio/work/proj-9.html</loc></url>
+  <url><loc>https://mudassirshah5.github.io/portfolio/work/proj-10.html</loc></url>
+  <url><loc>https://mudassirshah5.github.io/portfolio/articles/blog-1.html</loc></url>
+  <url><loc>https://mudassirshah5.github.io/portfolio/articles/blog-2.html</loc></url>
+  <url><loc>https://mudassirshah5.github.io/portfolio/articles/blog-3.html</loc></url>
+      <!-- END PUBLIC: detail-urls -->
 </urlset>

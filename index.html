@@ -178,7 +178,26 @@
     
     <!-- Home Skills Preview Grid (Displays top 6-8 skills) -->
     <div class="skills-categories" id="homeSkillsPreview" style="text-align: left; margin-top: 2rem; margin-bottom: 2.5rem;">
-      <!-- Populated dynamically with preview of top skills -->
+      <!-- BEGIN PUBLIC: homeSkillsPreview -->
+      <div class="card skill-cat-card filter-item" data-category="entrepreneurship &amp; startup building">
+        <h2 class="skill-cat-title">Entrepreneurship &amp; Startup Building</h2>
+        <ul style="padding-left:1rem;">
+          <li><strong>Startup Idea Development</strong> (90%): Ideation, opportunity evaluation, and problem-solution fit.</li>
+          <li><strong>Problem Identification</strong> (85%): Identifying real-world friction and market pain points.</li>
+          <li><strong>Market Research</strong> (85%): Target market analysis, competitor benchmarking, and customer surveys.</li>
+          <li><strong>Business Model Development</strong> (88%): Lean canvas, value proposition design, and revenue stream modeling.</li>
+        </ul>
+      </div>
+      <div class="card skill-cat-card filter-item" data-category="data &amp; analytics">
+        <h2 class="skill-cat-title">Data &amp; Analytics</h2>
+        <ul style="padding-left:1rem;">
+          <li><strong>Data Analytics (Foundations)</strong> (85%): Statistical analysis, spreadsheet modeling, and exploratory data analysis.</li>
+          <li><strong>SQL (Foundations)</strong> (80%): Relational queries, joins, aggregations, and business metrics extraction.</li>
+          <li><strong>Python (Basic)</strong> (75%): Scripting, basic automation, and data wrangling with Pandas/NumPy.</li>
+          <li><strong>Spreadsheet Analysis</strong> (88%): Advanced formulas, pivot tables, financial modeling, and dashboards.</li>
+        </ul>
+      </div>
+      <!-- END PUBLIC: homeSkillsPreview -->
     </div>
 
     <!-- Prominent View All Skills Button linking to skills.html -->
@@ -196,7 +215,38 @@
     <p class="section-subtitle" style="margin: 1rem auto 2rem; max-width: 780px;">Every project has been a stepping stone. An honest look at what I've built, attempted, and learned from.</p>
     
     <div class="projects-grid" id="homeProjectsGrid" style="text-align: left; margin-bottom: 2rem; margin-top: 2rem;">
-      <!-- Populated dynamically from /api/content -->
+      <!-- BEGIN PUBLIC: homeProjectsGrid -->
+      <article class="card project-card" data-category="Data Analytics">
+        <div class="project-badges"><span class="badge badge-active">Data Analytics</span><span class="badge badge-active">September 2026</span></div>
+        <h2 class="project-title">Velocity Bikes — SQL Business Insights &amp; Sales Analysis</h2>
+        <p class="project-desc">Analyzed a bicycle retailer’s sales data with SQL to compare product performance and identify customer retention and regional growth opportunities.</p>
+        <a class="btn btn-outline" data-static-detail="work:project-1791294824950" href="work/project-1791294824950.html">View Project Details</a>
+      </article>
+      <article class="card project-card" data-category="Tech &amp; AI">
+        <img src="https://res.cloudinary.com/p3rufct7/image/upload/v1791289377/portfolio/projects/WhatsApp_Image_2026-10-06_at_5_22_33_PM-1791289376906-6291.jpg" alt="Shelf Inventory Detection — Computer Vision Retail Monitoring" loading="lazy" style="width:100%;height:auto;max-height:20rem;object-fit:contain;">
+        <div class="project-badges"><span class="badge badge-active">Tech &amp; AI</span><span class="badge badge-active">August 2026</span></div>
+        <h2 class="project-title">Shelf Inventory Detection — Computer Vision Retail Monitoring</h2>
+        <p class="project-subtitle">Computer Vision Project — Solo Developer &amp; Researcher</p>
+        <p class="project-desc">Built a computer vision system to automate retail shelf inventory monitoring, eliminating the need for staff to manually walk aisles checking for empty or low stock. I collected and annotated 129 supermarket shelf images in Roboflow, labeling two classes (empty-shelf and low_stock) plus background images…</p>
+        <a class="btn btn-outline" data-static-detail="work:project-1791289391125" href="work/project-1791289391125.html">View Project Details</a>
+      </article>
+      <article class="card project-card" data-category="Tech &amp; AI">
+        <img src="https://res.cloudinary.com/p3rufct7/image/upload/v1791287963/portfolio/projects/Screenshot_2026-10-06_144522-1791287962760-1825.png" alt="AI Stock Analyzer" loading="lazy" style="width:100%;height:auto;max-height:20rem;object-fit:contain;">
+        <div class="project-badges"><span class="badge badge-active">Tech &amp; AI</span><span class="badge badge-active">27 September 2026</span></div>
+        <h2 class="project-title">AI Stock Analyzer</h2>
+        <p class="project-subtitle">Evidence Based Stock Analysis| AI Developer</p>
+        <p class="project-desc">A web app built as the final project of the 3 month KPITB AI &amp; ML training. It brings stock prices, financial data, and news into one place, so people don&#39;t have to check several sources to understand a company. The app collects real market…</p>
+        <a class="btn btn-outline" data-static-detail="work:project-1791287972675" href="work/project-1791287972675.html">View Project Details</a>
+      </article>
+      <article class="card project-card" data-category="Tech &amp; AI">
+        <img src="https://res.cloudinary.com/p3rufct7/image/upload/v1791295310/portfolio/projects/BizMentor_AI_Business_Roadmap-1791295308793-1511.png" alt="BizMentor" loading="lazy" style="width:100%;height:auto;max-height:20rem;object-fit:contain;">
+        <div class="project-badges"><span class="badge badge-active">Tech &amp; AI</span><span class="badge badge-active">2025</span></div>
+        <h2 class="project-title">BizMentor</h2>
+        <p class="project-subtitle">AI-Powered Business Mentoring Tool — Google AI Sekho</p>
+        <p class="project-desc">Conceptualized and developed BizMentor — an AI-powered mentoring tool designed to help early-stage entrepreneurs get instant business guidance. Built and pitched for Google AI Sekho.</p>
+        <a class="btn btn-outline" data-static-detail="work:proj-2" href="work/proj-2.html">View Project Details</a>
+      </article>
+      <!-- END PUBLIC: homeProjectsGrid -->
     </div>
 
     <a href="projects.html" class="btn btn-outline" style="display: inline-flex; align-items: center; padding: 14px 28px;">
@@ -212,7 +262,32 @@
     <div class="divider" style="margin: 0 auto;"></div>
     
     <div class="certs-grid" id="homeCertsPreview" style="margin-top: 2.5rem; margin-bottom: 2rem; text-align: left;">
-      <!-- Populated dynamically -->
+      <!-- BEGIN PUBLIC: homeCertsPreview -->
+      <div class="card cert-card">
+        <img src="https://res.cloudinary.com/p3rufct7/image/upload/v1795441461/portfolio/certifications/Screenshot_20261123_172825_Microsoft_365__Office_-1795441460457-3967.jpg" alt="SEO &amp; Google Ads Masterclass: Running Ads That Convert" loading="lazy" style="width:100%;height:auto;max-height:20rem;object-fit:contain;">
+        <div class="cert-issuer">Excelerate (supported by Saint Louis University)</div>
+        <h2 class="cert-name">SEO &amp; Google Ads Masterclass: Running Ads That Convert</h2>
+        <p>November 2026</p>
+        <p>Completed a three-day masterclass on Google Search marketing, covering keyword research, search intent, campaign structure, ad copy, landing page optimization, and KPIs. I applied it to my agency, BazUp Media, by building a 40-keyword research sheet and a full campaign plan.</p>
+        <p><a href="https://res.cloudinary.com/p3rufct7/image/upload/v1795441461/portfolio/certifications/Screenshot_20261123_172825_Microsoft_365__Office_-1795441460457-3967.jpg">View certificate</a></p>
+      </div>
+      <div class="card cert-card">
+        <img src="https://res.cloudinary.com/p3rufct7/image/upload/v1794372571/portfolio/certifications/Screenshot_20261109_130801_Microsoft_365__Office_-1794372570256-9447.jpg" alt="Certificate of Achievement: Star Performer, Global Learning Innovation Associate Early Remote Internship" loading="lazy" style="width:100%;height:auto;max-height:20rem;object-fit:contain;">
+        <div class="cert-issuer">Excelerate (supported by Saint Louis University)</div>
+        <h2 class="cert-name">Certificate of Achievement: Star Performer, Global Learning Innovation Associate Early Remote Internship</h2>
+        <p>Oct 2026</p>
+        <p>Awarded the Star Performer Certificate of Achievement for the Global Learning Innovation Associate Early Remote Internship, supported by Saint Louis University and powered by Excelerate. Worked with an international team to study why initiatives struggle to scale and helped develop a framework for making them repeatable and measurable.</p>
+        <p><a href="https://res.cloudinary.com/p3rufct7/image/upload/v1794372571/portfolio/certifications/Screenshot_20261109_130801_Microsoft_365__Office_-1794372570256-9447.jpg">View certificate</a></p>
+      </div>
+      <div class="card cert-card">
+        <img src="https://res.cloudinary.com/p3rufct7/image/upload/v1793722279/portfolio/certifications/20261024_144700-1793722278472-7581.jpg" alt="AI &amp; Machine Learning Training Program" loading="lazy" style="width:100%;height:auto;max-height:20rem;object-fit:contain;">
+        <div class="cert-issuer">Khyber Pakhtunkhwa Information Technology Board (KPITB)</div>
+        <h2 class="cert-name">AI &amp; Machine Learning Training Program</h2>
+        <p>Oct 2026</p>
+        <p>3-month hands-on training in AI and machine learning covering Python, data analysis with NumPy and Pandas, exploratory data analysis, regression and classification pipelines, computer vision with YOLO, and building AI applications with Gemini. Completed three projects: a concrete strength prediction model, a retail shelf detection model, and an AI Stock Analyzer.</p>
+        <p><a href="https://res.cloudinary.com/p3rufct7/image/upload/v1793722279/portfolio/certifications/20261024_144700-1793722278472-7581.jpg">View certificate</a></p>
+      </div>
+      <!-- END PUBLIC: homeCertsPreview -->
     </div>
 
     <a href="certifications.html" id="btnHomeCertCount" class="btn btn-primary" style="margin-top: 1rem; display: inline-flex; align-items: center; padding: 14px 28px;">
@@ -228,7 +303,8 @@
     <div class="divider" style="margin: 0 auto;"></div>
     
     <div class="projects-grid" id="achievementsGridPublic" style="text-align: left; margin-top: 2.5rem; margin-bottom: 1.5rem;">
-      <!-- Populated dynamically -->
+      <!-- BEGIN PUBLIC: achievementsGridPublic -->
+      <!-- END PUBLIC: achievementsGridPublic -->
     </div>
   </div>
 </section>
@@ -241,7 +317,26 @@
     <p class="section-subtitle" style="margin: 1rem auto 2.5rem; max-width: 780px;">Read my latest thoughts on entrepreneurship, business building, and my personal journey.</p>
     
     <div class="projects-grid" id="homeBlogsGrid" style="text-align: left; margin-top: 2rem; margin-bottom: 2.5rem;">
-      <!-- Populated dynamically from /api/content -->
+      <!-- BEGIN PUBLIC: homeBlogsGrid -->
+      <article class="card project-card" data-category="My Story">
+        <div class="project-badges"><span class="badge badge-active">My Story</span><span class="badge badge-active">March 2026</span></div>
+        <h2 class="project-title">My Unfiltered Journey as a 19-Year-Old Founder</h2>
+        <p class="project-desc">Every founder has a starting line. For me, it began from my town with a desire to build independence. This is a transparent look at the early failures that shaped my business acumen...</p>
+        <a class="btn btn-outline" data-static-detail="articles:blog-1" href="articles/blog-1.html">Read Full Article</a>
+      </article>
+      <article class="card project-card" data-category="Business Strategy">
+        <div class="project-badges"><span class="badge badge-active">Business Strategy</span><span class="badge badge-active">March 2026</span></div>
+        <h2 class="project-title">The Lean Startup Approach: Why Building an MVP Fast Matters</h2>
+        <p class="project-desc">Perfection is the enemy of progress in the modern startup ecosystem. Waiting months to launch a &#39;perfect&#39; product often leads to wasted resources...</p>
+        <a class="btn btn-outline" data-static-detail="articles:blog-2" href="articles/blog-2.html">Read Full Article</a>
+      </article>
+      <article class="card project-card" data-category="Technology">
+        <div class="project-badges"><span class="badge badge-active">Technology</span><span class="badge badge-active">March 2026</span></div>
+        <h2 class="project-title">Leveraging AI to Automate Manual Workflows</h2>
+        <p class="project-desc">Artificial Intelligence is no longer just a buzzword; it&#39;s a digital employee ready to handle your repetitive tasks. By integrating AI tools, small businesses can operate with massive efficiency...</p>
+        <a class="btn btn-outline" data-static-detail="articles:blog-3" href="articles/blog-3.html">Read Full Article</a>
+      </article>
+      <!-- END PUBLIC: homeBlogsGrid -->
     </div>
 
     <a href="blog.html" class="btn btn-outline" style="display: inline-flex; align-items: center; padding: 14px 28px;">

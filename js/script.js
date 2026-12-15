@@ -40,8 +40,20 @@ function resolveAssetUrl(src) {
 // Global typing texts reference
 let typingTexts = ['Entrepreneur', 'Economics Student', 'Visionary', 'Strategist', 'Business Builder'];
 
+// Keep links to generated detail pages after the live cards are refreshed.
+const staticDetailLinks = new Map();
+
+function staticDetailLink(type, id, label) {
+  const href = staticDetailLinks.get(type + ':' + id);
+  return href ? '<a class="btn btn-outline" href="' + escapeHtml(href) + '">' + label + '</a>' : '';
+}
+
 // ── 3. DOM Ready Initialization ─────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
+  document.documentElement.classList.add('portfolio-js');
+  document.querySelectorAll('a[data-static-detail]').forEach(anchor => {
+    staticDetailLinks.set(anchor.dataset.staticDetail, anchor.getAttribute('href'));
+  });
   // A. Core UI initializations run immediately and synchronously
   initLoader();
   initThemeToggle();
@@ -780,6 +792,7 @@ function renderProjectCardHtml(project) {
       ` : ''}
 
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;margin-top:1.1rem;padding-top:0.75rem;border-top:1px solid var(--border);">
+        ${staticDetailLink('work', project.id, 'View Project Details')}
         ${project.link ? `
           <a href="${escapeHtml(project.link)}" target="_blank" style="color:var(--teal);font-weight:700;font-size:0.82rem;text-decoration:none;display:inline-flex;align-items:center;gap:5px;">
             <i class="fas fa-external-link-alt"></i> Live Site
@@ -836,6 +849,7 @@ function renderBlogCardHtml(blog) {
       <button class="btn btn-outline" style="margin-top:1rem;display:inline-flex;align-items:center;gap:6px;" onclick="openBlogPopup(this)">
         <i class="fas fa-book-open"></i> Read Full Article
       </button>
+      ${staticDetailLink('articles', blog.id, 'Shareable Article')}
     </div>
   `;
 }

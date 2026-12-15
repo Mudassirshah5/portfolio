@@ -77,3 +77,23 @@ The project is split into three core files for maximum maintainability:
 <div align="center">
   Built by <b>Muhammad Mudassir Shah</b> — Batkhela, Pakistan
 </div>
+
+## Public HTML for search engines and link readers
+
+The public pages contain a static snapshot of projects, skills, certifications,
+and blog posts. Each generated project and article also has its own URL, listed
+in the sitemap. Browser JavaScript can still load newer data from the existing
+API; the admin panel and database do not need to change.
+
+After you edit public content in the admin panel, regenerate and review the
+HTML before publishing it to GitHub Pages:
+
+    npm run render:public -- --live
+    git diff
+
+This reads only the existing public API and does not write to the database.
+Review the rendered public text before committing it. The static snapshot is
+not refreshed by an admin save alone. To build without the API, use
+`npm run render:public` with the checked-in `data/portfolio-data.json` snapshot.
+To check whether the files match the input without writing them, use
+`npm run render:public -- --check` (add `--live` for the live API).
