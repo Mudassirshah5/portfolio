@@ -42,82 +42,180 @@
   },
   "certifications": [
     {
-      "id": "cert-1",
-      "title": "AI for Beginners",
-      "issuer": "HP Foundation",
-      "date": "2024",
-      "description": "Foundational training in Artificial Intelligence principles and real-world tools by HP Foundation.",
-      "image": "https://res.cloudinary.com/p3rufct7/image/upload/v1791180142/portfolio/certifications/cert-1_m4u3ik.jpg",
-      "verificationLink": ""
+      "id": "cert-1795441465282",
+      "title": "SEO & Google Ads Masterclass: Running Ads That Convert",
+      "issuer": "Excelerate (supported by Saint Louis University)",
+      "date": "November 2026",
+      "description": "Completed a three-day masterclass on Google Search marketing, covering keyword research, search intent, campaign structure, ad copy, landing page optimization, and KPIs. I applied it to my agency, BazUp Media, by building a 40-keyword research sheet and a full campaign plan.",
+      "image": "https://res.cloudinary.com/p3rufct7/image/upload/v1795441461/portfolio/certifications/Screenshot_20261123_172825_Microsoft_365__Office_-1795441460457-3967.jpg",
+      "verificationLink": "",
+      "order": -1795441465282
+    },
+    {
+      "id": "cert-1794372583470",
+      "title": "Certificate of Achievement: Star Performer, Global Learning Innovation Associate Early Remote Internship",
+      "issuer": "Excelerate (supported by Saint Louis University)",
+      "date": "Oct 2026",
+      "description": "Awarded the Star Performer Certificate of Achievement for the Global Learning Innovation Associate Early Remote Internship, supported by Saint Louis University and powered by Excelerate. Worked with an international team to study why initiatives struggle to scale and helped develop a framework for making them repeatable and measurable.",
+      "image": "https://res.cloudinary.com/p3rufct7/image/upload/v1794372571/portfolio/certifications/Screenshot_20261109_130801_Microsoft_365__Office_-1794372570256-9447.jpg",
+      "verificationLink": "",
+      "order": -1794372583470
+    },
+    {
+      "id": "cert-1793722286836",
+      "title": "AI & Machine Learning Training Program",
+      "issuer": "Khyber Pakhtunkhwa Information Technology Board (KPITB)",
+      "date": "Oct 2026",
+      "description": "3-month hands-on training in AI and machine learning covering Python, data analysis with NumPy and Pandas, exploratory data analysis, regression and classification pipelines, computer vision with YOLO, and building AI applications with Gemini. Completed three projects: a concrete strength prediction model, a retail shelf detection model, and an AI Stock Analyzer.",
+      "image": "https://res.cloudinary.com/p3rufct7/image/upload/v1793722279/portfolio/certifications/20261024_144700-1793722278472-7581.jpg",
+      "verificationLink": "",
+      "order": -1793722286836
+    },
+    {
+      "id": "cert-1791288244401",
+      "title": "SQL Basics for Beginners - Masterclass",
+      "issuer": "Excelerate",
+      "date": "17 September 2026",
+      "description": "Completed a intensive masterclass covering database fundamentals, SQL \nquerying (SELECT, WHERE, ORDER BY), table relationships, JOINs, and data \naggregation. Applied these skills in a capstone project analyzing real sales \ndata for a bike retailer identifying top/underperforming products, loyalty \nprogram candidates, and regional expansion opportunities using SQL. Delivered \nin partnership with Saint Louis University.",
+      "image": "https://res.cloudinary.com/p3rufct7/image/upload/v1791288241/portfolio/certifications/SQL_Certificate-1791288241131-4982.png",
+      "verificationLink": "",
+      "order": -1791288244401
     },
     {
       "id": "cert-2",
       "title": "Resume Writing & Job Interviewing",
       "issuer": "HP Foundation",
-      "date": "2024",
+      "date": "10 December 2024",
       "description": "Professional job application, interview preparation, and corporate communication skills.",
       "image": "https://res.cloudinary.com/p3rufct7/image/upload/v1791180144/portfolio/certifications/cert-2_cov4g2.jpg",
-      "verificationLink": ""
+      "verificationLink": "",
+      "order": 1
     },
     {
       "id": "cert-3",
       "title": "Introduction to Cyber Security Awareness",
       "issuer": "HP Foundation",
-      "date": "2024",
+      "date": "14 December 2024",
       "description": "Core cybersecurity defense concepts, data protection, and digital threat prevention.",
       "image": "https://res.cloudinary.com/p3rufct7/image/upload/v1791180146/portfolio/certifications/cert-3_wdkyh7.jpg",
-      "verificationLink": ""
+      "verificationLink": "",
+      "order": 2
     },
     {
       "id": "cert-4",
       "title": "Starting a Small Business",
       "issuer": "HP Foundation",
-      "date": "2024",
+      "date": "14 December 2024",
       "description": "Venture ideation, business planning, market feasibility, and basic financial management.",
       "image": "https://res.cloudinary.com/p3rufct7/image/upload/v1791180147/portfolio/certifications/cert-4_thwpfk.jpg",
-      "verificationLink": ""
+      "verificationLink": "",
+      "order": 3
     },
     {
       "id": "cert-5",
       "title": "Effective Leadership",
       "issuer": "HP Foundation",
-      "date": "2024",
+      "date": "5 July 2025",
       "description": "Leadership strategies, team management, decision making, and conflict resolution.",
       "image": "https://res.cloudinary.com/p3rufct7/image/upload/v1791180149/portfolio/certifications/cert-5_yif583.jpg",
-      "verificationLink": ""
+      "verificationLink": "",
+      "order": 4
     },
     {
       "id": "cert-6",
       "title": "English Communication",
       "issuer": "Fondi App",
-      "date": "2024",
+      "date": "21 July 2024",
       "description": "Advanced conversational English fluency and international professional communication.",
       "image": "https://res.cloudinary.com/p3rufct7/image/upload/v1791180150/portfolio/certifications/cert-6_pe0gmh.jpg",
-      "verificationLink": ""
+      "verificationLink": "",
+      "order": 5
+    },
+    {
+      "id": "cert-1",
+      "title": "AI for Beginners",
+      "issuer": "HP Foundation",
+      "date": "10 December 2024",
+      "description": "Foundational training in Artificial Intelligence principles and real-world tools by HP Foundation.",
+      "image": "https://res.cloudinary.com/p3rufct7/image/upload/v1791180142/portfolio/certifications/cert-1_m4u3ik.jpg",
+      "verificationLink": "",
+      "order": 0
     }
   ],
   "projects": [
     {
-      "id": "proj-1",
-      "title": "BazUp Media — Social Media Management Agency",
-      "subtitle": "SMM Agency — Founder",
-      "category": "Digital Marketing",
-      "date": "2025 - Present",
+      "id": "project-1791294824950",
+      "title": "Velocity Bikes — SQL Business Insights & Sales Analysis",
+      "subtitle": "Junior Data Analyst — SQL Capstone Project",
+      "category": "Data Analytics",
+      "date": "September 2026",
       "tags": [
-        "Social Media Management",
-        "Reels Creation",
-        "Content Writing",
-        "ElevenLabs",
-        "Midjourney",
-        "Leonardo AI",
-        "Entrepreneurship"
+        "SQL",
+        "MySQL",
+        "Data Analysis",
+        "Business Intelligence",
+        "Data Visualization",
+        "Customer Segmentation",
+        "Sales Analytics",
+        "Inventory Management"
       ],
-      "description": "Founded a social media management agency targeting clients in the US, UK, and UAE. Leading client outreach and acquisition strategy, manages execution and delivery of content, video editing, and AI-driven creative workflows.",
+      "description": "Analyzed a bicycle retailer’s sales data with SQL to compare product performance and identify customer retention and regional growth opportunities.",
       "link": "",
       "image": "",
       "proof_url": "",
-      "order": 1,
-      "updatedAt": "2026-10-05T07:05:37.987Z"
+      "order": -1791294824950,
+      "updatedAt": ""
+    },
+    {
+      "id": "project-1791289391125",
+      "title": "Shelf Inventory Detection — Computer Vision Retail Monitoring",
+      "subtitle": "Computer Vision Project — Solo Developer & Researcher",
+      "category": "Tech & AI",
+      "date": "August 2026",
+      "tags": [
+        "Python",
+        "YOLOv11",
+        "Object Detection",
+        "Computer Vision",
+        "Roboflow",
+        "ByteTrack",
+        "Data Annotation",
+        "Data Augmentation",
+        "Google Colab",
+        "Model Evaluation"
+      ],
+      "description": "Built a computer vision system to automate retail shelf inventory monitoring, eliminating the need for staff to manually walk aisles checking for empty or low stock. I collected and annotated 129 supermarket shelf images in Roboflow, labeling two classes (empty-shelf and low_stock) plus background images of fully stocked shelves to reduce false positives. After preprocessing and augmentation (flips and brightness changes), the dataset grew to 308 images. I trained a YOLOv11 Nano model on a Colab T4 GPU, chosen for its speed and real time suitability.\n\nThe empty shelf class performed strongly at 73% mAP50, while the low stock class reached 40% mAP50 limited by only 9 training examples, a clear case of class imbalance. Extending training from 30 to 130 epochs improved low stock recall from 11% to 33%. For real world validation, I tested on video from a completely different store. I found and fixed a counting bug where the same empty section was repeatedly counted across every frame, implementing ByteTrack object tracking to assign persistent IDs and count unique physical gaps bringing the result down to 3 genuine unique empty shelf sections. This project demonstrates a full computer vision pipeline: data collection, annotation, augmentation, training, honest evaluation, real world testing, and an iterative bug fix.",
+      "link": "",
+      "image": "https://res.cloudinary.com/p3rufct7/image/upload/v1791289377/portfolio/projects/WhatsApp_Image_2026-10-06_at_5_22_33_PM-1791289376906-6291.jpg",
+      "proof_url": "https://res.cloudinary.com/p3rufct7/raw/upload/v1791289388/portfolio/projects/Shelf_Inventory_Presentation_Notes__1_-1791289388037-2538",
+      "order": -1791289391125,
+      "updatedAt": ""
+    },
+    {
+      "id": "project-1791287972675",
+      "title": "AI Stock Analyzer",
+      "subtitle": "Evidence Based Stock Analysis| AI Developer",
+      "category": "Tech & AI",
+      "date": "27 September 2026",
+      "tags": [
+        "Python",
+        "React",
+        "Google Gemini",
+        "Generative AI",
+        "REST APIs",
+        "Financial Data",
+        "Prompt Engineering",
+        "Data Analysis"
+      ],
+      "description": "A web app built as the final project of the 3 month KPITB AI & ML training. It brings stock prices, financial data, and news into one place, so people don't have to check several sources to understand a company.\n\nThe app collects real market data, financial information, and relevant news. Python code processes the data and runs the financial calculations. The prepared evidence is then sent to Google Gemini, which returns a structured BUY vs SELL assessment with supporting reasoning.\n\nThe main focus is transparency. Each result includes an Evidence Trace showing the factors that support the assessment and the ones that contradict it, along with an Evidence Quality rating so users can see how reliable the underlying data is.\n\nKey learnings: connecting external APIs to an AI application, running calculations in Python before data reaches the model, how much data quality affects AI output, and designing AI that shows its evidence instead of sounding overconfident.\n\nEducational and research tool, not financial advice.",
+      "link": "https://github.com/Mudassirshah5/AI_Stock_Analyser.git",
+      "image": "https://res.cloudinary.com/p3rufct7/image/upload/v1791287963/portfolio/projects/Screenshot_2026-10-06_144522-1791287962760-1825.png",
+      "proof_url": "https://res.cloudinary.com/p3rufct7/raw/upload/v1791287963/portfolio/projects/AI_Stock_Analyzer-1791287962389-9496",
+      "order": -1791287972675,
+      "updatedAt": {
+        "_seconds": 1791296329,
+        "_nanoseconds": 244000000
+      }
     },
     {
       "id": "proj-2",
@@ -134,17 +232,20 @@
       ],
       "description": "Conceptualized and developed BizMentor — an AI-powered mentoring tool designed to help early-stage entrepreneurs get instant business guidance. Built and pitched for Google AI Sekho.",
       "link": "",
-      "image": "",
+      "image": "https://res.cloudinary.com/p3rufct7/image/upload/v1791295310/portfolio/projects/BizMentor_AI_Business_Roadmap-1791295308793-1511.png",
       "proof_url": "",
       "order": 2,
-      "updatedAt": "2026-10-05T07:05:40.577Z"
+      "updatedAt": {
+        "_seconds": 1791295316,
+        "_nanoseconds": 15000000
+      }
     },
     {
       "id": "proj-3",
       "title": "Concrete Compressive Strength Prediction",
       "subtitle": "Machine Learning Regression Project — KPITB AI & ML Training",
       "category": "Data Analytics",
-      "date": "2025",
+      "date": "September 2026",
       "tags": [
         "Python",
         "Machine Learning",
@@ -154,31 +255,43 @@
       ],
       "description": "Built a Gradient Boosting regression model to predict concrete compressive strength, completed as the solo project for the KPITB AI & ML training program.",
       "link": "",
-      "image": "",
+      "image": "https://res.cloudinary.com/p3rufct7/image/upload/v1791288934/portfolio/projects/WhatsApp_Image_2026-10-06_at_5_15_02_PM-1791288934107-1702.jpg",
       "proof_url": "",
       "order": 3,
-      "updatedAt": "2026-10-05T07:05:40.982Z"
+      "updatedAt": {
+        "_seconds": 1791288937,
+        "_nanoseconds": 512000000
+      }
     },
     {
       "id": "proj-4",
-      "title": "Personal Portfolio Website",
-      "subtitle": "Built with HTML, CSS, JavaScript & AI Tools",
+      "title": "Personal Portfolio Website — AI-Assisted Full-Stack Build",
+      "subtitle": "Vibe Coder — AI-Assisted Web Development",
       "category": "Tech & AI",
-      "date": "2026",
+      "date": "Feb 2025",
       "tags": [
-        "HTML / CSS / JS",
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Firebase",
+        "Cloudinary",
+        "Render",
+        "REST APIs",
         "Vibe Coding",
-        "AI Code Editors",
-        "GitHub Pages",
-        "Responsive Design",
-        "Prompt Engineering"
+        "Claude",
+        "ChatGPT",
+        "Antigravity",
+        "GitHub Pages"
       ],
-      "description": "Designed and developed this personal portfolio website from scratch using HTML, CSS, and JavaScript. Used vibe coding techniques with AI code editors to build, refine, and deploy a responsive modern developer showcase.",
+      "description": "Designed and shipped my personal portfolio website using an AI assisted (vibe coding) workflow with Claude, ChatGPT, and Antigravity. I handled the architecture, decisions, integrations, and deployment while using AI tools to write and refine the code. The result is a live, responsive developer showcase with a real backend, not just a static page.\n\nThe frontend is built with HTML, CSS, and JavaScript and deployed via GitHub Pages. Behind it, I set up and connected Firebase for data and app infrastructure, Cloudinary for media handling, and Render for backend hosting then wired in APIs to connect the frontend to live backend functionality. This project reflects my ability to plan, integrate, and ship a complete product using modern AI assisted development, and it serves as the central hub for all my other projects.",
       "link": "https://mudassirshah5.github.io/portfolio/",
-      "image": "",
+      "image": "https://res.cloudinary.com/p3rufct7/image/upload/v1791296182/portfolio/projects/AI-Powered_Portfolio_Showcase-1791296180537-7676.png",
       "proof_url": "",
       "order": 4,
-      "updatedAt": "2026-10-05T07:05:42.053Z"
+      "updatedAt": {
+        "_seconds": 1791296186,
+        "_nanoseconds": 339000000
+      }
     },
     {
       "id": "proj-5",
@@ -309,12 +422,12 @@
   "blogs": [
     {
       "id": "blog-1",
-      "title": "From Batkhela to Business: My Unfiltered Journey as a 19-Year-Old Founder",
+      "title": "My Unfiltered Journey as a 19-Year-Old Founder",
       "category": "My Story",
       "date": "March 2026",
       "readTime": "2 min read",
-      "excerpt": "Every founder has a starting line. For me, it began in Batkhela with a desire to build independence. This is a transparent look at the early failures that shaped my business acumen...",
-      "content": "We live in a digital culture that aggressively romanticizes the entrepreneur. But behind every founder who builds something of actual consequence, there is a quiet, often painful phase of absolute ambiguity. My journey began in that exact place of blur and uncertainty.\n\n\r\n          Looking back at the opening days of 2025, I had no roadmap. I was nineteen, living in Batkhela, Pakistan, and constantly overwhelmed by my own ambitions. I knew I wanted to build something substantial, but I lacked both the \"what\" and the \"how.\"\n\n\r\n          \n\n### Fighting the Gravity of My Environment\n\n\r\n          Choosing the path of a solo founder meant fighting a war of attrition on multiple fronts. The odds were heavily stacked against me: scarce capital, total geographic isolation from tech hubs, and a cultural environment that often ridiculed unconventional ambition.\n\n\r\n          \n\n### The Internet as the Ultimate Equalizer\n\n\r\n          Because my physical environment offered friction instead of answers, my bedroom became a global classroom, and the internet became my ultimate mentor. I studied the operational models of global icons and focused heavily on building elite communication skills. I realized a harsh truth: You can have the greatest business idea in the world, but if you cannot communicate its value to a stranger, it dies in your head.\n\n\r\n          \n\n### Paying the \"Tuition Fees\" of Real-World Failure\n\n\r\n          I started building. And almost immediately, I started failing. I launched freelance profiles with zero traction. I started a multi-topic blog that I couldn't afford to host. I researched dry fruit processing, and later launched LOVCUS, a physical jewelry brand that eventually had to close due to a lack of capital.\n\n\r\n          Society calls these closures \"failures.\" I firmly reject that word. They were the necessary tuition fees for my real-world business education. They taught me to look at data over emotion and to pivot when resources didn't align with reality.\n\n\r\n          \n\n### The Road Ahead\n\n\r\n          Today, my journey has brought me to an incredible intersection. I am pursuing a BS in Economics while simultaneously building an AI-powered social media management agency from the ground up. To anyone reading this who feels limited by their bank account or geography: Stop waiting for perfect conditions. Start with the internet, master free digital tools, expect the failures, and put your skin in the game. Let's build.",
+      "excerpt": "Every founder has a starting line. For me, it began from my town with a desire to build independence. This is a transparent look at the early failures that shaped my business acumen...",
+      "content": "We live in a digital culture that aggressively romanticizes the entrepreneur. But behind every founder who builds something of actual consequence, there is a quiet, often painful phase of absolute ambiguity. My journey began in that exact place of blur and uncertainty.\n\n\n Looking back at the opening days of 2025, I had no roadmap. I was nineteen, living in small town of KPK, Pakistan, and constantly overwhelmed by my own ambitions. I knew I wanted to build something substantial, but I lacked both the \"what\" and the \"how.\"\n\n\n          \n\n### Fighting the Gravity of My Environment\n\n\nChoosing the path of a solo founder meant fighting a war of attrition on multiple fronts. The odds were heavily stacked against me: scarce capital, total geographic isolation from tech hubs, and a cultural environment that often ridiculed unconventional ambition.\n\n\n          \n\n### The Internet as the Ultimate Equalizer\n\n\nBecause my physical environment offered friction instead of answers, my bedroom became a global classroom, and the internet became my ultimate mentor. I studied the operational models of global icons and focused heavily on building elite communication skills. I realized a harsh truth: You can have the greatest business idea in the world, but if you cannot communicate its value to a stranger, it dies in your head.\n\n\n          \n\n### Paying the \"Tuition Fees\" of Real-World Failure\n\n\nI started building. And almost immediately, I started failing. I launched freelance profiles with zero traction. I started a multi-topic blog that I couldn't afford to host. I researched dry fruit processing, and later launched LOVCUS, a physical jewelry brand that eventually had to close due to a lack of capital.\n\n\n          Society calls these closures \"failures.\" I firmly reject that word. They were the necessary tuition fees for my real-world business education. They taught me to look at data over emotion and to pivot when resources didn't align with reality.\n\n\n          \n\n### The Road Ahead\n\n\n          Today, my journey has brought me to an incredible intersection. I am pursuing a BS in Economics while simultaneously building an AI-powered social media management agency from the ground up. To anyone reading this who feels limited by their bank account or geography: Stop waiting for perfect conditions. Start with the internet, master free digital tools, expect the failures, and put your skin in the game. Let's build.",
       "image": "",
       "tags": [
         "My Story",
@@ -325,7 +438,10 @@
         "Business"
       ],
       "order": 1,
-      "updatedAt": "2026-10-05T07:21:47.940Z"
+      "updatedAt": {
+        "_seconds": 1791475754,
+        "_nanoseconds": 772000000
+      }
     },
     {
       "id": "blog-2",
