@@ -1,0 +1,237 @@
+#editor {
+  display: block;
+  padding: clamp(14px, 2vw, 28px);
+  scroll-margin-top: 15px;
+  min-width: 0;
+}
+#editor #heading {
+  font-size: 1.65rem;
+}
+#timestamp {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+#form-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 4px;
+  gap: 4px;
+  margin: 16px 0 0;
+  background: var(--tint);
+  border-radius: 13px;
+}
+#form-steps button {
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--ink);
+  font-size: 0.88rem;
+  padding: 8px 4px;
+  min-height: 40px;
+}
+#form-steps [aria-current="step"] {
+  color: var(--paper);
+  background: var(--teal);
+}
+#editor .form-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+#editor .form-page p {
+  font-size: 0.86rem;
+  margin: 0;
+  color: var(--muted);
+}
+#editor .form-page label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+}
+#editor .form-page textarea {
+  min-height: 94px;
+}
+#editor .form-page details {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  min-width: 0;
+}
+#editor .form-page summary {
+  font: 600 0.9rem DM;
+  color: var(--teal);
+  cursor: pointer;
+}
+#editor details[open] > :not(summary) {
+  margin-top: 14px;
+}
+#editor .form-page :is(input, select, textarea) {
+  padding: 9px 12px;
+  border: 1px solid var(--rule);
+  scroll-margin-block: 100px;
+}
+#editor .form-page .file-zone {
+  position: relative;
+  cursor: pointer;
+  border: 1.5px dashed var(--teal);
+  background: var(--tint);
+  color: var(--ink);
+  border-radius: 14px;
+  text-align: center;
+  gap: 4px;
+  padding: 18px 10px;
+}
+#editor .file-zone:hover,
+#editor .file-zone.over,
+#editor .file-zone:focus-within {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+#editor .file-zone input[type="file"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.file-zone strong {
+  color: var(--teal);
+}
+.file-zone span {
+  font-weight: 500;
+  font-size: 0.86rem;
+}
+.file-zone small {
+  color: var(--muted);
+  font: 400 0.78rem DM;
+}
+.file-previews {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.file-previews > div {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 5px;
+  padding-top: 10px;
+}
+.file-previews img {
+  border-radius: 9px;
+  width: 126px;
+  height: 82px;
+  object-fit: contain;
+  background: var(--tint);
+}
+.file-previews button {
+  font-size: 0.8rem;
+  min-height: 34px;
+  padding: 6px 13px;
+}
+.file-previews + details {
+  margin-top: 12px !important;
+}
+#editor fieldset {
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+}
+#editor .form-page fieldset label {
+  display: flex;
+  align-items: center;
+  padding: 4px;
+}
+#editor fieldset input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--teal);
+}
+#editor #save-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: var(--card);
+  margin-top: 16px;
+  padding: 12px 0;
+  box-shadow: 0 -10px 16px var(--shadow);
+}
+#editor #save-bar button {
+  padding: 9px 13px;
+  min-height: 41px;
+  font-size: 0.84rem;
+}
+#next-step,
+#publish {
+  margin-left: auto;
+}
+#record-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+#record-options button {
+  font-size: 0.8rem;
+  padding: 6px 12px;
+  min-height: 37px;
+}
+#editor dl {
+  margin: 0;
+}
+#editor dt {
+  color: var(--teal);
+  font-size: 0.84rem;
+  font-weight: 650;
+  text-transform: capitalize;
+}
+#editor dd {
+  margin: 2px 0 12px;
+  white-space: pre-wrap;
+  font-size: 0.94rem;
+}
+#message {
+  pointer-events: none;
+}
+#editor #background-editor {
+  margin-bottom: 0;
+}
+@media (max-width: 620px) {
+  #editor #save-bar {
+    gap: 5px;
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+  #editor #save-bar button {
+    font-size: 0.75rem;
+    padding: 8px;
+    flex: 1 1 auto;
+  }
+  #form-steps button {
+    font-size: 0.78rem;
+  }
+  #editor .form-page details {
+    padding: 10px;
+  }
+  #editor #background-editor {
+    padding: 9px;
+  }
+  #inputs .file-zone {
+    padding: 13px 7px;
+  }
+}
+#editor .background-jump {
+  display: block;
+  min-height: 36px;
+  padding: 4px 0;
+  color: var(--teal);
+  background: none;
+  border: none;
+  font-size: 0.9rem;
+}
+#background-editor {
+  scroll-margin-top: 15px;
+}

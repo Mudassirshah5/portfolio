@@ -1,79 +1,112 @@
-# 🚀 Muhammad Mudassir Shah — Portfolio
+# Muhammad Mudassir Shah · Portfolio
 
-<div align="center">
-  <img src="https://img.shields.io/badge/Status-Live-success?style=for-the-badge" alt="Status"/>
-  <img src="https://img.shields.io/badge/Maintained-Yes-blue?style=for-the-badge" alt="Maintained"/>
-  <img src="https://img.shields.io/badge/Responsive-Yes-orange?style=for-the-badge" alt="Responsive"/>
-  <br>
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white" alt="HTML5"/>
-  <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white" alt="CSS3"/>
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black" alt="JavaScript"/>
-  <img src="https://img.shields.io/badge/Font%20Awesome-339AF0?style=flat&logo=font-awesome&logoColor=white" alt="FontAwesome"/>
-</div>
+This branch starts at original main 0a9a39c. Public HTML, CSS and vanilla JavaScript are generated from approved records. A separate Express service hosts the editor at /admin/ and uses Firestore and Cloudinary. See [architecture](ARCHITECTURE.md), [checkpoints](PROGRESS.md) and [audit](REPORT.md).
 
----
+**Before pushing to main**, pause automatic Render deploys and change GitHub Settings → Pages → Build and deployment → Source to **GitHub Actions**. The old root publishing setting is unsafe for this layout. The only public build directory is dist. Keep PUBLISH_PORTFOLIO unset until ready.
 
-## 🌟 Overview
-A premium, production-ready single-page portfolio website for **Muhammad Mudassir Shah**. This website showcases business ventures, academic achievements, and professional skills through a modern, glassmorphic design that's high-performance and fully responsive.
+Start with [the short publishing guide](PUBLISH.md), [day-to-day editing](UPDATING.md), [remaining owner checks](MANUAL.md) and [phases 16–24](FINISHING.md). The [earlier audit](REPORT-15.md) records the phase 15 baseline.
 
-## ✨ Key Features
-- 🌓 **Dynamic Dark Mode**: Theme-switching with persistent storage.
-- 📱 **Mobile-First Design**: Optimized for everything from smartphones to 4K displays.
-- ⚡ **Smooth Performance**: Single-page architecture with external assets and optimized resources.
-- 🎨 **Modern UI**: Smooth animations, typing effect, and clean typography.
-- 🏗️ **Clean Architecture**: Well-organized code separated into HTML, CSS, and JS.
+## Try the public version locally
 
----
+Use Node 24 and npm. From the repository root, run the following commands.
 
-## 📁 Project Structure
-The project is split into three core files for maximum maintainability:
-
-```text
-/
-├── index.html       # Main HTML structure (Home, About, Skills, Projects, etc.)
-├── css/             # Stylesheets
-│   └── style.css    # Clean, categorized Vanilla CSS (no @import)
-├── js/              # Client-side logic
-│   └── script.js    # Interactive effects and navigation
-└── assets/          # Media & Documents
-    ├── images/      # Profile photos, certificate images, and icons
-    └── docs/        # Downloadable assets like CV (PDF)
+```sh
+npm ci
+npm test
+npm run build
+node tools/check-release.js
+python3 -m http.server 3042 --bind 127.0.0.1 --directory dist
 ```
 
----
+Open http://127.0.0.1:3042/. The default build uses the public review snapshot in data/portfolio-data.json. Never commit private exports. The old fallback in data/legacy.json is retained for comparison only. Public source files live in public. The renderer, listing, hero, media, authentication and validation modules live in lib. Edit the generator or records and rebuild. Do not edit dist.
 
-## 🚀 Quick Start & Customization
+## Test the editor safely
 
-### 1. **Setup Profile Photo**
-- Add your image to `assets/images/profile.jpeg`.
-- The code is pre-configured to load this file automatically in the HERO and ABOUT sections.
+Use a dedicated disposable environment with Java 21, the free Google Firestore emulator JAR, OpenSSL and Node 24. Keep credentials and TLS files outside the checkout. From one terminal start the emulator with a demo project.
 
-### 2. **Add Certificates**
-- Place certificate JPGs in `assets/images/` as `cert-1.jpg`, `cert-2.jpg`, ..., `cert-6.jpg`.
-- This will automatically populate the interactive certificate gallery.
+```sh
+java -jar /path/to/cloud-firestore-emulator-v1.19.8.jar --host 127.0.0.1 --port 8971 --project_id demo-local
+```
 
-### 3. **Manage Your CV**
-- Save your resume/CV as `assets/docs/MudassirShah.pdf` for the download button.
+In another terminal run these commands. Save the temporary directory path privately for the QA command.
 
-### 4. **Update Contact Info**
-- Replace placeholder emails and phone numbers in `index.html`.
-- For the WhatsApp link, update the `wa.me/92XXXXXXXXXX` link with your actual number.
+```sh
+umask 077
+LAB=$(mktemp -d)
+openssl req -x509 -newkey rsa:2048 -nodes -days 2 -subj /CN=localhost -addext subjectAltName=IP:127.0.0.1 -keyout "$LAB/key" -out "$LAB/cert"
+openssl rand -hex 15 > "$LAB/password"
+FIRESTORE_EMULATOR_HOST=127.0.0.1:8971 npm run dev -- "$LAB"
+```
 
----
+Open https://127.0.0.1:3043/admin/ using the local test certificate, editor@example.invalid and the contents of the temporary password file. Only accept the certificate you generated for this loopback test. The dev script seeds an empty emulator, simulates remote uploads in memory and returns a simulated release status. Restarting the emulator clears test data unless you configured persistence. Never use real keys here.
 
-## 🌐 Deployment
+Python Playwright tests in qa require Chromium at /usr/bin/chromium, Playwright Firefox and WebKit with Linux dependencies, plus a local axe-core script. Use the public server above. Run the editor suite once per fresh test process because it deliberately exercises rate-limited saves. Provide the directory created above as LAB, and a small non-sensitive PDF generated by Print current CV.
 
-### **Netlify (Recommended)**
-1. Drag and drop the root folder into **[Netlify Drop](https://app.netlify.com/drop)**.
-2. Your site will be live instantly.
+```sh
+python3 qa/public.py chromium
+python3 qa/public.py firefox
+python3 qa/public.py webkit
+python3 qa/axe.py /path/to/axe.min.js
+python3 qa/motion.py
+python3 qa/touch.py
+python3 qa/pages.py
+python3 qa/cv.py ../review-cv
+python3 qa/editor_access.py "$LAB" /path/to/axe.min.js
+python3 qa/messages.py "$LAB"
+python3 qa/admin.py "$LAB" ../review-cv/Mudassir-Shah-CV.pdf
+```
 
-### **GitHub Pages**
-1. Push this repository to GitHub.
-2. Go to **Settings > Pages** and select the `main` branch as your source.
-3. Your site will be live at `https://yourusername.github.io/portfolio`.
+The default dataset tests expect 13 projects and 39 skills. Update fixture expectations if you intentionally change these. The CV check also needs Poppler’s pdftotext. The Pages check starts its own temporary loopback server, including a simulated nested 404. To create review images use `python3 qa/capture.py ../screenshots`. For editor captures add the lab directory and the original extracted backup directory with media-index.json. For a WebM tour use `python3 qa/record.py ../video` with Playwright FFmpeg available.
 
----
+## Secure the existing services first
 
-<div align="center">
-  Built by <b>Muhammad Mudassir Shah</b> — Batkhela, Pakistan
-</div>
+1. Review Render's existing secret file locations, access history and past published artifacts privately. The previous application served its working directory. If exposure is possible, restrict that service promptly, replace potentially accessible Firebase keys, revoke old keys, rotate the JWT secret, reset the administrator password, revoke sessions and rotate any exposed Cloudinary credentials. Check audit logs and billing. There is no confirmed breach in the available evidence.
+2. Keep Firebase on Spark, Cloudinary on Free, Render on its free instance and GitHub Actions on standard public-repository runners. Inspect current account quotas, budgets, overage controls and remaining bandwidth. Disable upgrades and avoid paid overage options. Pause publication if limits are uncertain. No cron jobs, visitor tracking or keep-alive pings are required.
+3. Use least-privilege service credentials. Deny unauthenticated Firestore client access to portfolioRevision and verify broader rules do not override that protection. Only the server Admin SDK needs access. Firebase Admin bypasses client rules, so verify IAM separately. Keep the JSON secret file outside the repository, for example /etc/secrets/firebase-key.json. Never put it in Pages, a workflow artifact or a chat.
+
+## Preserve and reconcile content
+
+1. Freeze editing briefly. Keep the original checkout and a separate private copy of the media and source backups. Check the Cloudinary environment, originals and all references, including previous releases. Download missing originals privately before removing anything.
+2. With a private **read-only** credential and sufficient free read quota, run the following from a trusted machine. Do not set FIRESTORE_EMULATOR_HOST for this read-only export. No service credentials are needed for ordinary local builds.
+
+```sh
+mkdir -m 700 ../private-review
+FIREBASE_KEY_PATH=/private/path/readonly.json node tools/reconcile.js ../private-review
+```
+
+3. This reads the top-level documents in achievements, blogs, certifications, content, projects and skills. It stops above 250 documents per collection. Allow up to 1,506 document reads plus any retries. The JSON inventory is for review. It does not round-trip typed Firestore values, rules, nested collections or other private data. Keep an independent verified backup. The tool never writes to Firestore and refuses to replace existing output files.
+4. Compare legacy.backup.json, review.backup.json and candidate.backup.json. New valid records are staged as drafts. Existing differences, unsupported fields, content/siteText and content/cv need manual reconciliation. Baseline-only records are retained, so remove or unpublish intentionally deleted entries before import. Check achieve-1 through achieve-3, duplicated achievements, the BazUp record and date, CV file, profile links, statuses and any edits since the public capture. Use a private copy of the candidate. Test it under Backup & security on the emulator, export it again and compare. Never upload the raw legacy inventory as the editor dataset.
+5. The new server uses portfolioRevision/site, previous and account. Original collections remain intact. A transaction compares revisions, saves one recovery copy and writes the validated document. There is a 600,000-byte application limit and 250 items per collection. Add a private export before major changes. Revisions protect against concurrent overwrites. Reopen and reapply edits after a conflict.
+
+## Owner release sequence
+
+1. With automatic deployment paused and Pages switched to Actions, review the diff and merge your chosen local branch into main. Use your own repository permissions. Check the test workflow before deploying. Do not upload this repository as a static site.
+2. Configure Render with Node 24, npm ci --omit=dev and npm start. See .env.example for names. Use a fresh high-entropy JWT_SECRET (32 random bytes or more), ADMIN_EMAIL, an ADMIN_PASSWORD_HASH bcrypt digest at cost 12, FIREBASE_KEY_PATH and the exact ORIGIN https://portfolio-7qpk.onrender.com without a trailing slash. Set the three Cloudinary credentials only on Render for uploads. Keep the service on Free. Do not set emulator variables. Check the existing proxy configuration supplies one trusted proxy hop. Password changes through the editor persist in Firestore and supersede the bootstrap hash.
+3. To generate the bootstrap digest privately in Bash, use a unique password with at least 14 characters, seven distinct characters and no more than 72 UTF-8 bytes. Save credentials directly in your password manager and secret settings.
+
+```sh
+read -rs -p 'New administrator password ' ADMIN_PASS
+printf '%s' "$ADMIN_PASS" | node -e 'console.log(require("bcryptjs").hashSync(require("node:fs").readFileSync(0,"utf8"),12))'
+unset ADMIN_PASS
+```
+
+4. Deploy the backend manually. Check /health and /admin/. Health checks liveness only. Sign in, export existing data if present, then load the reviewed candidate under Backup & security and confirm once. Compare counts, preview, verify the public /api/snapshot, and check authenticated upload and recovery with disposable material before trusting the workflow. Uninitialized reads return 503. Never seed or restore over unreviewed data.
+5. **Approve for release makes data public on Render immediately.** Save as draft keeps an approved version intact. Draft text is excluded from public APIs and builds. Uploaded media has a public URL even before approval. Never upload confidential material. To withdraw a record, unpublish and rebuild Pages. Old releases, search caches and originals can still contain it.
+6. Set the GitHub repository Actions variable PUBLISH_PORTFOLIO to yes, select Actions → Publish portfolio → Run workflow on main. It reads the public snapshot, validates the generated output, uploads only dist and deploys it with GitHub's Pages permissions. No personal token or Firebase key is used by the workflow. Review the actual deployment result. Check deployment in the editor compares the public release marker to the approved revision. A save or a successful build alone does not prove deployment.
+7. Verify https://mudassirshah5.github.io/portfolio/ and individual pages from a signed-out browser, test a mobile visit, download the managed CV, compare release.json, verify the sitemap and submit it in Search Console after ownership verification. Project-level robots.txt cannot set rules for the whole github.io host. Use the host-root robots file if you control it. Keep administration on Render with noindex.
+8. Remove the enabling variable between release windows if desired. If a build fails, keep the last working Pages release. For rollback, export the current state, load the previous revision or a checked backup, confirm, inspect the approved snapshot and rerun publication. For a code rollback use a known-safe revision and preserved static artifact. Never redeploy the old unrestricted server. Keep manual copies because the workflow retains its artifact for one day.
+
+## Operations
+
+- Sessions expire after one hour. Ending sessions or changing the password revokes existing cookies. Login throttling allows six attempts per 15 minutes per address. Respect the displayed retry time. The single-process counters reset on restart.
+- Upload JPEG, PNG, WebP or a simple PDF up to 5 MB. Images are decoded and re-encoded. PDF checks are limited. Existing Office links can be retained. Upload only reviewed public documents. File replacement is staged until saved. The media library displays references and supports copying and reuse. Detach unused references in the editor. Only remove originals manually in Cloudinary after checking drafts, previous and published versions, backups, shared URLs and other consumers. The app never destroys a remote asset.
+- Search analytics accepts English Google Search Console Pages, Devices or Dates CSV exports locally. No visitor identifiers are sent or stored. Search clicks do not measure visits, downloads or message delivery.
+- Keep private data outside the worktree. The local review ZIP and Git history contain public baseline material and cannot act as an authenticated production backup.
+
+## Maintain local card assets
+
+The six small baseline project images are committed. To recreate them from your own extracted original backup after installing the locked dependencies, run `node tools/cards.js /path/to/backup` with the folder containing media-index.json. This optional command rewrites the card images and map. Review changes and rebuild. New Cloudinary records use automatic URL sizing without a local generation step.
+
+## Contact inbox
+
+See [Gmail authorization and private storage](CONTACT-SETUP.md) and the [final review](FINAL-REPORT.md). The contact form needs the Node service. Static-only previews can display the form but cannot save messages by themselves.

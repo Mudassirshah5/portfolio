@@ -1,0 +1,5 @@
+# Main-based revision
+
+Keep the original M.Mudassir brand, teal themes, circular photo, six public URLs, filters, contact choices and section-based sidebar. Node 24 generates static HTML from approved records. Visitors need no Render, Firebase or JavaScript connection to read published content. On demand GitHub Actions builds a clean public directory. Only an explicit release changes Pages. Keep the prior artifact for rollback.
+
+Render serves an editor and preview on one origin. Keep legacy Firestore collections intact. Import reviewed records into a separate namespace using unique IDs, conflict detection and a recovery revision. Separate drafts from published copies. Use Cloudinary for approved assets and never delete a remote file automatically. Local tests use disposable data. No paid analytics, scheduled jobs or production credentials in development. Verify each stage with the issue register and browser checks. Release requires private backup, key rotation checks and owner-controlled deployment.

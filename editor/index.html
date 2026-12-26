@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Portfolio editor</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/admin/admin.css" />
+    <script defer src="/schema.js"></script>
+    <link rel="stylesheet" href="/admin/dashboard.css" />
+    <script defer src="/admin/dashboard.js"></script>
+    <link rel="stylesheet" href="/admin/forms.css" />
+    <script defer src="/admin/forms.js"></script>
+    <script defer src="/admin/messages.js"></script>
+    <script defer src="/admin/admin.js"></script>
+    <script defer src="/admin/accounts.js"></script>
+    <script defer src="/admin/charts.js"></script>
+    <script defer src="/admin/reports.js"></script>
+    <script defer src="/admin/analytics.js"></script>
+  </head>
+  <body>
+    <output role="status" id="message"></output>
+    <div id="sign-in" role="main">
+      <form id="login">
+        <small>Portfolio manager</small>
+        <h1>Sign in</h1>
+        <label
+          >Email<input
+            name="email"
+            autocomplete="username"
+            type="email"
+            required /></label
+        ><label
+          >Password<input
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required /></label
+        ><button>Sign in</button>
+      </form>
+    </div>
+    <main hidden>
+      <aside aria-label="Portfolio manager" class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-brand-icon">M.</div>
+          <div>
+            <div class="sidebar-brand-title">Mudassir Admin</div>
+            <div class="sidebar-brand-subtitle">Portfolio Manager</div>
+          </div>
+        </div>
+
+        <select aria-label="Go to section" id="jump"></select>
+        <nav
+          class="sidebar-nav"
+          aria-label="Editor sections"
+          id="sections"
+        ></nav>
+        <div class="sidebar-footer">
+          <a href="/" target="_blank">Preview site ↗</a
+          ><button id="logout">End all sessions</button>
+        </div>
+      </aside>
+      <div class="panel">
+        <div class="top">
+          <h1 id="pageTitle">Dashboard</h1>
+          <div class="top-tools">
+            <a href="/" target="_blank" rel="noopener">Preview site ↗</a
+            ><button id="switch">Switch theme</button>
+          </div>
+        </div>
+        <div id="dashboard">
+          <section class="welcome">
+            <small>Portfolio workspace</small>
+            <h2>Welcome back, Mudassir.</h2>
+            <div class="actions">
+              <button data-quick="projects">+ New project</button>
+              <button data-quick="blogs">+ New article</button>
+            </div>
+          </section>
+          <div class="dash-head">
+            <h2>Website overview</h2>
+            <button class="dash-link" id="edit-profile">Edit profile →</button>
+          </div>
+          <div id="overview"></div>
+          <div class="dash-pair">
+            <section class="dash-box">
+              <div class="dash-head">
+                <h2>Recent edits</h2>
+                <button
+                  class="dash-link"
+                  id="draft-filter"
+                  aria-pressed="false"
+                >
+                  Drafts
+                </button>
+              </div>
+              <div id="recent"></div>
+            </section>
+            <section class="dash-box">
+              <div class="dash-head">
+                <h2>Social media</h2>
+                <button class="dash-link" id="client-add">+ Add client</button>
+              </div>
+              <div id="social-list"></div>
+              <button class="dash-link" id="manage-links">
+                Manage accounts →
+              </button>
+            </section>
+          </div>
+          <section class="dash-box" id="publication">
+            <h2>Publication</h2>
+            <p>
+              Drafts are private. Approval updates the public API immediately.
+              Publish separately to update GitHub Pages.
+            </p>
+            <p id="connection"></p>
+            <p id="release">
+              Check the published site after running the workflow.
+            </p>
+            <div class="actions">
+              <button id="check">Check deployment</button
+              ><a
+                href="https://github.com/Mudassirshah5/portfolio/actions/workflows/pages.yml"
+                target="_blank"
+                rel="noopener"
+                >Open publishing workflow ↗</a
+              >
+            </div>
+          </section>
+        </div>
+        <div id="messages" hidden>
+          <div class="mail-actions">
+            <strong id="inboxTotal"></strong
+            ><button class="secondary" id="mailRefresh">Refresh</button>
+          </div>
+          <div class="mail-tools">
+            <label
+              >Search loaded messages<input
+                id="mailSearch"
+                type="search"
+                placeholder="Name, email, phone or text"
+            /></label>
+            <label
+              >Show<select id="mailFilter">
+                <option value="inbox">Inbox</option>
+                <option value="unread">Unread</option>
+                <option value="read">Read</option>
+                <option value="archived">Archived</option>
+                <option value="attention">Check notifications</option>
+              </select></label
+            >
+          </div>
+          <p role="status" id="mailStatus"></p>
+          <div id="mailList"></div>
+          <button id="mailMore" hidden>Load older messages</button>
+        </div>
+        <div id="ac-switch" hidden>
+          <div class="ac-tools">
+            <div id="ac-profiles" role="group" aria-label="Account owner"></div>
+            <button id="ac-new">+ Add client</button>
+          </div>
+          <div id="ac-clients" class="ac-tools" hidden>
+            <label>Client<select id="ac-select"></select></label>
+            <button id="ac-rename" class="secondary">Edit client</button
+            ><button id="ac-browse" class="secondary">All clients</button>
+            <button id="ac-delete" class="secondary">Remove client</button>
+          </div>
+          <dialog id="ac-dialog" aria-labelledby="ac-title">
+            <form id="ac-form">
+              <h2 id="ac-title"></h2>
+              <p id="ac-context"></p>
+              <label
+                ><span id="ac-label"></span
+                ><input id="ac-value" required autocomplete="off"
+              /></label>
+              <button type="button" class="secondary" id="ac-suggest" hidden>
+                Use website link
+              </button>
+              <div id="ac-extra">
+                <label
+                  >Client status<select id="ac-stage">
+                    <option>Active</option>
+                    <option>Prospect</option>
+                    <option>Paused</option>
+                  </select></label
+                >
+                <label
+                  >Private notes (optional)<textarea
+                    id="ac-notes"
+                    rows="3"
+                    maxlength="750"
+                    placeholder="Goals, content plans or next review"
+                  ></textarea>
+                </label>
+                <small
+                  >Keep passwords, access keys and sensitive personal details
+                  out of these notes.</small
+                >
+              </div>
+              <label id="ac-alias-wrap"
+                >Account label (optional)<input
+                  id="ac-alias"
+                  maxlength="48"
+                  placeholder="e.g. Main channel"
+                  autocomplete="off"
+              /></label>
+              <p id="ac-error" role="alert"></p>
+              <div class="ac-tools">
+                <button>Save</button
+                ><button type="button" id="ac-cancel" class="secondary">
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </dialog>
+          <div class="ac-tools" id="ac-strip">
+            <strong id="ac-label-owner"></strong>
+            <button class="secondary" id="ac-toggle"></button>
+          </div>
+          <div class="ac-tools" id="ac-links"></div>
+          <p id="ac-load" role="status"></p>
+        </div>
+        <div id="clients" hidden>
+          <div class="directory-head">
+            <div>
+              <h2>Client directory</h2>
+              <p id="ac-count" role="status"></p>
+            </div>
+            <button class="secondary" id="ac-export">
+              Export private directory ↓
+            </button>
+          </div>
+          <div class="directory-filters">
+            <label
+              >Find a client<input
+                type="search"
+                id="ac-query"
+                placeholder="Client name, platform or handle"
+            /></label>
+            <label
+              >Status<select id="ac-filter">
+                <option value="">All clients</option>
+                <option>Active</option>
+                <option>Prospect</option>
+                <option>Paused</option>
+              </select></label
+            >
+          </div>
+          <div id="ac-grid"></div>
+        </div>
+        <div id="accounts" hidden>
+          <div class="panel-card" id="ac-overview">
+            <small>Private directory</small>
+            <h2 id="ac-owner"></h2>
+            <p id="ac-status" role="status">Loading accounts…</p>
+            <p>
+              Save public profiles here. Analytics access requires separate
+              permission from the owner. Never enter passwords, private links or
+              keys.
+            </p>
+          </div>
+          <div class="directory-filters">
+            <label
+              >Find an account<input
+                id="ac-search"
+                type="search"
+                placeholder="Platform, label or handle"
+            /></label>
+            <label
+              >Show<select id="ac-scope">
+                <option value="">All platforms</option>
+                <option value="saved">Saved accounts</option>
+                <option value="empty">Unused platforms</option>
+              </select></label
+            >
+          </div>
+          <p id="ac-empty" hidden>
+            No matching accounts. Try another search or change the filter.
+          </p>
+          <div id="ac-platforms"></div>
+          <details id="ac-guide">
+            <summary>YouTube setup guide</summary>
+            <ol>
+              <li>
+                Choose the correct profile above. Open
+                <a
+                  href="https://www.youtube.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >YouTube</a
+                >
+                and check the channel shown under your picture. Copy its public
+                @handle or channel URL.
+              </li>
+              <li>
+                Choose <strong>Add channel</strong> and save the handle. Open
+                the saved link to check the channel. This step only saves a
+                reference.
+              </li>
+              <li>
+                For your own channel, open
+                <a
+                  href="https://console.cloud.google.com/projectcreate"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Google Cloud</a
+                >
+                and create a project called Portfolio Analytics. Skip trials and
+                billing.
+              </li>
+              <li>
+                In the project, enable
+                <a
+                  href="https://console.cloud.google.com/apis/library/youtube.googleapis.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >YouTube Data API v3</a
+                >
+                and
+                <a
+                  href="https://console.cloud.google.com/apis/library/youtubeanalytics.googleapis.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >YouTube Analytics API</a
+                >. Both have usage limits.
+              </li>
+              <li>
+                Stop here for now. Google sign-in and read-only analytics come
+                in the next step. For clients, wait for their permission. Keep
+                this dashboard private.
+              </li>
+            </ol>
+          </details>
+        </div>
+        <div id="analytics" hidden>
+          <p id="insHelp">
+            Import only this profile’s files. Use public handles without @ in
+            the Account column. Imports expire on refresh unless you save them
+            in this browser.
+          </p>
+          <div class="ins-tools">
+            <span role="status" id="reportStatus"></span>
+            <button type="button" class="secondary" id="uploadData">
+              ↑ Import CSV
+            </button>
+            <input
+              type="file"
+              accept=".csv"
+              id="csv"
+              aria-label="Search or social data"
+              multiple
+              hidden
+            />
+            <button type="button" id="clientReport" class="secondary" disabled>
+              ↓ Client report</button
+            ><button type="button" id="downloadReport">
+              ↓ Download AI report
+            </button>
+          </div>
+          <div class="ins-tools" id="localTools" hidden>
+            <span id="localState" role="status"></span>
+            <button type="button" id="keepData" class="secondary">
+              Save in browser
+            </button>
+            <button type="button" id="forgetData" class="secondary">
+              Delete saved copy
+            </button>
+          </div>
+          <div class="ins-tools" id="insFilters">
+            <div id="insSources"></div>
+            <select aria-label="Account" id="insAccount"></select>
+            <select aria-label="Google Search breakdown" id="insGroup"></select>
+            <select aria-label="Date range" id="insPeriod">
+              <option value="">All dates</option>
+              <option value="7">Last 7 days</option>
+              <option value="28">Last 28 days</option>
+              <option value="90">Last 90 days</option>
+              <option value="custom">Custom dates</option>
+            </select>
+          </div>
+          <div id="range" hidden>
+            <label>From<input type="date" /></label>
+            <label>Through<input type="date" /></label>
+          </div>
+          <button type="button" id="insBack" class="secondary" hidden>
+            Show all results
+          </button>
+          <p id="insNote"></p>
+          <div id="insBoard" hidden>
+            <div id="insCards"></div>
+            <div id="takeaway">
+              <strong>Key insight</strong> <span id="lead"></span>
+              <span id="tip"></span>
+            </div>
+            <div class="ins-grid">
+              <section class="ins-box">
+                <div class="ins-head">
+                  <h2 id="insChartTitle">Performance</h2>
+                  <select id="insMetric" aria-label="Chart metric"></select>
+                </div>
+                <div id="insChart"></div>
+                <div id="insReadout" aria-live="polite"></div>
+              </section>
+              <section class="ins-box">
+                <h2 id="insMixTitle">Engagement mix</h2>
+                <div id="insMix"></div>
+              </section>
+            </div>
+            <div class="ins-grid" id="insExtra">
+              <section class="ins-box">
+                <h2>Account comparison</h2>
+                <div id="insCompare"></div>
+              </section>
+              <section class="ins-box">
+                <h2>Posting days</h2>
+                <div id="insDays"></div>
+              </section>
+            </div>
+            <section class="ins-box">
+              <div class="ins-head">
+                <h2 id="insTableTitle">Posts</h2>
+                <input
+                  type="search"
+                  id="insSearch"
+                  aria-label="Search table"
+                  placeholder="Search records"
+                />
+              </div>
+              <div id="insTable"></div>
+              <div class="ins-head">
+                <span id="insCount"></span>
+                <div>
+                  <button class="secondary" id="insPrev">Previous</button>
+                  <button class="secondary" id="insNext">Next</button>
+                </div>
+              </div>
+            </section>
+          </div>
+          <div class="ins-tools">
+            <button type="button" id="example" class="secondary">
+              Try sample data
+            </button>
+            <a href="/admin/social-template.csv" download
+              >Social CSV template ↓</a
+            >
+            <button type="button" class="secondary" id="clearReport">
+              Clear view
+            </button>
+          </div>
+          <output id="report"></output>
+          <details id="insText">
+            <summary>Review AI report before sharing</summary>
+            <pre id="reportBody"></pre>
+          </details>
+          <details>
+            <summary>Where do I get the numbers?</summary>
+            <p>
+              In
+              <a
+                href="https://search.google.com/search-console"
+                rel="noopener"
+                target="_blank"
+                >Google Search Console ↗</a
+              >, open Performance, export CSV and unzip it. Select Pages,
+              Devices, Countries, Queries or Dates (sometimes Chart). Use
+              English headings, the same site and period, and one file per
+              breakdown.
+            </p>
+            <p>
+              For social accounts, fill in the template with one row per post.
+              Use short account and post labels, publication date (YYYY-MM-DD)
+              and whole numbers for views, likes, comments and shares. Use the
+              same measurement window. Leave out posts if these counts are
+              unavailable. No passwords or private links.
+            </p>
+            <p>
+              Date filters apply to daily search rows and post dates only. Other
+              search files cover their original export period. Search phrases
+              are hidden. Check page paths and account labels before sharing.
+            </p>
+          </details>
+        </div>
+        <div id="scheduler" class="panel-card" hidden>
+          <small>Reserved for later</small>
+          <h2>Posts &amp; videos</h2>
+          <p>
+            This space is reserved for your future publishing calendar.
+            Scheduling is off. No accounts are connected and nothing will be
+            posted.
+          </p>
+        </div>
+        <div id="library" hidden></div>
+        <div id="preferences" class="panel-card" hidden>
+          <h2>Dashboard appearance</h2>
+          <label
+            >Theme on this device<select id="theme-choice">
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select></label
+          >
+          <p>This setting only affects your dashboard.</p>
+        </div>
+        <div id="settings" hidden>
+          <details>
+            <summary>Backup and recovery</summary>
+            <div class="actions">
+              <button id="export">Export saved data</button
+              ><button id="recover">Load previous revision</button>
+            </div>
+            <label
+              >Load backup or initial migration<input
+                id="import"
+                type="file"
+                accept=".json" /></label
+            ><button id="restore">Confirm and restore loaded data</button>
+          </details>
+          <details>
+            <summary>Change password</summary>
+            <form id="account">
+              <label
+                >Current password<input
+                  name="current"
+                  type="password"
+                  autocomplete="current-password"
+                  required /></label
+              ><label
+                >New password · 14 or more characters, 7 distinct, up to 72
+                bytes<input
+                  name="password"
+                  type="password"
+                  autocomplete="new-password"
+                  required
+                  minlength="14" /></label
+              ><button>Change and end all sessions</button>
+            </form>
+          </details>
+        </div>
+        <div id="workspace" hidden>
+          <aside aria-label="Record list">
+            <label hidden>Collection<select id="type"></select></label
+            ><button id="add">New record</button>
+            <label>Find a record<input id="find" type="search" /></label>
+            <div id="list"></div>
+            <output id="empty"></output>
+          </aside>
+          <form id="editor" hidden>
+            <h2 id="heading"></h2>
+            <small id="timestamp"></small>
+            <div id="form-steps" role="group" aria-label="Editing steps">
+              <button type="button" data-step="0">1 Basics</button>
+              <button type="button" data-step="1">2 Details</button>
+              <button type="button" data-step="2">3 Review</button>
+            </div>
+            <div id="inputs"></div>
+            <div id="record-options" hidden>
+              <button type="button" id="discard">Discard draft</button>
+              <button type="button" id="unpublish">Unpublish</button>
+              <button id="remove" type="button">Delete</button>
+            </div>
+            <div class="actions" id="save-bar">
+              <button type="button" id="preview">Preview</button>
+              <button id="draft">Save as draft</button>
+              <button type="button" id="next-step">Next</button>
+              <button id="publish" hidden>Approve for release</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <dialog id="record-preview" aria-label="Record preview">
+        <button id="device">Phone width</button
+        ><button id="close">Close preview</button
+        ><iframe title="Preview" sandbox="allow-same-origin"></iframe>
+      </dialog>
+    </main>
+  </body>
+</html>
