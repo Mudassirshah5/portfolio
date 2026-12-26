@@ -1,0 +1,5 @@
+<svg viewBox="801 63 230 230" xmlns="http://www.w3.org/2000/svg">
+ <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#f6bc66"/><stop offset="1" stop-color="#ffdc98" stop-opacity=".1"/></linearGradient>
+<circle cx="916" cy="178" r="93" fill="url(#sun)"/>
+<g fill="none" stroke="#e8b76b" opacity=".64"><circle cx="916" cy="178" r="106"/><circle cx="916" cy="178" r="113"/></g>
+</svg>

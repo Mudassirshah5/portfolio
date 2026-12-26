@@ -38,3 +38,7 @@ node tools/check-release.js
 ## If anything goes wrong
 
 If the build fails, leave the last working Pages release in place. For a content mistake, export current data, load the previous revision or a checked private export, review and confirm, then rerun publication. The editor retains only one previous revision. For code, use the last known safe Git revision and matching verified static release. Keep the old unrestricted server offline. Verify the restored version signed out.
+
+## Existing branch-based Pages deployment
+
+This release uses GitHub Pages from main at the repository root. The generated HTML and assets are checked in alongside the server. The Pages configuration excludes server and editor directories. Render serves /admin/ and the API. For later updates, approve edits in Render, then run `node build.js --live && node tools/check-release.js` and synchronize the generated dist files to the root. Remove only obsolete generated files, review the diff and push to main. The workflow instructions above apply only after switching the Pages source to Actions.

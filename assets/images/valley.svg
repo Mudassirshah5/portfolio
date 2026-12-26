@@ -1,0 +1,14 @@
+<svg viewBox="0 0 1200 600" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#68acac"/><stop offset="1" stop-color="#d9e9db"/></linearGradient>
+ <linearGradient id="pine" x2="1" y2=".3"><stop stop-color="#94c7b6"/><stop offset="1" stop-color="#106c69"/></linearGradient>
+ <path id="bird" d="M0 0q9-2 14 6 7-10 18-9-10 2-18 12Q10 2 0 0" fill="#315b59"/>
+</defs>
+<use href="#bird" transform="translate(402 127) rotate(-9)"/><use href="#bird" transform="translate(364 150) scale(.68)"/><use href="#bird" transform="translate(448 112) scale(.55)"/>
+<path d="M0 435 120 376 186 366 287 312 330 304 423 242 487 274 504 268 551 301 644 278 753 315 851 266 895 279 954 238 974 241 1040 193 1056 195 1152 130 1200 90V600H0" fill="url(#mist)" opacity=".44"/>
+<path d="M0 460 86 421 154 414 260 349 277 351 335 320 414 369 485 338 602 399 687 348 755 370 852 327 876 335 946 288 968 300 1095 224 1115 226 1200 169V600H0" fill="url(#mist)" opacity=".72"/>
+<path d="M0 521 142 457 181 455 274 403 343 411 428 369 548 437 655 452 789 396 828 408 936 352 961 353 1075 288 1100 294 1200 247V600H0" fill="url(#pine)" opacity=".46"/>
+<path d="M0 528Q147 441 317 484T685 501Q738 473 826 464T1010 389L1109 361 1200 312V600H0" fill="url(#pine)" opacity=".65"/>
+<path d="M0 548Q237 476 462 555T845 526Q922 495 992 480T1200 393V600H0" fill="url(#pine)" opacity=".8"/>
+<path d="M0 589Q180 544 418 585T911 560Q1015 548 1200 483V600H0" fill="#125c5a"/>
+</svg>

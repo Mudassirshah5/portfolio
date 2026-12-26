@@ -1,0 +1,16 @@
+# Only the generated website is served by GitHub Pages.
+exclude:
+  - data
+  - editor
+  - lib
+  - public
+  - qa
+  - test
+  - tools
+  - node_modules
+  - build.js
+  - server.js
+  - package.json
+  - package-lock.json
+  - "*.md"
+  - ".env.example"
