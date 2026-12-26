@@ -192,11 +192,25 @@ function createApp(db, env, { readRelease = deployed, uploader, notify } = {}) {
 if (require.main === module) {
   const { initializeApp, cert } = require("firebase-admin/app");
   const key = JSON.parse(
-    require("fs").readFileSync(process.env.FIREBASE_KEY_PATH),
+    require("fs").readFileSync(
+      process.env.FIREBASE_KEY_PATH || "/etc/secrets/firebase-key.json",
+    ),
   );
   const db = require("firebase-admin/firestore").getFirestore(
     initializeApp({ credential: cert(key) }),
   );
-  createApp(db, process.env).listen(process.env.PORT || 3000);
+  const app = createApp(db, {
+    ...process.env,
+    ORIGIN:
+      process.env.ORIGIN ||
+      process.env.RENDER_EXTERNAL_URL ||
+      require("./lib/render").api,
+  });
+  require("./lib/initialize")(db)
+    .then(() => app.listen(process.env.PORT || 3000))
+    .catch((error) => {
+      console.error("Failed to initialize portfolio", error.code);
+      process.exit(1);
+    });
 }
 module.exports = createApp;
