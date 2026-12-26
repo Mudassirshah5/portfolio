@@ -5,8 +5,8 @@
 1. Sign in at the Render service under /admin/. If it has been idle, let it wake up. If it shows a retry time, wait that long before trying again.
 2. Open **Backup & security → Backup and recovery → Export saved data** before a batch of changes. Keep that file private and date the copy.
 3. Choose a section from the sidebar or phone selector. Pick an existing record or **New record**. Use clear titles, real dates, HTTPS links and specific outcomes you can support. Preview on desktop and at phone width.
-4. Use **Save as draft** while working. The previous approved version remains public. **Approve for release** makes the new version public immediately through Render. Unpublish hides it from future builds. Existing public copies remain until you replace them.
-5. To update the website, follow [publishing steps 9 and 10](PUBLISH.md#one-time-move-to-your-existing-hosting). A dashboard save alone does not refresh GitHub Pages. Keep a copy of each successful release.
+4. **Save as draft** keeps the edit private. Choose **Review → Publish now** once to make it public. Visitors get approved changes when they open the page or return to that tab after ten seconds.
+5. **Check sync** compares your dashboard with the live API. Pages displays its saved HTML while the service wakes up. If JavaScript is off or the API is unavailable, the old snapshot remains visible. Refresh the static build for crawlers, sitemap changes and permanent removal of old public content. Never publish sensitive content.
 
 ## What to edit
 
@@ -68,7 +68,7 @@ Open **Profile & website** and use **Homepage background** at the top. Choose th
 
 Use **Preview homepage** and **Phone width** to check the text and crop. Close the preview, then **Save as draft** to keep the selection private. Uploads go to the configured media service before a record is saved. Use only images suitable for public hosting. Replacing an image keeps the old Cloudinary file. The demo simulates storage in memory.
 
-Profiles without a background setting use the bundled sunrise. Choosing **Original illustration** stores an empty background. Approval updates the Render version, while GitHub Pages needs a separate publication. Update the backend and editor together so validation recognizes the new fields.
+Profiles without a background setting use the bundled sunrise. Choosing **Original illustration** stores an empty background. Publication updates the live website automatically. Update the backend and editor together so validation recognizes the new fields.
 
 ## Dashboard and navigation
 

@@ -107,9 +107,10 @@ function show(next) {
     " · Last save " +
     (state.updatedAt ? new Date(state.updatedAt).toLocaleString() : "—");
   $("release").textContent =
-    "Deploy approved changes manually in GitHub Actions. Check the result here.";
+    "Approved edits sync automatically when visitors open or return to the site.";
   navigate(current);
 }
+const searchable = new WeakMap();
 function list() {
   $("editor").hidden = true;
   dirty = false;
@@ -124,6 +125,13 @@ function list() {
       "button",
       (x.draft ? "Draft · " : x.pending ? "Edited · " : "") +
         (x.pending?.name || x.pending?.title || x.name || x.title),
+    );
+    searchable.set(
+      btn,
+      [btn.textContent, ...Object.values(x), ...Object.values(x.pending || {})]
+        .filter((v) => typeof v === "string")
+        .join(" ")
+        .toLowerCase(),
     );
     btn.onclick = () => {
       if (guard()) {
@@ -442,19 +450,13 @@ async function savePortfolio(data) {
       .findIndex((x) => x.id === selected);
     if (i >= 0) $("list").children[i].click();
   }
-  statusText("Saved. Approved edits appear on Pages after deployment.");
+  statusText("Saved. Drafts stay private. Approved edits sync automatically.");
 }
 $("editor").onsubmit = (e) => {
   e.preventDefault();
   const draft = e.submitter !== $("publish");
 
-  if (
-    !draft &&
-    !confirm(
-      "Make these changes public on Render now? GitHub Pages updates on the next deployment.",
-    )
-  )
-    return;
+  if (!draft && !confirm("Publish these changes on your website now?")) return;
   run(() => savePortfolio(collect(draft)));
 };
 $("remove").onclick = () => {
@@ -632,15 +634,22 @@ for (const b of document.querySelectorAll("[data-quick]"))
     $("add").click();
   };
 $("find").oninput = () => {
+  const words = $("find").value.trim().toLowerCase().split(/\s+/);
   for (const b of $("list").children)
-    b.hidden = !b.textContent
-      .toLowerCase()
-      .includes($("find").value.toLowerCase());
+    b.hidden = !words.every((w) =>
+      (searchable.get(b) || b.textContent.toLowerCase()).includes(w),
+    );
   $("empty").textContent = $("list").querySelector("button:not([hidden])")
     ? ""
     : "No matching records.";
 };
 
+$("find").onkeydown = (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    $("list").querySelector("button:not([hidden])")?.click();
+  }
+};
 $("discard").onclick = () => {
   if (confirm("Discard this draft and keep the approved version?")) {
     const data = structuredClone(state.data);
@@ -651,7 +660,7 @@ $("discard").onclick = () => {
 $("unpublish").onclick = () => {
   if (
     confirm(
-      "Remove this item from the public API now and from Pages on the next release?",
+      "Remove this item from the live website? The previous static backup may remain visible offline.",
     )
   ) {
     const data = collect(false);
@@ -661,13 +670,16 @@ $("unpublish").onclick = () => {
 };
 $("check").onclick = () =>
   run(async () => {
-    const info = await request("release");
+    const response = await fetch(
+      "/api/page/index.html?version=" +
+        encodeURIComponent(state.publicRevision || state.revision),
+      { cache: "no-store" },
+    );
+    if (!response.ok) throw Error("Unable to verify website sync.");
     $("release").textContent =
-      (info.revision === (state.publicRevision || state.revision)
-        ? "Current revision deployed"
-        : "Different revision online") +
-      " · Public build " +
-      new Date(info.builtAt).toLocaleString();
+      response.status === 204
+        ? "Current revision deployed · Live sync ready"
+        : "Newer changes exist. Refresh the editor.";
   });
 function library() {
   const assets = new Map();

@@ -94,6 +94,29 @@ test("isolated admin session, revision recovery, upload guards and deletion", as
   data.blogs[0].draft = true;
   const first = await (await post("save", { data, revision: "" })).json();
   assert(first.revision);
+  const pageURL = base + "/api/page/";
+  const home = await (await fetch(pageURL + "index.html")).json();
+  assert.equal(home.revision, first.revision);
+  assert.ok(home.html.includes('id="about"'));
+  assert.equal(
+    (await fetch(pageURL + "index.html?version=" + first.revision)).status,
+    204,
+  );
+  const draft = "article-" + data.blogs[0].id + ".html";
+  assert.equal((await (await fetch(pageURL + draft)).json()).missing, true);
+  assert.equal(
+    (await (await fetch(pageURL + "admin.html")).json()).missing,
+    true,
+  );
+  for (const path of [
+    "/admin/login.html",
+    "/admin/login",
+    "/admin.html",
+    "/dashboard",
+  ]) {
+    const redirect = await fetch(base + path, { redirect: "manual" });
+    assert.equal(redirect.headers.get("location"), "/admin/");
+  }
   const directory = () =>
     fetch(base + "/manage/accounts", { headers: { cookie } }).then((r) =>
       r.json(),

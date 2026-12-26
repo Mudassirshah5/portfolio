@@ -112,19 +112,18 @@
             <h2>Publication</h2>
             <p>
               Drafts are private. Approval updates the public API immediately.
-              Publish separately to update GitHub Pages.
+              Your site checks for changes on each visit. If the free server is
+              waking up, visitors may briefly see the saved version.
             </p>
             <p id="connection"></p>
-            <p id="release">
-              Check the published site after running the workflow.
-            </p>
+            <p id="release">Check the live version below.</p>
             <div class="actions">
-              <button id="check">Check deployment</button
+              <button id="check">Check sync</button
               ><a
-                href="https://github.com/Mudassirshah5/portfolio/actions/workflows/pages.yml"
+                href="https://mudassirshah5.github.io/portfolio/"
                 target="_blank"
                 rel="noopener"
-                >Open publishing workflow ↗</a
+                >View public site ↗</a
               >
             </div>
           </section>
@@ -540,7 +539,7 @@
           <aside aria-label="Record list">
             <label hidden>Collection<select id="type"></select></label
             ><button id="add">New record</button>
-            <label>Find a record<input id="find" type="search" /></label>
+            <label>Search this section<input id="find" type="search" /></label>
             <div id="list"></div>
             <output id="empty"></output>
           </aside>
@@ -562,7 +561,7 @@
               <button type="button" id="preview">Preview</button>
               <button id="draft">Save as draft</button>
               <button type="button" id="next-step">Next</button>
-              <button id="publish" hidden>Approve for release</button>
+              <button id="publish" hidden>Publish now</button>
             </div>
           </form>
         </div>

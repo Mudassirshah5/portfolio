@@ -34,6 +34,16 @@ function createApp(db, env, { readRelease = deployed, uploader, notify } = {}) {
     express.json({ limit: "700kb" }),
   );
   app.get("/health", (_, res) => res.json({ ok: true }));
+  app.get(
+    [
+      "/admin/login",
+      "/admin/login.html",
+      "/admin.html",
+      "/dashboard",
+      "/dashboard/",
+    ],
+    (_, res) => res.redirect("/admin/"),
+  );
   app.use(
     "/admin",
     (_, res, next) => {
@@ -97,6 +107,16 @@ function createApp(db, env, { readRelease = deployed, uploader, notify } = {}) {
       next();
     },
   );
+  // The same renderer and published-only snapshot serve both domains.
+  app.get("/api/page/:file", async (req, res) => {
+    res.set("Cache-Control", "no-store");
+    const { data, revision } = await live();
+    const file = req.params.file;
+    if (!routes(data).includes(file))
+      return res.json({ missing: true, revision });
+    if (req.query.version === revision) return res.status(204).end();
+    res.json({ revision, html: render(data, file, revision) });
+  });
   app.get("/api/content", async (_, res) => res.json((await live()).data));
   app.get("/api/snapshot", async (_, res) =>
     res.set("Cache-Control", "no-store").json(await live()),

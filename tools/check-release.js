@@ -2,11 +2,15 @@ const assert = require("node:assert/strict"),
   fs = require("node:fs");
 const dir = "dist/",
   files = fs.readdirSync(dir);
+assert.deepEqual(fs.readdirSync(dir + "admin").sort(), [
+  "index.html",
+  "login.html",
+]);
 const sitemap = fs.readFileSync(dir + "sitemap.xml", "utf8");
 const urls = new Set();
 for (const f of files) {
   assert(
-    /^(assets|site\.js|style\.css|release\.json|robots\.txt|sitemap\.xml|[\w-]+\.html)$/.test(
+    /^(admin|assets|site\.js|style\.css|release\.json|robots\.txt|sitemap\.xml|[\w-]+\.html)$/.test(
       f,
     ),
     f,

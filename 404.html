@@ -9,4 +9,10 @@ nav{display:flex;gap:12px;flex-wrap:wrap}a{padding:12px 20px;border-radius:40px;
 @media(prefers-color-scheme:dark){html{background:#091f23;color:#f4f5ec}a{background:#8fe6cf;color:#102f32}}
 </style></head><body><main><strong>Mudassir. / 404</strong>
 <h1>Page not found.</h1><p>The link may be old or the page may have moved.</p>
-<nav><a href="https://mudassirshah5.github.io/portfolio/">Return home</a><a href="https://mudassirshah5.github.io/portfolio/projects.html">Explore projects</a></nav></main></body></html>
+<nav><a href="https://mudassirshah5.github.io/portfolio/">Return home</a><a href="https://mudassirshah5.github.io/portfolio/projects.html">Explore projects</a></nav></main><script>
+if (location.href.startsWith("https://mudassirshah5.github.io/portfolio/")) {
+  const script = document.createElement("script");
+  script.src = "https://mudassirshah5.github.io/portfolio/site.js";
+  document.body.append(script);
+}
+</script></body></html>

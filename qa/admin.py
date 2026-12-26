@@ -30,7 +30,7 @@ with sync_playwright() as w:
  login()
  p.wait_for_timeout(350)
  p.screenshot(path=sys.argv[1]+'/dashboard.png')
- click('#check');p.wait_for_selector('#release:text("Different revision")')
+ click('#check');p.wait_for_selector('#release:text("Current revision")')
  for width in [320,360,375,390,412,768,1024,1366,1440,1920,2560]:
   p.set_viewport_size(dict(width=width,height=900))
   for key in p.locator('[data-view]').evaluate_all('bs=>bs.map(b=>b.dataset.view)'):
@@ -46,6 +46,11 @@ with sync_playwright() as w:
   p.fill('#find','nothing-matching-zz')
   assert 'No matching' in p.locator('#empty').inner_text()
   view("dashboard")
+ view("projects")
+ p.fill("#find","  loyalty    SQL ")
+ assert p.locator("#list button:visible").count()==1
+ p.press("#find","Enter")
+ assert "velocity" in p.input_value("#inputs [name=title]").lower()
  view("library")
  p.context.grant_permissions(['clipboard-read','clipboard-write'])
  p.locator('.media-grid button').first.click()
