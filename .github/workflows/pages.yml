@@ -7,6 +7,7 @@ on:
     branches: [main]
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: portfolio-pages
   cancel-in-progress: false
@@ -24,6 +25,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      # The repository also serves main via the built-in Pages publisher.
+      # Finish after it so it cannot roll a newer Firestore revision back.
+      - name: Wait for branch deployment on code pushes
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in {1..20}; do
+            status=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA" --jq '[.workflow_runs[] | select(.path=="dynamic/pages/pages-build-deployment")][0].status // "absent"')
+            if [[ "$status" == completed || ("$status" == absent && $i -gt 3) ]]; then break; fi
+            sleep 6
+          done
       - run: node build.js --live
       - run: node tools/check-release.js
       - id: compare

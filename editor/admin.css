@@ -1374,3 +1374,37 @@ html {
     grid-template-columns: 1fr;
   }
 }
+.password-line {
+  position: relative;
+  display: block;
+}
+.password-line input {
+  padding-right: 50px;
+  width: 100%;
+}
+#reveal-password {
+  position: absolute;
+  right: 3px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+}
+#reveal-password:hover {
+  background: var(--card);
+}
+#login .reset-link {
+  text-align: center;
+  font-size: 0.9rem;
+}
+#login output {
+  overflow-wrap: anywhere;
+}

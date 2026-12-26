@@ -18,7 +18,7 @@ with sync_playwright() as w:
  p.goto(base+'/admin/')
  p.fill('#login [name=email]','editor@example.invalid')
  p.fill('#login [name=password]',(Path(sys.argv[1])/'password').read_text().strip())
- p.click('#login button')
+ p.click('#login button[type=submit]')
  p.wait_for_selector('.unread-count:text("1")')
  p.click('[data-view=messages]')
  p.wait_for_selector('.mail-card:has-text("failed")')

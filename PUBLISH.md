@@ -32,13 +32,19 @@ node tools/check-release.js
 6. **Review changes against current main.** Resolve any newer edits before merging. Use Git history so replaced files are removed correctly. Avoid copying new files over the old site. When ready, merge and push yourself and check the GitHub test run.
 7. **Start Render manually.** Follow [private inbox and Gmail setup](CONTACT-SETUP.md) before accepting submissions. Keep the free instance. Set Node 24, build command `npm ci --omit=dev`, start command `npm start` and health path `/health`. Use [.env.example](.env.example) and [the exact settings](README.md#owner-release-sequence). Store actual values only in Render. Deploy manually, open /admin/ and sign in. A successful health check alone cannot confirm database access.
 8. **Import once.** Export any data already present. Under Backup & security → Backup and recovery, load the reviewed candidate and confirm only after checking its contents. Approved data becomes public on Render. Check /api/snapshot, preview each section and test media delivery. Use non-sensitive material. Keep any private draft text out of the public snapshot.
-9. **Release Pages.** Set the GitHub Actions repository variable PUBLISH_PORTFOLIO to `yes`. On main, run Actions → Publish portfolio → Run workflow. Wait for both build and deploy. Disable the variable again between releases if you like.
+9. **Release Pages.** See automatic publishing below.
 10. **Verify.** Visit https://mudassirshah5.github.io/portfolio/ signed out. Compare release.json with the approved revision via the editor. Test a real phone, the CV, project files, original certificates, email, WhatsApp and social links. Verify an unknown nested URL shows the error page. Submit the sitemap if you use Search Console. Search engines decide when to index.
 
 ## If anything goes wrong
 
 If the build fails, leave the last working Pages release in place. For a content mistake, export current data, load the previous revision or a checked private export, review and confirm, then rerun publication. The editor retains only one previous revision. For code, use the last known safe Git revision and matching verified static release. Keep the old unrestricted server offline. Verify the restored version signed out.
 
-## Existing branch-based Pages deployment
+## Automatic publishing
 
-This release uses GitHub Pages from main at the repository root. The generated HTML and assets are checked in alongside the server. The Pages configuration excludes server and editor directories. Render serves /admin/ and the API. For later updates, approve edits in Render, then run `node build.js --live && node tools/check-release.js` and synchronize the generated dist files to the root. Remove only obsolete generated files, review the diff and push to main. The workflow instructions above apply only after switching the Pages source to Actions.
+Publish now updates the live version. GitHub checks for a changed public revision at minutes 13 and 43 each hour. Scheduled jobs can be delayed or skipped. Public standard runners only. Render can wake for a check. No paid service or long-lived token is required. If the build fails, check Actions → Publish portfolio. For a manual retry choose Run workflow on main. Inactive public repos can have schedules disabled after 60 days. Re-enable this workflow if needed. Google and other crawlers choose when to revisit.
+
+For immediate dispatch, optionally create a fine-grained GitHub token scoped to only this repository with Actions read and write. It can run workflows, so keep it private, set an expiration and store only in Render as PAGES_DISPATCH_TOKEN. The scheduled check still runs if the token expires. Do not use a broad personal token.
+
+## Forgotten password
+
+Open the Render editor and click Forgot password. Create the replacement bcrypt hash privately. In Render → portfolio → Environment, replace ADMIN_PASSWORD_HASH with that hash and save and deploy. This replaces any prior dashboard password and invalidates previous sessions. Keep the new password in your password manager and keep the hash private.

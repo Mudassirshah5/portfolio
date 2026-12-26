@@ -676,10 +676,23 @@ $("check").onclick = () =>
       { cache: "no-store" },
     );
     if (!response.ok) throw Error("Unable to verify website sync.");
+    if (response.status !== 204) {
+      $("release").textContent = "Refresh the editor to get newer changes.";
+      return;
+    }
     $("release").textContent =
-      response.status === 204
-        ? "Current revision deployed · Live sync ready"
-        : "Newer changes exist. Refresh the editor.";
+      "Current revision deployed · Checking static copy…";
+    try {
+      const info = await request("release");
+      $("release").textContent =
+        "Current revision deployed · " +
+        (info.revision === (state.publicRevision || state.revision)
+          ? "Static copy up to date"
+          : "Static update pending");
+    } catch {
+      $("release").textContent =
+        "Current revision deployed · Could not check static copy";
+    }
   });
 function library() {
   const assets = new Map();

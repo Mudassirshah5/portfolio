@@ -15,7 +15,7 @@ with sync_playwright() as w:
  def login():
   p.fill('#login [name=email]','editor@example.invalid')
   p.fill('#login [name=password]',Path(sys.argv[1]+'/password').read_text().strip())
-  click('#login button')
+  click('#login button[type=submit]')
   p.wait_for_selector('main:visible')
  def view(key):
   if p.is_visible('#jump'):p.select_option('#jump',key)

@@ -6,7 +6,7 @@
 2. Open **Backup & security → Backup and recovery → Export saved data** before a batch of changes. Keep that file private and date the copy.
 3. Choose a section from the sidebar or phone selector. Pick an existing record or **New record**. Use clear titles, real dates, HTTPS links and specific outcomes you can support. Preview on desktop and at phone width.
 4. **Save as draft** keeps the edit private. Choose **Review → Publish now** once to make it public. Visitors get approved changes when they open the page or return to that tab after ten seconds.
-5. **Check sync** compares your dashboard with the live API. Pages displays its saved HTML while the service wakes up. If JavaScript is off or the API is unavailable, the old snapshot remains visible. Refresh the static build for crawlers, sitemap changes and permanent removal of old public content. Never publish sensitive content.
+5. **Check sync** checks both the live API and static release. GitHub checks twice an hour and automatically publishes changed HTML, project and article pages, and sitemap. Scheduled checks may run late. GitHub may disable schedules after 60 days without repository activity. Re-enable under Actions → Publish portfolio. Older public copies can remain cached.
 
 ## What to edit
 

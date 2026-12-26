@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Reset password · Portfolio</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/admin/admin.css" />
+    <script defer src="/admin/password.js"></script>
+    <script defer src="/admin/bcrypt.js"></script>
+    <script defer src="/admin/reset.js"></script>
+  </head>
+  <body>
+    <div id="sign-in" role="main">
+      <form id="login" method="post" action="/admin/reset.html">
+        <small>Render account required</small>
+        <h1>Reset password</h1>
+        <p>
+          Choose a new password with at least 14 characters. Save it privately.
+          This page creates a hash in your browser. Only the service owner can
+          apply it.
+        </p>
+
+        <div>
+          <label for="login-password">New password</label>
+          <span class="password-line">
+            <input
+              id="login-password"
+              minlength="14"
+              type="password"
+              autocomplete="new-password"
+              required />
+            <button
+              type="button"
+              id="reveal-password"
+              aria-label="Show password"
+              aria-controls="login-password"
+            >
+              <svg
+                width="23"
+                height="23"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                fill="none"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M2 12Q12 -3 22 12Q12 27 2 12Z" />
+                <circle cx="12" cy="12" r="3" />
+                <line x1="3" y1="3" x2="21" y2="21" />
+              </svg></button
+          ></span>
+        </div>
+        <label
+          >Confirm password<input
+            required
+            id="repeat"
+            type="password"
+            autocomplete="new-password"
+        /></label>
+        <button type="submit">Create password hash</button>
+        <output role="status" id="notice"></output>
+        <div id="result" hidden>
+          <label>New hash<input id="hash" readonly /></label>
+          <button type="button" id="copy">Copy hash</button>
+          <p>
+            Open Render → portfolio → Environment → Edit. Replace only
+            <strong>ADMIN_PASSWORD_HASH</strong> with the copied hash. Choose
+            Save and deploy. After the deployment is live, sign in with your new
+            password.
+          </p>
+          <a href="https://dashboard.render.com/" target="_blank" rel="noopener"
+            >Open Render ↗</a
+          >
+        </div>
+        <a href="/admin/">Back to sign in</a>
+      </form>
+    </div>
+  </body>
+</html>

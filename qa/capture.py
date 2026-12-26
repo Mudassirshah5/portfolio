@@ -23,7 +23,7 @@ with sync_playwright() as w:
   p.goto(base+'admin/')
   p.fill('#login [name=email]','editor@example.invalid')
   p.fill('#login [name=password]',Path(sys.argv[2]+'/password').read_text().strip())
-  p.click('#login button')
+  p.click('#login button[type=submit]')
   p.wait_for_selector('main:visible')
  for width,height in [(360,800),(768,1024),(1366,768),(1920,1080)]:
   p.set_viewport_size(dict(width=width,height=height))

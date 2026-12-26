@@ -7,6 +7,7 @@
     <title>Portfolio editor</title>
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/admin/admin.css" />
+    <script defer src="/admin/password.js"></script>
     <script defer src="/schema.js"></script>
     <link rel="stylesheet" href="/admin/dashboard.css" />
     <script defer src="/admin/dashboard.js"></script>
@@ -30,14 +31,41 @@
             name="email"
             autocomplete="username"
             type="email"
-            required /></label
-        ><label
-          >Password<input
-            name="password"
-            type="password"
-            autocomplete="current-password"
-            required /></label
-        ><button>Sign in</button>
+            required
+        /></label>
+        <div>
+          <label for="login-password">Password</label>
+          <span class="password-line">
+            <input
+              id="login-password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              required />
+            <button
+              type="button"
+              id="reveal-password"
+              aria-label="Show password"
+              aria-controls="login-password"
+            >
+              <svg
+                width="23"
+                height="23"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                fill="none"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M2 12Q12 -3 22 12Q12 27 2 12Z" />
+                <circle cx="12" cy="12" r="3" />
+                <line x1="3" y1="3" x2="21" y2="21" />
+              </svg></button
+          ></span>
+        </div>
+        <button type="submit">Sign in</button>
+        <a class="reset-link" href="/admin/reset.html">Forgot password?</a>
       </form>
     </div>
     <main hidden>
@@ -112,8 +140,8 @@
             <h2>Publication</h2>
             <p>
               Drafts are private. Approval updates the public API immediately.
-              Your site checks for changes on each visit. If the free server is
-              waking up, visitors may briefly see the saved version.
+              The static copy for search engines is checked twice an hour.
+              GitHub may delay scheduled runs.
             </p>
             <p id="connection"></p>
             <p id="release">Check the live version below.</p>

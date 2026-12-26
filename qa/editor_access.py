@@ -19,7 +19,7 @@ with sync_playwright() as w:
  audit('login')
  p.fill('#login [name=email]','editor@example.invalid')
  p.fill('#login [name=password]',Path(sys.argv[1]+'/password').read_text().strip())
- p.click('#login button')
+ p.click('#login button[type=submit]')
  p.wait_for_selector('main:visible')
  views=p.locator('[data-view]').evaluate_all('bs=>bs.map(b=>b.dataset.view)')
  for key in views:

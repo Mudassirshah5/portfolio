@@ -33,6 +33,9 @@ function createApp(db, env, { readRelease = deployed, uploader, notify } = {}) {
     require("cookie-parser")(),
     express.json({ limit: "700kb" }),
   );
+  app.get("/admin/bcrypt.js", (_, res) =>
+    res.sendFile(require.resolve("bcryptjs")),
+  );
   app.get("/health", (_, res) => res.json({ ok: true }));
   app.get(
     [
@@ -182,6 +185,7 @@ function createApp(db, env, { readRelease = deployed, uploader, notify } = {}) {
     expires = 0;
     loading = null;
     res.json(state);
+    await require("./lib/publish")(env, state);
   });
   app.get(["/", "/:page"], async (req, res) => {
     const page = req.params.page || "index.html";
@@ -226,7 +230,10 @@ if (require.main === module) {
       process.env.RENDER_EXTERNAL_URL ||
       require("./lib/render").api,
   });
-  require("./lib/initialize")(db)
+  Promise.all([
+    require("./lib/initialize")(db),
+    require("./lib/auth").bindExistingPassword(db, process.env),
+  ])
     .then(() => app.listen(process.env.PORT || 3000))
     .catch((error) => {
       console.error("Failed to initialize portfolio", error.code);
