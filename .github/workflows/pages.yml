@@ -1,6 +1,10 @@
 name: Publish portfolio
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '13,43 * * * *'
+  push:
+    branches: [main]
 permissions:
   contents: read
 concurrency:
@@ -8,8 +12,11 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    if: github.ref == 'refs/heads/main' && vars.PUBLISH_PORTFOLIO == 'yes'
+    if: github.ref == 'refs/heads/main' && github.repository == 'Mudassirshah5/portfolio' && github.event.repository.private == false
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      publish: ${{ steps.compare.outputs.publish }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -19,13 +26,18 @@ jobs:
           node-version: 24
       - run: node build.js --live
       - run: node tools/check-release.js
+      - id: compare
+        run: node tools/check-sync.js
       - uses: actions/upload-pages-artifact@v3
+        if: steps.compare.outputs.publish == 'true'
         with:
           path: dist
           retention-days: 1
   deploy:
     needs: build
+    if: needs.build.outputs.publish == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 8
     permissions:
       pages: write
       id-token: write
