@@ -1,760 +1,864 @@
 {
-  "siteText": {
-    "hero": {
-      "name": "Muhammad Mudassir Shah",
-      "location": "Batkhela, Pakistan",
-      "typingWords": [
-        "Entrepreneur",
-        "Economics Student",
-        "Visionary",
-        "Strategist",
-        "Business Builder"
-      ],
-      "description": "Economics student, aspiring data and business professional, and entrepreneur focused on SQL, data analytics, AI, business research, and startup building. I use data, economics, and technology to understand problems, discover opportunities, build practical solutions, and help turn promising ideas into scalable businesses.",
-      "lookingFor": "Data analytics, SQL, business research, AI-related opportunities, internships, entrepreneurial collaborations, startup-building opportunities, and social media management projects. I am especially interested in helping early-stage founders turn promising ideas into practical, scalable businesses.",
-      "bannerText": "Currently Building: BazUp Media — International Social Media Management Agency"
-    },
-    "about": {
-      "bio1": "I am Muhammad Mudassir Shah — a motivated young entrepreneur and economics student from Batkhela, Pakistan. With a growth-focused mindset and strong entrepreneurial drive, I consistently look for opportunities to create value, solve real problems, and build meaningful ventures.",
-      "bio2": "I believe deeply in starting small, learning fast, and never stopping. My goal is to build businesses that matter and grow into a well-rounded entrepreneur, strategist, and leader — powered by the latest technology.",
-      "cgpa": "3.17"
-    },
-    "stats": {
-      "ventures": "8+",
-      "certifications": "6",
-      "cgpa": "3.17",
-      "languages": "3+"
-    },
-    "contact": {
-      "email": "mmudassirshah634@gmail.com",
-      "phone": "+92 314 3027272",
-      "whatsapp": "923143027272",
-      "location": "Batkhela, Pakistan"
-    },
-    "socials": {
-      "linkedin": "https://www.linkedin.com/in/muhammad-mudassir-shah-855190318",
-      "facebook": "https://www.facebook.com/share/18CXUXec1J/",
-      "twitter": "https://x.com/MMudassirsha",
-      "github": "https://github.com/Mudassirshah5",
-      "instagram": "https://www.instagram.com/muhammadmudassir.shah/",
-      "youtube": "https://www.youtube.com/@TheMUdassirShah"
-    }
-  },
   "certifications": [
     {
-      "id": "cert-1",
-      "title": "AI for Beginners",
-      "issuer": "HP Foundation",
-      "date": "2024",
-      "description": "Foundational training in Artificial Intelligence principles and real-world tools by HP Foundation.",
-      "image": "https://res.cloudinary.com/p3rufct7/image/upload/v1791180142/portfolio/certifications/cert-1_m4u3ik.jpg",
-      "verificationLink": ""
+      "id": "cert-1795441465282",
+      "title": "SEO & Google Ads Masterclass: Running Ads That Convert",
+      "issuer": "Excelerate (supported by Saint Louis University)",
+      "date": "November 2026",
+      "description": "Completed a three-day masterclass on Google Search marketing, covering keyword research, search intent, campaign structure, ad copy, landing page optimization, and KPIs. I applied it to my agency, BazUp Media, by building a 40-keyword research sheet and a full campaign plan.",
+      "image": "https://res.cloudinary.com/p3rufct7/image/upload/v1795441461/portfolio/certifications/Screenshot_20261123_172825_Microsoft_365__Office_-1795441460457-3967.jpg",
+      "verificationLink": "",
+      "order": 1,
+      "draft": false,
+      "featured": "yes"
+    },
+    {
+      "id": "cert-1794372583470",
+      "title": "Certificate of Achievement: Star Performer, Global Learning Innovation Associate Early Remote Internship",
+      "issuer": "Excelerate (supported by Saint Louis University)",
+      "date": "Oct 2026",
+      "description": "Awarded the Star Performer Certificate of Achievement for the Global Learning Innovation Associate Early Remote Internship, supported by Saint Louis University and powered by Excelerate. Worked with an international team to study why initiatives struggle to scale and helped develop a framework for making them repeatable and measurable.",
+      "image": "https://res.cloudinary.com/p3rufct7/image/upload/v1794372571/portfolio/certifications/Screenshot_20261109_130801_Microsoft_365__Office_-1794372570256-9447.jpg",
+      "verificationLink": "",
+      "order": 2,
+      "draft": false,
+      "featured": "yes"
+    },
+    {
+      "id": "cert-1793722286836",
+      "title": "AI & Machine Learning Training Program",
+      "issuer": "Khyber Pakhtunkhwa Information Technology Board (KPITB)",
+      "date": "Oct 2026",
+      "description": "3-month hands-on training in AI and machine learning covering Python, data analysis with NumPy and Pandas, exploratory data analysis, regression and classification pipelines, computer vision with YOLO, and building AI applications with Gemini. Completed three projects: a concrete strength prediction model, a retail shelf detection model, and an AI Stock Analyzer.",
+      "image": "https://res.cloudinary.com/p3rufct7/image/upload/v1793722279/portfolio/certifications/20261024_144700-1793722278472-7581.jpg",
+      "verificationLink": "",
+      "order": 3,
+      "draft": false,
+      "featured": "yes"
+    },
+    {
+      "id": "cert-1791288244401",
+      "title": "SQL Basics for Beginners - Masterclass",
+      "issuer": "Excelerate",
+      "date": "17 September 2026",
+      "description": "Completed a intensive masterclass covering database fundamentals, SQL \nquerying (SELECT, WHERE, ORDER BY), table relationships, JOINs, and data \naggregation. Applied these skills in a capstone project analyzing real sales \ndata for a bike retailer identifying top/underperforming products, loyalty \nprogram candidates, and regional expansion opportunities using SQL. Delivered \nin partnership with Saint Louis University.",
+      "image": "https://res.cloudinary.com/p3rufct7/image/upload/v1791288241/portfolio/certifications/SQL_Certificate-1791288241131-4982.png",
+      "verificationLink": "",
+      "order": 4,
+      "draft": false
     },
     {
       "id": "cert-2",
       "title": "Resume Writing & Job Interviewing",
       "issuer": "HP Foundation",
-      "date": "2024",
+      "date": "10 December 2024",
       "description": "Professional job application, interview preparation, and corporate communication skills.",
       "image": "https://res.cloudinary.com/p3rufct7/image/upload/v1791180144/portfolio/certifications/cert-2_cov4g2.jpg",
-      "verificationLink": ""
+      "verificationLink": "",
+      "order": 5,
+      "draft": false
     },
     {
       "id": "cert-3",
       "title": "Introduction to Cyber Security Awareness",
       "issuer": "HP Foundation",
-      "date": "2024",
+      "date": "14 December 2024",
       "description": "Core cybersecurity defense concepts, data protection, and digital threat prevention.",
       "image": "https://res.cloudinary.com/p3rufct7/image/upload/v1791180146/portfolio/certifications/cert-3_wdkyh7.jpg",
-      "verificationLink": ""
+      "verificationLink": "",
+      "order": 6,
+      "draft": false
     },
     {
       "id": "cert-4",
       "title": "Starting a Small Business",
       "issuer": "HP Foundation",
-      "date": "2024",
+      "date": "14 December 2024",
       "description": "Venture ideation, business planning, market feasibility, and basic financial management.",
       "image": "https://res.cloudinary.com/p3rufct7/image/upload/v1791180147/portfolio/certifications/cert-4_thwpfk.jpg",
-      "verificationLink": ""
+      "verificationLink": "",
+      "order": 7,
+      "draft": false
     },
     {
       "id": "cert-5",
       "title": "Effective Leadership",
       "issuer": "HP Foundation",
-      "date": "2024",
+      "date": "5 July 2025",
       "description": "Leadership strategies, team management, decision making, and conflict resolution.",
       "image": "https://res.cloudinary.com/p3rufct7/image/upload/v1791180149/portfolio/certifications/cert-5_yif583.jpg",
-      "verificationLink": ""
+      "verificationLink": "",
+      "order": 8,
+      "draft": false
     },
     {
       "id": "cert-6",
       "title": "English Communication",
       "issuer": "Fondi App",
-      "date": "2024",
+      "date": "21 July 2024",
       "description": "Advanced conversational English fluency and international professional communication.",
       "image": "https://res.cloudinary.com/p3rufct7/image/upload/v1791180150/portfolio/certifications/cert-6_pe0gmh.jpg",
-      "verificationLink": ""
-    }
-  ],
-  "projects": [
-    {
-      "id": "proj-1",
-      "title": "BazUp Media — Social Media Management Agency",
-      "subtitle": "SMM Agency — Founder",
-      "category": "Digital Marketing",
-      "date": "2025 - Present",
-      "tags": [
-        "Social Media Management",
-        "Reels Creation",
-        "Content Writing",
-        "ElevenLabs",
-        "Midjourney",
-        "Leonardo AI",
-        "Entrepreneurship"
-      ],
-      "description": "Founded a social media management agency targeting clients in the US, UK, and UAE. Leading client outreach and acquisition strategy, manages execution and delivery of content, video editing, and AI-driven creative workflows.",
-      "link": "",
-      "image": "",
-      "proof_url": "",
-      "order": 1,
-      "updatedAt": "2026-10-05T07:05:37.987Z"
-    },
-    {
-      "id": "proj-2",
-      "title": "BizMentor",
-      "subtitle": "AI-Powered Business Mentoring Tool — Google AI Sekho",
-      "category": "Tech & AI",
-      "date": "2025",
-      "tags": [
-        "Artificial Intelligence",
-        "Prompt Engineering",
-        "Business Strategy",
-        "Startup Ideation",
-        "Google AI Sekho"
-      ],
-      "description": "Conceptualized and developed BizMentor — an AI-powered mentoring tool designed to help early-stage entrepreneurs get instant business guidance. Built and pitched for Google AI Sekho.",
-      "link": "",
-      "image": "",
-      "proof_url": "",
-      "order": 2,
-      "updatedAt": "2026-10-05T07:05:40.577Z"
-    },
-    {
-      "id": "proj-3",
-      "title": "Concrete Compressive Strength Prediction",
-      "subtitle": "Machine Learning Regression Project — KPITB AI & ML Training",
-      "category": "Data Analytics",
-      "date": "2025",
-      "tags": [
-        "Python",
-        "Machine Learning",
-        "Gradient Boosting",
-        "NumPy / Pandas",
-        "KPITB"
-      ],
-      "description": "Built a Gradient Boosting regression model to predict concrete compressive strength, completed as the solo project for the KPITB AI & ML training program.",
-      "link": "",
-      "image": "",
-      "proof_url": "",
-      "order": 3,
-      "updatedAt": "2026-10-05T07:05:40.982Z"
-    },
-    {
-      "id": "proj-4",
-      "title": "Personal Portfolio Website",
-      "subtitle": "Built with HTML, CSS, JavaScript & AI Tools",
-      "category": "Tech & AI",
-      "date": "2026",
-      "tags": [
-        "HTML / CSS / JS",
-        "Vibe Coding",
-        "AI Code Editors",
-        "GitHub Pages",
-        "Responsive Design",
-        "Prompt Engineering"
-      ],
-      "description": "Designed and developed this personal portfolio website from scratch using HTML, CSS, and JavaScript. Used vibe coding techniques with AI code editors to build, refine, and deploy a responsive modern developer showcase.",
-      "link": "https://mudassirshah5.github.io/portfolio/",
-      "image": "",
-      "proof_url": "",
-      "order": 4,
-      "updatedAt": "2026-10-05T07:05:42.053Z"
-    },
-    {
-      "id": "proj-5",
-      "title": "Fazal Stone Shining",
-      "subtitle": "Digital Presence Setup — Saudi Arabia",
-      "category": "Business & Entrepreneurship",
-      "date": "2024 - 2025",
-      "tags": [
-        "Logo Design",
-        "WhatsApp Business",
-        "Haraj Marketplace",
-        "Digital Marketing"
-      ],
-      "description": "Helped digitize my father's marble and tile cleaning business in KSA. Designed a professional logo, set up WhatsApp Business for client communication, and created listings on Haraj marketplace to drive inbound service inquiries.",
-      "link": "",
-      "image": "",
-      "proof_url": "",
-      "order": 5,
-      "updatedAt": "2026-10-05T07:05:42.567Z"
-    },
-    {
-      "id": "proj-6",
-      "title": "Local Business — Digital Setup",
-      "subtitle": "Google Business Profile + Social Media",
-      "category": "Digital Marketing",
-      "date": "2024",
-      "tags": [
-        "Google Business Profile",
-        "Local SEO",
-        "Social Media Setup",
-        "Content Strategy",
-        "Client Work"
-      ],
-      "description": "Set up a complete digital presence for a local business client — including Google Business Profile creation and optimization for local search visibility, social media business accounts, and foundational content strategy.",
-      "link": "",
-      "image": "",
-      "proof_url": "",
-      "order": 6,
-      "updatedAt": "2026-10-05T07:05:43.514Z"
-    },
-    {
-      "id": "proj-7",
-      "title": "LOVCUS",
-      "subtitle": "Artificial Beaded Jewelry Brand",
-      "category": "Business & Entrepreneurship",
-      "date": "2024",
-      "tags": [
-        "Brand Building",
-        "Facebook & Instagram",
-        "TikTok",
-        "WhatsApp Catalogue",
-        "Google Business Profile",
-        "AI Content Creation",
-        "Cash Flow Tracking"
-      ],
-      "description": "Founded and operated LOVCUS independently — managing product design, pricing, customer orders, and full social media across Facebook, Instagram, TikTok, and WhatsApp. Taught invaluable lessons in cash flow and lean operations.",
-      "link": "",
-      "image": "",
-      "proof_url": "",
-      "order": 7,
-      "updatedAt": "2026-10-05T07:05:44.020Z"
-    },
-    {
-      "id": "proj-8",
-      "title": "Fiverr — Freelance Design",
-      "subtitle": "Business Card Design Gig",
-      "category": "Digital Marketing",
-      "date": "2024",
-      "tags": [
-        "Canva",
-        "Business Card Design",
-        "Freelancing",
-        "Marketplace Strategy"
-      ],
-      "description": "Created and launched a freelance business card design gig on Fiverr. Provided practical experience in profile positioning, service packaging, client search intent, and competitive platform mechanics.",
-      "link": "",
-      "image": "",
-      "proof_url": "",
-      "order": 8,
-      "updatedAt": "2026-10-05T07:05:44.977Z"
-    },
-    {
-      "id": "proj-9",
-      "title": "Blogging",
-      "subtitle": "Multi-Topic English Blog — Blogger Platform",
-      "category": "Digital Marketing",
-      "date": "2023 - 2024",
-      "tags": [
-        "Content Writing",
-        "Blogger",
-        "Research",
-        "SEO Basics"
-      ],
-      "description": "Researched, built, and published English blog posts on Blogger covering business, lifestyle, and technology topics. Learned foundational principles of SEO, keyword intent, and content structuring.",
-      "link": "",
-      "image": "",
-      "proof_url": "",
+      "verificationLink": "",
       "order": 9,
-      "updatedAt": "2026-10-05T07:05:45.508Z"
+      "draft": false
     },
     {
-      "id": "proj-10",
-      "title": "Dry Fruits Processing",
-      "subtitle": "Dehydrated Fruit Venture",
-      "category": "Economics",
-      "date": "2023",
-      "tags": [
-        "Product Development",
-        "Market Research",
-        "Operations",
-        "Own Initiative"
-      ],
-      "description": "Independently conceived and launched a fruit dehydration business — processing mangoes, bananas, and strawberries for local and online sale. Provided hands-on insights into production capacity, unit economics, and operational planning.",
-      "link": "",
-      "image": "",
-      "proof_url": "",
+      "id": "cert-1",
+      "title": "AI for Beginners",
+      "issuer": "HP Foundation",
+      "date": "10 December 2024",
+      "description": "Foundational training in Artificial Intelligence principles and real-world tools by HP Foundation.",
+      "image": "https://res.cloudinary.com/p3rufct7/image/upload/v1791180142/portfolio/certifications/cert-1_m4u3ik.jpg",
+      "verificationLink": "",
       "order": 10,
-      "updatedAt": "2026-10-05T07:05:46.443Z"
+      "draft": false
     }
   ],
-  "cv": {
-    "url": "https://res.cloudinary.com/p3rufct7/image/upload/v1791180154/portfolio/cvs/MudassirShahCV_r4kgie.pdf",
-    "filename": "MudassirShahCV.pdf",
-    "size": 71324,
-    "mimetype": "application/pdf",
-    "updatedAt": "2026-10-05T06:02:46.302Z"
-  },
   "blogs": [
     {
       "id": "blog-1",
-      "title": "From Batkhela to Business: My Unfiltered Journey as a 19-Year-Old Founder",
+      "title": "My Unfiltered Journey as a 19-Year-Old Founder",
       "category": "My Story",
       "date": "March 2026",
-      "readTime": "2 min read",
-      "excerpt": "Every founder has a starting line. For me, it began in Batkhela with a desire to build independence. This is a transparent look at the early failures that shaped my business acumen...",
-      "content": "We live in a digital culture that aggressively romanticizes the entrepreneur. But behind every founder who builds something of actual consequence, there is a quiet, often painful phase of absolute ambiguity. My journey began in that exact place of blur and uncertainty.\n\n\r\n          Looking back at the opening days of 2025, I had no roadmap. I was nineteen, living in Batkhela, Pakistan, and constantly overwhelmed by my own ambitions. I knew I wanted to build something substantial, but I lacked both the \"what\" and the \"how.\"\n\n\r\n          \n\n### Fighting the Gravity of My Environment\n\n\r\n          Choosing the path of a solo founder meant fighting a war of attrition on multiple fronts. The odds were heavily stacked against me: scarce capital, total geographic isolation from tech hubs, and a cultural environment that often ridiculed unconventional ambition.\n\n\r\n          \n\n### The Internet as the Ultimate Equalizer\n\n\r\n          Because my physical environment offered friction instead of answers, my bedroom became a global classroom, and the internet became my ultimate mentor. I studied the operational models of global icons and focused heavily on building elite communication skills. I realized a harsh truth: You can have the greatest business idea in the world, but if you cannot communicate its value to a stranger, it dies in your head.\n\n\r\n          \n\n### Paying the \"Tuition Fees\" of Real-World Failure\n\n\r\n          I started building. And almost immediately, I started failing. I launched freelance profiles with zero traction. I started a multi-topic blog that I couldn't afford to host. I researched dry fruit processing, and later launched LOVCUS, a physical jewelry brand that eventually had to close due to a lack of capital.\n\n\r\n          Society calls these closures \"failures.\" I firmly reject that word. They were the necessary tuition fees for my real-world business education. They taught me to look at data over emotion and to pivot when resources didn't align with reality.\n\n\r\n          \n\n### The Road Ahead\n\n\r\n          Today, my journey has brought me to an incredible intersection. I am pursuing a BS in Economics while simultaneously building an AI-powered social media management agency from the ground up. To anyone reading this who feels limited by their bank account or geography: Stop waiting for perfect conditions. Start with the internet, master free digital tools, expect the failures, and put your skin in the game. Let's build.",
+      "excerpt": "Every founder has a starting line. For me, it began from my town with a desire to build independence. This is a transparent look at the early failures that shaped my business acumen...",
+      "content": "We live in a digital culture that aggressively romanticizes the entrepreneur. But behind every founder who builds something of actual consequence, there is a quiet, often painful phase of absolute ambiguity. My journey began in that exact place of blur and uncertainty.\n\n\n Looking back at the opening days of 2025, I had no roadmap. I was nineteen, living in small town of KPK, Pakistan, and constantly overwhelmed by my own ambitions. I knew I wanted to build something substantial, but I lacked both the \"what\" and the \"how.\"\n\n\n          \n\n### Fighting the Gravity of My Environment\n\n\nChoosing the path of a solo founder meant fighting a war of attrition on multiple fronts. The odds were heavily stacked against me: scarce capital, total geographic isolation from tech hubs, and a cultural environment that often ridiculed unconventional ambition.\n\n\n          \n\n### The Internet as the Ultimate Equalizer\n\n\nBecause my physical environment offered friction instead of answers, my bedroom became a global classroom, and the internet became my ultimate mentor. I studied the operational models of global icons and focused heavily on building elite communication skills. I realized a harsh truth: You can have the greatest business idea in the world, but if you cannot communicate its value to a stranger, it dies in your head.\n\n\n          \n\n### Paying the \"Tuition Fees\" of Real-World Failure\n\n\nI started building. And almost immediately, I started failing. I launched freelance profiles with zero traction. I started a multi-topic blog that I couldn't afford to host. I researched dry fruit processing, and later launched LOVCUS, a physical jewelry brand that eventually had to close due to a lack of capital.\n\n\n          Society calls these closures \"failures.\" I firmly reject that word. They were the necessary tuition fees for my real-world business education. They taught me to look at data over emotion and to pivot when resources didn't align with reality.\n\n\n          \n\n### The Road Ahead\n\n\n          Today, my journey has brought me to an incredible intersection. I am pursuing a BS in Economics while simultaneously building an AI-powered social media management agency from the ground up. To anyone reading this who feels limited by their bank account or geography: Stop waiting for perfect conditions. Start with the internet, master free digital tools, expect the failures, and put your skin in the game. Let's build.",
       "image": "",
-      "tags": [
-        "My Story",
-        "AI",
-        "Automation",
-        "Startup",
-        "Entrepreneurship",
-        "Business"
-      ],
+      "tags": "My Story, AI, Automation, Startup, Entrepreneurship, Business",
       "order": 1,
-      "updatedAt": "2026-10-05T07:21:47.940Z"
+      "updatedAt": "2026-10-08T16:09:14.000Z",
+      "draft": false
     },
     {
       "id": "blog-2",
       "title": "The Lean Startup Approach: Why Building an MVP Fast Matters",
       "category": "Business Strategy",
       "date": "March 2026",
-      "readTime": "2 min read",
       "excerpt": "Perfection is the enemy of progress in the modern startup ecosystem. Waiting months to launch a 'perfect' product often leads to wasted resources...",
       "content": "One of the biggest mistakes a new founder can make is building in a vacuum. You spend weeks, months, or even years trying to polish every single feature of your product or service before showing it to a single customer. The problem? You might be building something nobody actually wants to pay for.\n\n\r\n          The Lean Startup methodology changes this completely. Instead of a massive launch, you build a \"Minimum Viable Product\" (MVP). This is the absolute bare-bones version of your idea that still solves the core problem for the user.\n\n\r\n          \n\n### Why Speed Beats Polish\n\n\r\n          By launching fast, you get immediate, real-world data. If customers complain about a missing feature, you know exactly what to build next. If nobody buys it, you saved yourself months of wasted time and money. Prioritizing speed over aesthetics allows your startup to stay agile, preserve cash flow, and pivot rapidly based on what the market actually demands.",
       "image": "",
-      "tags": [
-        "Business Strategy",
-        "AI",
-        "Automation",
-        "Startup",
-        "Entrepreneurship"
-      ],
+      "tags": "Business Strategy, AI, Automation, Startup, Entrepreneurship",
       "order": 2,
-      "updatedAt": "2026-10-05T07:21:50.278Z"
+      "updatedAt": "2026-10-05T07:21:50.278Z",
+      "draft": false
     },
     {
       "id": "blog-3",
       "title": "Leveraging AI to Automate Manual Workflows",
       "category": "Technology",
       "date": "March 2026",
-      "readTime": "2 min read",
       "excerpt": "Artificial Intelligence is no longer just a buzzword; it's a digital employee ready to handle your repetitive tasks. By integrating AI tools, small businesses can operate with massive efficiency...",
       "content": "For solo founders and small businesses, the biggest bottleneck is always time. You are the CEO, the marketing department, the customer service rep, and the janitor. Traditionally, scaling meant hiring a large team, which required massive capital. Today, AI bridges that gap.\n\n\r\n          \n\n### Building Your Digital Workforce\n\n\r\n          By setting up smart workflows, you can automate up to 70% of your daily operational friction. Large Language Models (like ChatGPT or Claude) can draft your emails and write your social media captions. Image generators (like Midjourney) can handle your graphic design. Voice synthesis (like ElevenLabs) can create professional voiceovers for your content in minutes.\n\n\r\n          Adopting AI isn't about replacing human creativity; it's about eliminating the boring, manual mechanics of business so you have the mental energy to focus on high-level strategy and client acquisition.",
       "image": "",
-      "tags": [
-        "Technology",
-        "AI",
-        "Automation",
-        "Business"
-      ],
+      "tags": "Technology, AI, Automation, Business",
       "order": 3,
-      "updatedAt": "2026-10-05T07:21:50.924Z"
+      "updatedAt": "2026-10-05T07:21:50.924Z",
+      "draft": false
+    }
+  ],
+  "projects": [
+    {
+      "id": "project-1791294824950",
+      "title": "Velocity Bikes — SQL Business Insights & Sales Analysis",
+      "subtitle": "Junior Data Analyst — SQL Capstone Project",
+      "description": "As a Junior Data Analyst at Velocity Bikes, I analyzed customer, product, and order data using SQL to uncover actionable business insights across three states: New York, California, and Texas. The goal was to understand product performance, identify loyalty program candidates, evaluate regional sales differences, and recommend inventory strategies.",
+      "category": "Data Analytics",
+      "date": "September 2026",
+      "tags": "SQL, MySQL, Data Analysis, Business Intelligence, Data Visualization, Customer Segmentation, Sales Analytics, Inventory Management",
+      "link": "",
+      "image": "https://res.cloudinary.com/p3rufct7/image/upload/v1791294819/portfolio/projects/Velocity_Bikes__SQL_Sales_Dashboard-1791294817685-8525.png",
+      "proof_url": "https://res.cloudinary.com/p3rufct7/raw/upload/v1791294608/portfolio/projects/Business_Insights_Report_SQL-1791294608073-272",
+      "order": 1,
+      "updatedAt": "",
+      "draft": false,
+      "featured": "yes",
+      "role": "Junior Data Analyst — SQL Capstone Project",
+      "tools": "SQL, MySQL, Data Analysis, Business Intelligence, Data Visualization, Customer Segmentation, Sales Analytics, Inventory Management",
+      "results": "Key findings revealed that 2016 model bikes significantly outsold newer 2018 models (3,489 units vs. 870 units) regardless of price point, indicating model year not price is the strongest sales driver. New York has the largest customer base (1,019) but the lowest revenue per customer ($5,717.61), while Texas has the fewest customers (142) but the highest revenue per customer ($6,778.88), signaling a strong expansion opportunity. For loyalty programs, I identified that top spenders aren't always the most frequent buyers Pamelia Newman spent $37,801 across 11 orders, while Shena Carter spent $27,618 across just 4 orders suggesting rewards should target both high value and high frequency customers. I also developed a differentiated strategy for slow moving products: discount low price slow movers to clear stock, but retain and market high price slow movers that still generate meaningful revenue.\n\nThe project delivered 7 SQL queries covering top/bottom sellers, loyalty candidates, regional performance, marketing priorities, discount vs. discontinuation decisions, model year trends, and expansion opportunities, culminating in 6 actionable business recommendations for Velocity Bikes."
+    },
+    {
+      "id": "project-1791289391125",
+      "title": "Shelf Inventory Detection — Computer Vision Retail Monitoring",
+      "subtitle": "Computer Vision Project — Solo Developer & Researcher",
+      "description": "Built a computer vision system to automate retail shelf inventory monitoring, eliminating the need for staff to manually walk aisles checking for empty or low stock. I collected and annotated 129 supermarket shelf images in Roboflow, labeling two classes (empty-shelf and low_stock) plus background images of fully stocked shelves to reduce false positives. After preprocessing and augmentation (flips and brightness changes), the dataset grew to 308 images. I trained a YOLOv11 Nano model on a Colab T4 GPU, chosen for its speed and real time suitability.\n\nThe empty shelf class performed strongly at 73% mAP50, while the low stock class reached 40% mAP50 limited by only 9 training examples, a clear case of class imbalance. Extending training from 30 to 130 epochs improved low stock recall from 11% to 33%. For real world validation, I tested on video from a completely different store. I found and fixed a counting bug where the same empty section was repeatedly counted across every frame, implementing ByteTrack object tracking to assign persistent IDs and count unique physical gaps bringing the result down to 3 genuine unique empty shelf sections. This project demonstrates a full computer vision pipeline: data collection, annotation, augmentation, training, honest evaluation, real world testing, and an iterative bug fix.",
+      "category": "Tech & AI",
+      "date": "August 2026",
+      "tags": "Python, YOLOv11, Object Detection, Computer Vision, Roboflow, ByteTrack, Data Annotation, Data Augmentation, Google Colab, Model Evaluation",
+      "link": "",
+      "image": "https://res.cloudinary.com/p3rufct7/image/upload/v1791289377/portfolio/projects/WhatsApp_Image_2026-10-06_at_5_22_33_PM-1791289376906-6291.jpg",
+      "proof_url": "https://res.cloudinary.com/p3rufct7/raw/upload/v1791289388/portfolio/projects/Shelf_Inventory_Presentation_Notes__1_-1791289388037-2538",
+      "order": 2,
+      "updatedAt": "",
+      "draft": false,
+      "featured": "yes"
+    },
+    {
+      "id": "project-1791287972675",
+      "title": "AI Stock Analyzer",
+      "subtitle": "Evidence Based Stock Analysis| AI Developer",
+      "description": "A web app built as the final project of the 3 month KPITB AI & ML training. It brings stock prices, financial data, and news into one place, so people don't have to check several sources to understand a company.\n\nThe app collects real market data, financial information, and relevant news. Python code processes the data and runs the financial calculations. The prepared evidence is then sent to Google Gemini, which returns a structured BUY vs SELL assessment with supporting reasoning.\n\nThe main focus is transparency. Each result includes an Evidence Trace showing the factors that support the assessment and the ones that contradict it, along with an Evidence Quality rating so users can see how reliable the underlying data is.\n\nKey learnings: connecting external APIs to an AI application, running calculations in Python before data reaches the model, how much data quality affects AI output, and designing AI that shows its evidence instead of sounding overconfident.\n\nEducational and research tool, not financial advice.",
+      "category": "Tech & AI",
+      "date": "27 September 2026",
+      "tags": "Python, React, Google Gemini, Generative AI, REST APIs, Financial Data, Prompt Engineering, Data Analysis",
+      "link": "https://github.com/Mudassirshah5/AI_Stock_Analyser.git",
+      "image": "https://res.cloudinary.com/p3rufct7/image/upload/v1791287963/portfolio/projects/Screenshot_2026-10-06_144522-1791287962760-1825.png",
+      "proof_url": "https://res.cloudinary.com/p3rufct7/raw/upload/v1791287963/portfolio/projects/AI_Stock_Analyzer-1791287962389-9496",
+      "order": 3,
+      "updatedAt": "2026-10-06T14:18:49.000Z",
+      "draft": false,
+      "featured": "yes"
+    },
+    {
+      "id": "proj-2",
+      "title": "BizMentor",
+      "subtitle": "AI-Powered Business Mentoring Tool — Google AI Sekho",
+      "description": "Conceptualized and developed BizMentor — an AI-powered mentoring tool designed to help early-stage entrepreneurs get instant business guidance. Built and pitched for Google AI Sekho.",
+      "category": "Tech & AI",
+      "date": "2025",
+      "tags": "Artificial Intelligence, Prompt Engineering, Business Strategy, Startup Ideation, Google AI Sekho",
+      "link": "",
+      "image": "https://res.cloudinary.com/p3rufct7/image/upload/v1791295310/portfolio/projects/BizMentor_AI_Business_Roadmap-1791295308793-1511.png",
+      "proof_url": "",
+      "order": 4,
+      "updatedAt": "2026-10-06T14:01:56.000Z",
+      "draft": false
+    },
+    {
+      "id": "proj-1",
+      "title": "BazUp Media — Social Media Management Agency",
+      "subtitle": "SMM Agency — Founder",
+      "category": "Digital Marketing",
+      "date": "2025 - Present",
+      "tags": "Social Media Management, Reels Creation, Content Writing, ElevenLabs, Midjourney, Leonardo AI, Entrepreneurship",
+      "description": "Founded a social media management agency targeting clients in the US, UK, and UAE. Leading client outreach and acquisition strategy, manages execution and delivery of content, video editing, and AI-driven creative workflows.",
+      "link": "",
+      "image": "",
+      "proof_url": "",
+      "order": 5,
+      "updatedAt": "2026-10-05T07:05:37.987Z",
+      "draft": false,
+      "status": "Ongoing"
+    },
+    {
+      "id": "proj-3",
+      "title": "Concrete Compressive Strength Prediction",
+      "subtitle": "Machine Learning Regression Project — KPITB AI & ML Training",
+      "description": "Built a Gradient Boosting regression model to predict concrete compressive strength, completed as the solo project for the KPITB AI & ML training program.",
+      "category": "Data Analytics",
+      "date": "September 2026",
+      "tags": "Python, Machine Learning, Gradient Boosting, NumPy / Pandas, KPITB",
+      "link": "",
+      "image": "https://res.cloudinary.com/p3rufct7/image/upload/v1791288934/portfolio/projects/WhatsApp_Image_2026-10-06_at_5_15_02_PM-1791288934107-1702.jpg",
+      "proof_url": "",
+      "order": 6,
+      "updatedAt": "2026-10-06T12:15:37.000Z",
+      "draft": false
+    },
+    {
+      "id": "proj-4",
+      "title": "Personal Portfolio Website — AI-Assisted Full-Stack Build",
+      "subtitle": "Vibe Coder — AI-Assisted Web Development",
+      "description": "Designed and shipped my personal portfolio website using an AI assisted (vibe coding) workflow with Claude, ChatGPT, and Antigravity. I handled the architecture, decisions, integrations, and deployment while using AI tools to write and refine the code. The result is a live, responsive developer showcase with a real backend, not just a static page.\n\nThe frontend is built with HTML, CSS, and JavaScript and deployed via GitHub Pages. Behind it, I set up and connected Firebase for data and app infrastructure, Cloudinary for media handling, and Render for backend hosting then wired in APIs to connect the frontend to live backend functionality. This project reflects my ability to plan, integrate, and ship a complete product using modern AI assisted development, and it serves as the central hub for all my other projects.",
+      "category": "Tech & AI",
+      "date": "Feb 2025",
+      "tags": "HTML, CSS, JavaScript, Firebase, Cloudinary, Render, REST APIs, Vibe Coding, Claude, ChatGPT, Antigravity, GitHub Pages",
+      "link": "https://mudassirshah5.github.io/portfolio/",
+      "image": "https://res.cloudinary.com/p3rufct7/image/upload/v1791296182/portfolio/projects/AI-Powered_Portfolio_Showcase-1791296180537-7676.png",
+      "proof_url": "",
+      "order": 7,
+      "updatedAt": "2026-10-06T14:16:26.000Z",
+      "draft": false
+    },
+    {
+      "id": "proj-5",
+      "title": "Fazal Stone Shining",
+      "subtitle": "Digital Presence Setup — Saudi Arabia",
+      "description": "Helped digitize my father's marble and tile cleaning business in KSA. Designed a professional logo, set up WhatsApp Business for client communication, and created listings on Haraj marketplace to drive inbound service inquiries.",
+      "category": "Business & Entrepreneurship",
+      "date": "2024 - 2025",
+      "tags": "Logo Design, WhatsApp Business, Haraj Marketplace, Digital Marketing",
+      "link": "",
+      "image": "",
+      "proof_url": "",
+      "order": 8,
+      "updatedAt": "2026-10-05T07:05:42.567Z",
+      "draft": false
+    },
+    {
+      "id": "proj-6",
+      "title": "Local Business — Digital Setup",
+      "subtitle": "Google Business Profile + Social Media",
+      "description": "Set up a complete digital presence for a local business client — including Google Business Profile creation and optimization for local search visibility, social media business accounts, and foundational content strategy.",
+      "category": "Digital Marketing",
+      "date": "2024",
+      "tags": "Google Business Profile, Local SEO, Social Media Setup, Content Strategy, Client Work",
+      "link": "",
+      "image": "",
+      "proof_url": "",
+      "order": 9,
+      "updatedAt": "2026-10-05T07:05:43.514Z",
+      "draft": false
+    },
+    {
+      "id": "proj-7",
+      "title": "LOVCUS",
+      "subtitle": "Artificial Beaded Jewelry Brand",
+      "description": "Founded and operated LOVCUS independently — managing product design, pricing, customer orders, and full social media across Facebook, Instagram, TikTok, and WhatsApp. Taught invaluable lessons in cash flow and lean operations.",
+      "category": "Business & Entrepreneurship",
+      "date": "2024",
+      "tags": "Brand Building, Facebook & Instagram, TikTok, WhatsApp Catalogue, Google Business Profile, AI Content Creation, Cash Flow Tracking",
+      "link": "",
+      "image": "",
+      "proof_url": "",
+      "order": 10,
+      "updatedAt": "2026-10-05T07:05:44.020Z",
+      "draft": false
+    },
+    {
+      "id": "proj-8",
+      "title": "Fiverr — Freelance Design",
+      "subtitle": "Business Card Design Gig",
+      "description": "Created and launched a freelance business card design gig on Fiverr. Provided practical experience in profile positioning, service packaging, client search intent, and competitive platform mechanics.",
+      "category": "Digital Marketing",
+      "date": "2024",
+      "tags": "Canva, Business Card Design, Freelancing, Marketplace Strategy",
+      "link": "",
+      "image": "",
+      "proof_url": "",
+      "order": 11,
+      "updatedAt": "2026-10-05T07:05:44.977Z",
+      "draft": false
+    },
+    {
+      "id": "proj-9",
+      "title": "Blogging",
+      "subtitle": "Multi-Topic English Blog — Blogger Platform",
+      "description": "Researched, built, and published English blog posts on Blogger covering business, lifestyle, and technology topics. Learned foundational principles of SEO, keyword intent, and content structuring.",
+      "category": "Digital Marketing",
+      "date": "2023 - 2024",
+      "tags": "Content Writing, Blogger, Research, SEO Basics",
+      "link": "",
+      "image": "",
+      "proof_url": "",
+      "order": 12,
+      "updatedAt": "2026-10-05T07:05:45.508Z",
+      "draft": false
+    },
+    {
+      "id": "proj-10",
+      "title": "Dry Fruits Processing",
+      "subtitle": "Dehydrated Fruit Venture",
+      "description": "Independently conceived and launched a fruit dehydration business — processing mangoes, bananas, and strawberries for local and online sale. Provided hands-on insights into production capacity, unit economics, and operational planning.",
+      "category": "Economics",
+      "date": "2023",
+      "tags": "Product Development, Market Research, Operations, Own Initiative",
+      "link": "",
+      "image": "",
+      "proof_url": "",
+      "order": 13,
+      "updatedAt": "2026-10-05T07:05:46.443Z",
+      "draft": false
     }
   ],
   "skills": [
     {
       "id": "skill-1",
       "name": "Startup Idea Development",
-      "category": "Entrepreneurship & Startup Building",
-      "level": "90%",
-      "icon": "fas fa-lightbulb",
+      "category": "Entrepreneurship",
       "description": "Ideation, opportunity evaluation, and problem-solution fit.",
       "order": 1,
-      "updatedAt": "2026-10-05T07:05:46.942Z"
+      "updatedAt": "2026-10-05T07:05:46.942Z",
+      "draft": false
     },
     {
       "id": "skill-2",
       "name": "Problem Identification",
-      "category": "Entrepreneurship & Startup Building",
-      "level": "85%",
-      "icon": "fas fa-search",
+      "category": "Economics and business research",
       "description": "Identifying real-world friction and market pain points.",
       "order": 2,
-      "updatedAt": "2026-10-05T07:05:47.881Z"
+      "updatedAt": "2026-10-05T07:05:47.881Z",
+      "draft": false
     },
     {
       "id": "skill-3",
       "name": "Market Research",
-      "category": "Entrepreneurship & Startup Building",
-      "level": "85%",
-      "icon": "fas fa-chart-line",
+      "category": "Economics and business research",
       "description": "Target market analysis, competitor benchmarking, and customer surveys.",
       "order": 3,
-      "updatedAt": "2026-10-05T07:05:48.588Z"
+      "updatedAt": "2026-10-05T07:05:48.588Z",
+      "draft": false
     },
     {
       "id": "skill-4",
       "name": "Business Model Development",
-      "category": "Entrepreneurship & Startup Building",
-      "level": "88%",
-      "icon": "fas fa-sitemap",
+      "category": "Entrepreneurship",
       "description": "Lean canvas, value proposition design, and revenue stream modeling.",
       "order": 4,
-      "updatedAt": "2026-10-05T07:05:49.370Z"
+      "updatedAt": "2026-10-05T07:05:49.370Z",
+      "draft": false
     },
     {
       "id": "skill-5",
       "name": "Business Planning",
-      "category": "Entrepreneurship & Startup Building",
-      "level": "85%",
-      "icon": "fas fa-clipboard-list",
+      "category": "Entrepreneurship",
       "description": "Feasibility studies, operational roadmaps, and growth milestones.",
       "order": 5,
-      "updatedAt": "2026-10-05T07:05:50.090Z"
+      "updatedAt": "2026-10-05T07:05:50.090Z",
+      "draft": false
     },
     {
       "id": "skill-6",
       "name": "Opportunity Analysis",
-      "category": "Entrepreneurship & Startup Building",
-      "level": "85%",
-      "icon": "fas fa-bullseye",
+      "category": "Entrepreneurship",
       "description": "Sizing market opportunities and evaluating early unit economics.",
       "order": 6,
-      "updatedAt": "2026-10-05T07:05:50.883Z"
+      "updatedAt": "2026-10-05T07:05:50.883Z",
+      "draft": false
     },
     {
       "id": "skill-7",
       "name": "Early-Stage Startup Strategy",
-      "category": "Entrepreneurship & Startup Building",
-      "level": "88%",
-      "icon": "fas fa-rocket",
+      "category": "Entrepreneurship",
       "description": "Bootstrapping, lean startup execution, and agile MVP testing.",
       "order": 7,
-      "updatedAt": "2026-10-05T07:05:51.630Z"
+      "updatedAt": "2026-10-05T07:05:51.630Z",
+      "draft": false
     },
     {
       "id": "skill-8",
       "name": "Founder & Startup Collaboration",
-      "category": "Entrepreneurship & Startup Building",
-      "level": "90%",
-      "icon": "fas fa-handshake",
+      "category": "Entrepreneurship",
       "description": "Team alignment, networking, co-founder dynamics, and cross-functional leadership.",
       "order": 8,
-      "updatedAt": "2026-10-05T07:05:52.453Z"
+      "updatedAt": "2026-10-05T07:05:52.453Z",
+      "draft": false
     },
     {
       "id": "skill-9",
       "name": "Data Analytics (Foundations)",
-      "category": "Data & Analytics",
-      "level": "85%",
-      "icon": "fas fa-chart-line",
+      "category": "Data analytics and SQL",
       "description": "Statistical analysis, spreadsheet modeling, and exploratory data analysis.",
       "order": 9,
-      "updatedAt": "2026-10-05T07:05:53.087Z"
+      "updatedAt": "2026-10-05T07:05:53.087Z",
+      "draft": false,
+      "proficiency": "Foundational knowledge"
     },
     {
       "id": "skill-10",
       "name": "SQL (Foundations)",
-      "category": "Data & Analytics",
-      "level": "80%",
-      "icon": "fas fa-database",
+      "category": "Data analytics and SQL",
       "description": "Relational queries, joins, aggregations, and business metrics extraction.",
       "order": 10,
-      "updatedAt": "2026-10-05T07:05:53.985Z"
+      "updatedAt": "2026-10-05T07:05:53.985Z",
+      "draft": false,
+      "proficiency": "Applied project experience",
+      "evidence": "project-project-1791294824950.html"
     },
     {
       "id": "skill-11",
       "name": "Python (Basic)",
-      "category": "Data & Analytics",
-      "level": "75%",
-      "icon": "fab fa-python",
+      "category": "Python and machine learning",
       "description": "Scripting, basic automation, and data wrangling with Pandas/NumPy.",
       "order": 11,
-      "updatedAt": "2026-10-05T07:05:54.803Z"
+      "updatedAt": "2026-10-05T07:05:54.803Z",
+      "draft": false,
+      "proficiency": "Applied project experience",
+      "evidence": "project-proj-3.html"
     },
     {
       "id": "skill-12",
       "name": "Spreadsheet Analysis",
-      "category": "Data & Analytics",
-      "level": "88%",
-      "icon": "fas fa-table",
+      "category": "Data analytics and SQL",
       "description": "Advanced formulas, pivot tables, financial modeling, and dashboards.",
       "order": 12,
-      "updatedAt": "2026-10-05T07:05:55.521Z"
+      "updatedAt": "2026-10-05T07:05:55.521Z",
+      "draft": false
     },
     {
       "id": "skill-13",
       "name": "Business Data Analysis",
-      "category": "Data & Analytics",
-      "level": "82%",
-      "icon": "fas fa-business-time",
+      "category": "Data analytics and SQL",
       "description": "Translating raw business data into actionable managerial insights.",
       "order": 13,
-      "updatedAt": "2026-10-05T07:05:56.321Z"
+      "updatedAt": "2026-10-05T07:05:56.321Z",
+      "draft": false
     },
     {
       "id": "skill-14",
       "name": "FB/IG Business Pages",
-      "category": "Social Media & Marketing",
-      "level": "90%",
-      "icon": "fab fa-facebook",
+      "category": "Digital marketing and design",
       "description": "Audience targeting, page optimization, Meta Business Suite, and analytics.",
       "order": 14,
-      "updatedAt": "2026-10-05T07:05:56.960Z"
+      "updatedAt": "2026-10-05T07:05:56.960Z",
+      "draft": false
     },
     {
       "id": "skill-15",
       "name": "Caption & Content Writing",
-      "category": "Social Media & Marketing",
-      "level": "80%",
-      "icon": "fas fa-pen-nib",
+      "category": "Digital marketing and design",
       "description": "High-converting ad copy, hook formulas, and brand storytelling.",
       "order": 15,
-      "updatedAt": "2026-10-05T07:05:57.751Z"
+      "updatedAt": "2026-10-05T07:05:57.751Z",
+      "draft": false
     },
     {
       "id": "skill-16",
       "name": "Google Business Profile & SEO",
-      "category": "Social Media & Marketing",
-      "level": "85%",
-      "icon": "fab fa-google",
+      "category": "Digital marketing and design",
       "description": "Local business optimization, organic visibility, and Google Maps ranking.",
       "order": 16,
-      "updatedAt": "2026-10-05T07:05:58.401Z"
+      "updatedAt": "2026-10-05T07:05:58.401Z",
+      "draft": false
     },
     {
       "id": "skill-17",
       "name": "Reels Creation & Video Editing",
-      "category": "Social Media & Marketing",
-      "level": "82%",
-      "icon": "fas fa-video",
+      "category": "Digital marketing and design",
       "description": "Short-form video storytelling, pacing, voiceover synthesis, and hooks.",
       "order": 17,
-      "updatedAt": "2026-10-05T07:05:59.280Z"
+      "updatedAt": "2026-10-05T07:05:59.280Z",
+      "draft": false
     },
     {
       "id": "skill-18",
       "name": "Hashtag Research & Strategy",
-      "category": "Social Media & Marketing",
-      "level": "80%",
-      "icon": "fas fa-hashtag",
+      "category": "Digital marketing and design",
       "description": "Audience discovery, trend monitoring, and algorithmic reach optimization.",
       "order": 18,
-      "updatedAt": "2026-10-05T07:05:59.852Z"
+      "updatedAt": "2026-10-05T07:05:59.852Z",
+      "draft": false
     },
     {
       "id": "skill-19",
       "name": "Email Marketing (Basic)",
-      "category": "Social Media & Marketing",
-      "level": "65%",
-      "icon": "fas fa-envelope",
+      "category": "Digital marketing and design",
       "description": "List segmentation, automated drip campaigns, and lead nurturing.",
       "order": 19,
-      "updatedAt": "2026-10-05T07:06:00.832Z"
+      "updatedAt": "2026-10-05T07:06:00.832Z",
+      "draft": false,
+      "proficiency": "Foundational knowledge"
     },
     {
       "id": "skill-20",
       "name": "Logo Design (Canva)",
-      "category": "Design & Creative",
-      "level": "88%",
-      "icon": "fas fa-palette",
+      "category": "Digital marketing and design",
       "description": "Brand identity, typography pairing, color psychology, and vector assets.",
       "order": 20,
-      "updatedAt": "2026-10-05T07:06:01.280Z"
+      "updatedAt": "2026-10-05T07:06:01.280Z",
+      "draft": false
     },
     {
       "id": "skill-21",
       "name": "Business Card Design",
-      "category": "Design & Creative",
-      "level": "85%",
-      "icon": "fas fa-id-card",
+      "category": "Digital marketing and design",
       "description": "Print-ready corporate stationery and tactile promotional collateral.",
       "order": 21,
-      "updatedAt": "2026-10-05T07:06:02.402Z"
+      "updatedAt": "2026-10-05T07:06:02.402Z",
+      "draft": false
     },
     {
       "id": "skill-22",
       "name": "Poster & Banner Design",
-      "category": "Design & Creative",
-      "level": "80%",
-      "icon": "fas fa-image",
+      "category": "Digital marketing and design",
       "description": "Digital advertising banners, event posters, and web display ads.",
       "order": 22,
-      "updatedAt": "2026-10-05T07:06:02.771Z"
+      "updatedAt": "2026-10-05T07:06:02.771Z",
+      "draft": false
     },
     {
       "id": "skill-23",
       "name": "CV / Resume Design",
-      "category": "Design & Creative",
-      "level": "90%",
-      "icon": "fas fa-file-pdf",
+      "category": "Digital marketing and design",
       "description": "ATS-friendly resume templates, visual hierarchy, and executive layout.",
       "order": 23,
-      "updatedAt": "2026-10-05T07:06:03.920Z"
+      "updatedAt": "2026-10-05T07:06:03.920Z",
+      "draft": false
     },
     {
       "id": "skill-24",
       "name": "Presentation Design",
-      "category": "Design & Creative",
-      "level": "92%",
-      "icon": "fas fa-chart-pie",
+      "category": "Digital marketing and design",
       "description": "Investor pitch decks, slide storytelling, and business presentations.",
       "order": 24,
-      "updatedAt": "2026-10-05T07:06:04.280Z"
+      "updatedAt": "2026-10-05T07:06:04.280Z",
+      "draft": false
     },
     {
       "id": "skill-25",
       "name": "AI Image Generation",
-      "category": "Design & Creative",
-      "level": "85%",
-      "icon": "fas fa-wand-magic-sparkles",
+      "category": "Artificial intelligence",
       "description": "Photorealistic asset creation using Midjourney, Leonardo, and prompt iteration.",
       "order": 25,
-      "updatedAt": "2026-10-05T07:06:05.452Z"
+      "updatedAt": "2026-10-05T07:06:05.452Z",
+      "draft": false
     },
     {
       "id": "skill-26",
       "name": "ChatGPT & Claude",
-      "category": "AI Tools & Technology",
-      "level": "92%",
-      "icon": "fas fa-robot",
+      "category": "Artificial intelligence",
       "description": "Context window utilization, custom system instructions, and advanced reasoning.",
       "order": 26,
-      "updatedAt": "2026-10-05T07:06:05.815Z"
+      "updatedAt": "2026-10-05T07:06:05.815Z",
+      "draft": false
     },
     {
       "id": "skill-27",
       "name": "Gemini & Copilot",
-      "category": "AI Tools & Technology",
-      "level": "88%",
-      "icon": "fab fa-google",
+      "category": "Artificial intelligence",
       "description": "Multimodal research, workspace integration, and deep document synthesis.",
       "order": 27,
-      "updatedAt": "2026-10-05T07:06:06.991Z"
+      "updatedAt": "2026-10-05T07:06:06.991Z",
+      "draft": false
     },
     {
       "id": "skill-28",
       "name": "ElevenLabs (Voice AI)",
-      "category": "AI Tools & Technology",
-      "level": "85%",
-      "icon": "fas fa-microphone",
+      "category": "Artificial intelligence",
       "description": "AI voice generation, audio cleanup, voice cloning, and narration workflows.",
       "order": 28,
-      "updatedAt": "2026-10-05T07:06:07.360Z"
+      "updatedAt": "2026-10-05T07:06:07.360Z",
+      "draft": false
     },
     {
       "id": "skill-29",
       "name": "Midjourney & Leonardo AI",
-      "category": "AI Tools & Technology",
-      "level": "88%",
-      "icon": "fas fa-image",
+      "category": "Artificial intelligence",
       "description": "Visual concepting, high-resolution upscaling, and marketing asset generation.",
       "order": 29,
-      "updatedAt": "2026-10-05T07:06:08.521Z"
+      "updatedAt": "2026-10-05T07:06:08.521Z",
+      "draft": false
     },
     {
       "id": "skill-30",
       "name": "Prompt Engineering",
-      "category": "AI Tools & Technology",
-      "level": "90%",
-      "icon": "fas fa-terminal",
+      "category": "Artificial intelligence",
       "description": "Few-shot prompting, chain-of-thought, and deterministic output shaping.",
       "order": 30,
-      "updatedAt": "2026-10-05T07:06:08.890Z"
+      "updatedAt": "2026-10-05T07:06:08.890Z",
+      "draft": false
     },
     {
       "id": "skill-31",
       "name": "Vibe Coding",
-      "category": "AI Tools & Technology",
-      "level": "85%",
-      "icon": "fas fa-code",
+      "category": "Artificial intelligence",
       "description": "Rapid full-stack prototyping with AI-assisted developer workflows.",
       "order": 31,
-      "updatedAt": "2026-10-05T07:06:10.160Z"
+      "updatedAt": "2026-10-05T07:06:10.160Z",
+      "draft": false
     },
     {
       "id": "skill-32",
       "name": "Business Operations",
-      "category": "Entrepreneurship & Startup Building",
-      "level": "85%",
-      "icon": "fas fa-tasks",
+      "category": "Entrepreneurship",
       "description": "Workflow management, process documentation, and execution rhythm.",
       "order": 32,
-      "updatedAt": "2026-10-05T07:06:10.711Z"
+      "updatedAt": "2026-10-05T07:06:10.711Z",
+      "draft": false
     },
     {
       "id": "skill-33",
       "name": "Cash Flow Management (Basic)",
-      "category": "Entrepreneurship & Startup Building",
-      "level": "80%",
-      "icon": "fas fa-coins",
+      "category": "Economics and business research",
       "description": "Monitoring working capital, revenue timing, and expense discipline.",
       "order": 33,
-      "updatedAt": "2026-10-05T07:06:11.600Z"
+      "updatedAt": "2026-10-05T07:06:11.600Z",
+      "draft": false,
+      "proficiency": "Foundational knowledge"
     },
     {
       "id": "skill-34",
       "name": "Cold Calling & Sales",
-      "category": "Entrepreneurship & Startup Building",
-      "level": "80%",
-      "icon": "fas fa-phone",
+      "category": "Leadership and communication",
       "description": "B2B outreach, discovery calls, objection handling, and deal closing.",
       "order": 34,
-      "updatedAt": "2026-10-05T07:06:12.210Z"
+      "updatedAt": "2026-10-05T07:06:12.210Z",
+      "draft": false,
+      "proficiency": "Practical professional experience",
+      "evidence": "https://mudassirshah5.github.io/portfolio/cv.html"
     },
     {
       "id": "skill-35",
       "name": "Customer Handling",
-      "category": "Entrepreneurship & Startup Building",
-      "level": "88%",
-      "icon": "fas fa-users",
+      "category": "Leadership and communication",
       "description": "Client onboarding, retention, relationship building, and support.",
       "order": 35,
-      "updatedAt": "2026-10-05T07:06:13.230Z"
+      "updatedAt": "2026-10-05T07:06:13.230Z",
+      "draft": false,
+      "proficiency": "Practical professional experience",
+      "evidence": "https://mudassirshah5.github.io/portfolio/cv.html"
     },
     {
       "id": "skill-36",
       "name": "Product Pricing & Costing",
-      "category": "Entrepreneurship & Startup Building",
-      "level": "85%",
-      "icon": "fas fa-tags",
+      "category": "Economics and business research",
       "description": "Value-based pricing, unit margins, and competitive cost structures.",
       "order": 36,
-      "updatedAt": "2026-10-05T07:06:13.654Z"
+      "updatedAt": "2026-10-05T07:06:13.654Z",
+      "draft": false
     },
     {
       "id": "skill-37",
       "name": "Basic Financial Analysis",
-      "category": "Data & Analytics",
-      "level": "80%",
-      "icon": "fas fa-calculator",
+      "category": "Economics and business research",
       "description": "Break-even analysis, profit & loss projections, and basic return on investment.",
       "order": 37,
-      "updatedAt": "2026-10-05T07:06:14.680Z"
+      "updatedAt": "2026-10-05T07:06:14.680Z",
+      "draft": false
     },
     {
       "id": "skill-38",
       "name": "Professional English Writing",
-      "category": "Entrepreneurship & Startup Building",
-      "level": "90%",
-      "icon": "fas fa-envelope",
+      "category": "Leadership and communication",
       "description": "High-clarity executive emails, memoranda, and professional correspondence.",
       "order": 38,
-      "updatedAt": "2026-10-05T07:06:15.090Z"
+      "updatedAt": "2026-10-05T07:06:15.090Z",
+      "draft": false
     },
     {
       "id": "skill-39",
       "name": "Report & Proposal Writing",
-      "category": "Entrepreneurship & Startup Building",
-      "level": "85%",
-      "icon": "fas fa-file-alt",
+      "category": "Leadership and communication",
       "description": "Client proposals, project scopes of work, and structured reports.",
       "order": 39,
-      "updatedAt": "2026-10-05T07:06:16.130Z"
+      "updatedAt": "2026-10-05T07:06:16.130Z",
+      "draft": false
+    }
+  ],
+  "cv": [
+    {
+      "id": "resume",
+      "title": "Muhammad_Mudassir_Shah_CV.docx",
+      "url": "https://res.cloudinary.com/p3rufct7/raw/upload/v1791376779/portfolio/cvs/Muhammad_Mudassir_Shah_CV-1791376778581-2518",
+      "updatedAt": "2026-10-07T12:39:44.000Z",
+      "order": 1,
+      "draft": false
+    }
+  ],
+  "experience": [
+    {
+      "id": "experience0",
+      "title": "Founder of BazUp Media",
+      "date": "2026 — Present",
+      "organization": "BazUp Media — International Social Media Agency",
+      "description": "Founded a social media management agency targeting international (US/UK/UAE) clients.\nLeading client outreach and acquisition strategy, managing execution and delivery.\nDesigned tiered service packages (Starter/Standard/Growth) for international pricing.",
+      "order": 1,
+      "draft": false
+    },
+    {
+      "id": "experience1",
+      "title": "Cold Caller / Customer Service Representative",
+      "date": "2024–2025 · ~2 Months",
+      "organization": "Finit Training & Recruitment Ltd UK (Remote)",
+      "description": "Conducted high volume outbound sales calls in professional English to UK-based clients promoting ACCA and AAT accounting certifications.\nExplained AAT, ACCA, Xero, Sage, and QuickBooks qualifications clearly and confidently to prospective students.\nBooked Zoom consultations with career advisors and followed up consistently with leads.\nBuilt strong business English communication and objection handling skills through daily real-world international calls.",
+      "order": 2,
+      "draft": false
+    },
+    {
+      "id": "experience2",
+      "title": "Brand Founder & Digital Marketing Manager",
+      "date": "Jan 2026 — Apr 2026",
+      "organization": "LOVCUS — Artificial Beaded Jewelry Brand",
+      "description": "Founded and independently operated LOVCUS — managing product design, pricing, inventory, and customer orders.\nRan full social media operations across Facebook, Instagram, TikTok, and WhatsApp Catalogue.\nCreated all content including photos, captions, and promotional posts using AI tools.\nSet up and optimized a Google Business Profile for local search visibility.\nManaged day-to-day business operations and basic cash flow tracking.",
+      "order": 3,
+      "draft": false
+    },
+    {
+      "id": "experience3",
+      "title": "Freelance Digital Marketing Consultant",
+      "date": "2024 · Project-Based",
+      "organization": "Local Business Client — Batkhela, Pakistan",
+      "description": "Set up a complete digital presence including Google Business Profile creation and optimization for local SEO.\nEstablished social media accounts and developed an initial content strategy to attract customers online.",
+      "order": 4,
+      "draft": false
+    },
+    {
+      "id": "experience4",
+      "title": "Business Support Assistant (Remote)",
+      "date": "2024",
+      "organization": "Fazal Stone Shining . Saudi Arabia",
+      "description": "Designed a professional logo and set up WhatsApp Business for a marble cleaning business in KSA.\nCreated a Haraj marketplace account for client hunting and lead generation.\nSupported customer communication and online business growth efforts remotely.",
+      "order": 5,
+      "draft": false
+    },
+    {
+      "id": "experience5",
+      "title": "Pharmacy Assistant & Stock Manager",
+      "date": "2023 — 2024 · 3–4 Months",
+      "organization": "Farooq Enterprises — Batkhela, Pakistan",
+      "description": "Managed pharmacy stock inventory and ensured accurate record keeping of medicines and supplies.\nAssisted customers in locating and dispensing medicines with clear communication.\nGained practical experience in retail operations, inventory control, and customer service.",
+      "order": 6,
+      "draft": false
+    },
+    {
+      "id": "experience6",
+      "title": "Print & Design Assistant",
+      "date": "3 Months",
+      "organization": "Printing Press Shop — Batkhela, Pakistan",
+      "description": "Produced posters, banners, stamps, and custom designs for customers.\nManaged order intake and client design requests at a high-volume local print shop.",
+      "order": 7,
+      "draft": false
+    }
+  ],
+  "education": [
+    {
+      "id": "education0",
+      "title": "BS Economics",
+      "date": "2025 — Present",
+      "organization": "University of Malakand · KPK, Pakistan",
+      "description": "CGPA: 3.17 — Semester 2",
+      "order": 1,
+      "draft": false
+    },
+    {
+      "id": "education1",
+      "title": "AI & Machine Learning Training",
+      "date": "2026",
+      "organization": "KPITB",
+      "description": "In progress — completed ML regression project",
+      "order": 2,
+      "draft": false
+    },
+    {
+      "id": "education2",
+      "title": "FSC — Higher Secondary Certificate",
+      "date": "2022 — 2024",
+      "organization": "Oxford Education Academy · Batkhela, Pakistan",
+      "description": "73.9%",
+      "order": 3,
+      "draft": false
+    }
+  ],
+  "internships": [],
+  "achievements": [
+    {
+      "id": "sales",
+      "title": "Handled 500+ international sales calls weekly in professional English",
+      "description": "Finit Training & Recruitment Ltd UK (Remote)",
+      "order": 1,
+      "draft": false
+    }
+  ],
+  "profile": [
+    {
+      "id": "owner",
+      "name": "Muhammad Mudassir Shah",
+      "title": "Economics. Data. Entrepreneurship.",
+      "intro": "I combine economics, data analytics and AI to understand business problems and build practical solutions.",
+      "description": "Economics student, aspiring data and business professional, and entrepreneur focused on SQL, data analytics, AI, business research, and startup building. I use data, economics, and technology to understand problems, discover opportunities, build practical solutions, and help turn promising ideas into scalable businesses.",
+      "availability": "Open to internships and collaborations",
+      "about": "I am Muhammad Mudassir Shah, A motivated young entrepreneur and economics student from Batkhela, Pakistan. With a growth focused mindset and strong entrepreneurial drive, I consistently look for opportunities to create value, solve real problems, and build meaningful ventures.\n\nI believe deeply in starting small, learning fast, and never stopping. My goal is to build businesses that matter and grow into a well rounded entrepreneur, strategist, and leader  powered by the latest technology.",
+      "photo": "assets/images/profile.jpeg",
+      "email": "mmudassirshah634@gmail.com",
+      "whatsapp": "923143027272",
+      "languages": "Pashto (native), Urdu (fluent), English (professional)",
+      "interests": "Artificial Intelligence, Business & Investment, Startups & Entrepreneurship, Personal Finance, Shark Tank (PK, IN, USA), YouTube Business Content, Reading About Entrepreneurs, Exploring New Technologies",
+      "linkedin": "https://www.linkedin.com/in/muhammad-mudassir-shah-855190318",
+      "facebook": "https://www.facebook.com/share/18CXUXec1J/",
+      "twitter": "https://x.com/MMudassirsha",
+      "github": "https://github.com/Mudassirshah5",
+      "instagram": "https://www.instagram.com/muhammadmudassir.shah/",
+      "youtube": "https://www.youtube.com/@TheMUdassirShah",
+      "order": 1,
+      "draft": false
     }
   ]
 }

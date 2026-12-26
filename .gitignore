@@ -1,3 +1,14 @@
 node_modules/
 .env
 firebase-key.json
+
+.env.*
+!.env.example
+*.pem
+*service-account*.json
+dist/
+*.backup.json
+dist-build-*/
+*.bundle
+home-check.png
+print-check.pdf
