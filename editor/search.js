@@ -172,6 +172,12 @@ const searchDashboard = (() => {
       const tips = advice(d),
         sum = totals(d.rows),
         prior = totals(d.previous);
+      if (!d.term && typeof reportOverview !== "undefined") {
+        for (const text of reportOverview
+          .suggestions(d)
+          .filter((t) => t.startsWith("“") || t.includes("averaged position")))
+          tips.push({ title: "Search experiment", text });
+      }
       function save(data, type) {
         const a = el("a");
         a.href = URL.createObjectURL(

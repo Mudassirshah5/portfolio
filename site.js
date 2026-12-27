@@ -719,7 +719,12 @@ if (
       }
     }
     document.addEventListener("visibilitychange", sync);
-    window.addEventListener("pageshow", sync);
-    sync();
+    window.addEventListener("pageshow", (e) => {
+      if (e.persisted) sync();
+    });
+    // Let the first frame and critical assets take priority over the snapshot check.
+    if ("requestIdleCallback" in window)
+      window.requestIdleCallback(sync, { timeout: 1500 });
+    else setTimeout(sync, 200);
   }
 }

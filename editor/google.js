@@ -56,6 +56,8 @@ const googleView = (() => {
         if (
           !data ||
           query.get("state") !== data.state ||
+          !Number.isFinite(data.time) ||
+          data.time > Date.now() ||
           Date.now() - data.time > 600000 ||
           !query.get("code")
         )
@@ -112,9 +114,11 @@ const googleView = (() => {
     const picker = element("select"),
       out = element("div");
     picker.setAttribute("aria-label", "Google account");
+    picker.add(new Option("Overview · All connected reports", "overview"));
     for (const i of accounts)
       picker.add(new Option((i.label ? i.label + " · " : "") + i.ref, i.id));
     if (accounts.some((i) => i.id === id)) picker.value = id;
+    else if (accounts.length === 1) picker.value = accounts[0].id;
     const period = element("select"),
       start = element("input"),
       end = element("input"),
@@ -140,7 +144,8 @@ const googleView = (() => {
     controls.append(period, start, end, apply);
     const cutoff = end.max;
     function sync() {
-      const provider = accounts.find((i) => i.id === picker.value).provider;
+      const provider =
+        accounts.find((i) => i.id === picker.value)?.provider || "overview";
       if (controls.dataset.provider !== provider) {
         period.replaceChildren();
         const ga = provider === "analytics";
@@ -177,6 +182,26 @@ const googleView = (() => {
       out.className = "";
       out.textContent = "Loading Google results…";
       try {
+        if (picker.value === "overview") {
+          const span = reportOverview.span(range);
+          const results = await reportOverview.collect(
+            accounts,
+            async (item) =>
+              request("google", {
+                action: "read",
+                group: owner.id,
+                id: item.id,
+                range: span,
+              }),
+            () => seq === turn && out.isConnected,
+          );
+          if (seq === turn && out.isConnected)
+            reportOverview.draw(out, owner.name, span, results, (id) => {
+              picker.value = id;
+              read();
+            });
+          return;
+        }
         const data = await request("google", {
           action: "read",
           group: owner.id,
@@ -196,7 +221,13 @@ const googleView = (() => {
           });
         });
       } catch (e) {
-        if (seq === turn) out.textContent = e.message;
+        if (seq === turn) {
+          out.textContent = e.message;
+          if (/reconnect/i.test(e.message))
+            out.append(
+              btn("Connected accounts", () => navigate("accounts", owner.id)),
+            );
+        }
       }
     }
     picker.onchange = read;

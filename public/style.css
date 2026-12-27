@@ -1869,3 +1869,17 @@ article h3 a.stretch:hover, article h3 a.stretch:focus-visible { text-decoration
 .cookie-choice div { display:flex; gap:.5rem }
 .cookie-choice button { flex:1; min-height:44px; padding:.5rem; border-radius:12px; background:var(--tint); border:1px solid var(--teal); color:var(--ink); cursor:pointer }
 .cookie-choice button:hover { text-decoration:underline }
+
+/* Keep long case study titles and keyboard targets usable on small screens. */
+main :focus-visible,footer :focus-visible {outline:3px solid var(--teal);outline-offset:4px}
+.reading h1,article h3,.reading a {overflow-wrap:anywhere}
+@media (max-width:600px) {
+ .reading h1 {font-size:clamp(1.95rem,8vw,2.55rem);line-height:1.12;text-wrap:balance}
+ .trail {line-height:1.8}
+ .trail a,.footer-links a,.cookie-settings {display:inline-flex;align-items:center;min-height:44px}
+ .project-links {flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce) {
+ html {scroll-behavior:auto}
+ .portrait img,.project-card,.roles * {transition:none;animation:none}
+}
