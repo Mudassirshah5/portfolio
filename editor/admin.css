@@ -1964,3 +1964,8 @@ html {
     min-width: 0;
   }
 }
+
+.ga-trend { display:flex; align-items:flex-end; gap:4px; height:185px; overflow-x:auto; min-width:0; padding:6px; border-bottom:1px solid var(--rule) }
+#googleResults .ga-trend button { background:var(--teal); min-height:0; flex:1 0 14px; max-width:55px; padding:0; border:0; border-radius:5px 5px 0 0 }
+#googleResults .ga-trend button:is(:hover,:focus) { background:#be7926 }
+#googleResults .yt-panels section small { overflow-wrap:anywhere }

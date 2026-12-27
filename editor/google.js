@@ -103,7 +103,7 @@ const googleView = (() => {
       box.append(
         element(
           "p",
-          "Connect YouTube or Search Console to see your own results here.",
+          "Connect YouTube, Google Analytics or Search Console to see your own results here.",
         ),
         btn("Open accounts", () => navigate("accounts", owner.id)),
       );
@@ -139,12 +139,12 @@ const googleView = (() => {
     const apply = btn("Apply dates", read);
     controls.append(period, start, end, apply);
     function sync() {
-      const search =
-        accounts.find((i) => i.id === picker.value).provider === "search";
-      period.options[4].hidden = search;
-      if (controls.dataset.provider !== String(search)) {
-        period.value = search ? "28" : "365";
-        controls.dataset.provider = String(search);
+      const limitedRange =
+        accounts.find((i) => i.id === picker.value).provider !== "youtube";
+      period.options[4].hidden = limitedRange;
+      if (controls.dataset.provider !== String(limitedRange)) {
+        period.value = limitedRange ? "28" : "365";
+        controls.dataset.provider = String(limitedRange);
       }
       start.hidden = end.hidden = apply.hidden = period.value !== "custom";
     }
@@ -171,6 +171,7 @@ const googleView = (() => {
           range,
         });
         if (seq !== turn || !out.isConnected) return;
+        if (data.ga4) return renderGA4(out, data);
         if (data.breakdowns)
           return youtubeDashboard.render(out, data, owner.name, btn);
         searchDashboard.render(out, data, owner.name, btn, async (term) => {
@@ -191,3 +192,90 @@ const googleView = (() => {
   }
   return { show, start, resume, remove };
 })();
+
+function renderGA4(out, data) {
+  out.className = "yt-report";
+  out.replaceChildren(
+    element("h3", "Website traffic · GA4 " + data.property),
+    element(
+      "p",
+      data.startDate + " – " + data.endDate + " · Latest three days excluded",
+    ),
+  );
+  if (!data.summary) {
+    out.append(
+      element(
+        "p",
+        "No data for these dates. For a new installation check Realtime in Google Analytics after accepting analytics cookies.",
+      ),
+    );
+    return;
+  }
+  const cards = element("div"),
+    chart = element("section"),
+    panels = element("div");
+  cards.className = "yt-cards";
+  chart.className = "yt-plot";
+  panels.className = "yt-panels";
+  out.append(cards, chart, panels);
+  ["Users", "Sessions", "Page views", "Engaged sessions"].forEach(
+    (label, i) => {
+      const button = element("button", "");
+      button.type = "button";
+      button.append(
+        element("small", label),
+        element("strong", data.summary[i].toLocaleString()),
+      );
+      cards.append(button);
+      button.onclick = () => {
+        for (const b of cards.children)
+          b.setAttribute("aria-pressed", String(b === button));
+        const max = Math.max(1, ...data.daily.map((r) => r[i + 1]));
+        const trend = element("div");
+        trend.className = "ga-trend";
+        const info = element(
+          "output",
+          "Select a bar to see its date and total.",
+        );
+        chart.replaceChildren(
+          element("strong", label + " by reported day"),
+          trend,
+          info,
+        );
+        for (const row of data.daily) {
+          const bar = element("button", "");
+          bar.type = "button";
+          const text =
+            row[0].replace(/^(....)(..)(..)$/, "$1-$2-$3") +
+            " · " +
+            row[i + 1].toLocaleString() +
+            " " +
+            label.toLowerCase();
+          bar.title = text;
+          bar.setAttribute("aria-label", text);
+          bar.style.height = Math.max(2, (100 * row[i + 1]) / max) + "%";
+          bar.onfocus =
+            bar.onmouseenter =
+            bar.onclick =
+              () => (info.textContent = text);
+          trend.append(bar);
+        }
+        if (trend.lastChild) trend.lastChild.click();
+      };
+    },
+  );
+  cards.firstChild.click();
+  for (const [title, rows, index] of [
+    ["Pages by views", data.pages, 3],
+    ["Channels by sessions", data.channels, 2],
+    ["Devices by sessions", data.devices, 2],
+  ]) {
+    const section = element("section");
+    section.append(element("strong", title));
+    for (const row of rows)
+      section.append(
+        element("small", row[0] + " · " + row[index].toLocaleString()),
+      );
+    panels.append(section);
+  }
+}

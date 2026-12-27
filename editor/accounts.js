@@ -343,7 +343,7 @@ const accountDirectory = (() => {
           ),
         );
         line.append(identity);
-        if (youtube || key === "search") {
+        if (youtube || key === "search" || key === "analytics") {
           line.append(
             button(
               item.connected ? "Reconnect" : "Connect Google",
@@ -356,9 +356,9 @@ const accountDirectory = (() => {
               button("Disconnect", () => googleView.remove(owner, item)),
             );
         }
-        if (host || key === "search")
+        if (host || key === "search" || (key === "analytics" && item.connected))
           line.append(
-            button(host ? "Analytics" : "Profile search", () =>
+            button(host || key === "analytics" ? "Analytics" : "Profile search", () =>
               navigate("analytics", owner.id, item.id),
             ),
           );

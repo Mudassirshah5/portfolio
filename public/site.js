@@ -1,3 +1,110 @@
+// Only the published GitHub Pages portfolio may start GA4.
+const portfolioAnalytics = (() => {
+  const id = "G-JCL8NBYF4P",
+    key = "portfolio.analytics.v1";
+  let active = false;
+  function preference() {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  }
+  function start() {
+    if (active) return;
+    window["ga-disable-" + id] = false;
+    active = true;
+    window.dataLayer ||= [];
+    function tag() {
+      window.dataLayer.push(arguments);
+    }
+    tag("consent", "default", {
+      analytics_storage: "granted",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+    });
+    tag("js", new Date());
+    tag("config", id, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      cookie_path: "/portfolio/",
+      cookie_domain: "none",
+      cookie_prefix: "portfolio",
+      cookie_expires: 15552000,
+      page_location: location.origin + location.pathname,
+      page_referrer: /^https?:/.test(document.referrer)
+        ? new URL(document.referrer).origin
+        : "",
+    });
+    const script = document.createElement("script");
+    script.referrerPolicy = "origin";
+    script.async = true;
+    script.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+    document.head.append(script);
+  }
+  function stop() {
+    window["ga-disable-" + id] = true;
+    for (const pair of document.cookie.split(";")) {
+      const name = pair.trim().split("=")[0];
+      if (/^portfolio_+ga(?:_|$)/.test(name))
+        document.cookie = name + "=; Max-Age=0; Path=/portfolio/; Secure";
+    }
+    if (active) location.reload();
+  }
+  return (signal) => {
+    const footer = document.querySelector("footer .footer-links");
+    if (
+      !footer ||
+      location.origin !== "https://mudassirshah5.github.io" ||
+      !/^\/portfolio\/(?:index.html|projects.html|skills.html|certifications.html|blog.html|cv.html|(?:article|project)-[\w-]+\.html)?$/.test(
+        location.pathname,
+      ) ||
+      !document.querySelector('meta[property="og:url"]')
+    )
+      return;
+    const settings = document.createElement("button");
+    settings.textContent = "Cookie settings";
+    settings.className = "cookie-settings";
+    footer.append(settings);
+    const panel = document.createElement("aside");
+    panel.className = "cookie-choice";
+    panel.setAttribute("aria-label", "Analytics cookies");
+    panel.innerHTML =
+      '<strong>Help improve this portfolio?</strong><p>With your permission, Google Analytics uses cookies to measure visits, page views and interactions. You can change your choice in Cookie settings. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses data</a></p><div><button>Decline</button><button>Allow analytics</button></div>';
+    document.body.append(panel);
+    const [no, yes] = panel.querySelectorAll("button");
+    function sync() {
+      const choice = preference();
+      panel.hidden = choice === "yes" || choice === "no";
+      if (choice === "yes") start();
+      else if (active) stop();
+    }
+    settings.onclick = () => {
+      panel.hidden = false;
+      no.focus();
+    };
+    function choose(value) {
+      try {
+        localStorage.setItem(key, value);
+      } catch {}
+      panel.hidden = true;
+      if (value === "yes") start();
+      else stop();
+    }
+    no.onclick = () => choose("no");
+    yes.onclick = () => choose("yes");
+    window.addEventListener(
+      "storage",
+      (e) => {
+        if (!e.key || e.key === key) sync();
+      },
+      { signal },
+    );
+    window.addEventListener("pageshow", sync, { signal });
+    sync();
+  };
+})();
 const root = document.documentElement;
 const get = (id) => document.getElementById(id);
 // Keep the static page interactive while the free service wakes up.
@@ -6,6 +113,7 @@ function mountPage() {
   controller?.abort();
   controller = new AbortController();
   const { signal } = controller;
+  portfolioAnalytics(signal);
   const listen = (target, type, fn, options = {}) =>
     target.addEventListener(type, fn, { ...options, signal });
   function init() {

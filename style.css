@@ -1856,3 +1856,16 @@ dialog a {
 }
 article h3 a.stretch { font: inherit; display: inline; padding: 0; color: inherit; text-decoration: none; }
 article h3 a.stretch:hover, article h3 a.stretch:focus-visible { text-decoration: underline; }
+
+.cookie-settings { background:none; color:inherit; padding:0; font:inherit; text-decoration:underline; border:0; cursor:pointer }
+.cookie-choice {
+  position:fixed; bottom:1rem; left:1rem; width:min(410px, 100vw - 2rem);
+  max-height:70vh; overflow:auto; z-index:1000; border-radius:18px;
+  padding:1.2rem; background:var(--card); color:var(--ink);
+  border:1px solid var(--rule); box-shadow:0 12px 42px #082d3230;
+}
+.cookie-choice[hidden] { display:none }
+.cookie-choice p { font-size:.92rem; line-height:1.5; margin:.5rem 0 1rem }
+.cookie-choice div { display:flex; gap:.5rem }
+.cookie-choice button { flex:1; min-height:44px; padding:.5rem; border-radius:12px; background:var(--tint); border:1px solid var(--teal); color:var(--ink); cursor:pointer }
+.cookie-choice button:hover { text-decoration:underline }
