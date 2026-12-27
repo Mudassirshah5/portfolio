@@ -30,3 +30,13 @@ test("related work links disappear when a project is unpublished", () => {
   copy.projects = copy.projects.filter(x => x.id !== "proj-7");
   assert.doesNotMatch(render(copy, "article-blog-1.html", "test"), /project-proj-7.html/);
 });
+
+test("the public privacy policy survives rebuilds and is linked across the site", () => {
+  assert(routes(site).includes("privacy.html"));
+  for (const file of routes(site))
+    assert.match(render(site, file, "test"), /href="privacy.html">Privacy policy/);
+  const policy = render(site, "privacy.html", "test");
+  assert.match(policy, /BazUp Media Analytics Dashboard/);
+  assert.match(policy, /myaccount.google.com\/connections/);
+  assert.match(policy, /mailto:/);
+});
