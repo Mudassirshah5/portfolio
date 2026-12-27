@@ -7,6 +7,20 @@ assert.deepEqual(fs.readdirSync(dir + "admin").sort(), [
   "login.html",
 ]);
 const sitemap = fs.readFileSync(dir + "sitemap.xml", "utf8");
+const verification = "google2b234f11607049c7.html";
+assert.equal(
+  fs.readFileSync(dir + verification, "utf8"),
+  "google-site-verification: " + verification,
+);
+assert(!sitemap.includes(verification));
+assert(
+  fs
+    .readFileSync(dir + "index.html", "utf8")
+    .split("</head>")[0]
+    .includes(
+      '<meta name="google-site-verification" content="wdGWIdb-nSdHGIApavRITiDRfI6v-yYSll-1H4c-vR0" />',
+    ),
+);
 const urls = new Set();
 for (const f of files) {
   assert(
@@ -15,7 +29,7 @@ for (const f of files) {
     ),
     f,
   );
-  if (!f.endsWith(".html")) continue;
+  if (f === verification || !f.endsWith(".html")) continue;
   const html = fs.readFileSync(dir + f, "utf8");
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1, f);
   if (f === "404.html") {
@@ -61,6 +75,6 @@ for (const f of files) {
 }
 console.log(
   "Verified public files, metadata, local links and sitemap for",
-  files.filter((x) => x.endsWith(".html")).length,
+  files.filter((x) => x !== verification && x.endsWith(".html")).length,
   "pages",
 );

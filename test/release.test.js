@@ -8,7 +8,13 @@ test("manual live build only accepts published snapshots and preserves last rele
     path.join(require("node:os").tmpdir(), "portfolio-build-"),
   );
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
-  for (const file of ["public", "lib", "build.js", "tools/check-release.js"])
+  for (const file of [
+    "google2b234f11607049c7.html",
+    "public",
+    "lib",
+    "build.js",
+    "tools/check-release.js",
+  ])
     fs.cpSync(file, path.join(dir, file), { recursive: true });
   const data = structuredClone(require("../data/portfolio-data.json"));
   const thumbs = require("../lib/thumbnails.json");

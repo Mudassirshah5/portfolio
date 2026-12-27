@@ -20,6 +20,8 @@ async function build() {
     filter: (path) => !path.endsWith("schema.js"),
   });
   const write = (file, text) => fs.writeFileSync(out + "/" + file, text);
+  const verification = "google2b234f11607049c7.html";
+  fs.copyFileSync(verification, out + "/" + verification);
   for (const [url, path] of Object.entries(require("./lib/thumbnails.json")))
     if (
       ![...data.projects, ...data.certifications, ...data.blogs].some(
