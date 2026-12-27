@@ -261,7 +261,7 @@ const analysisModel = (() => {
     }
     return lines;
   }
-  function generate(files, start = "", end = "", sample = false) {
+  function generate(files, start = "", end = "") {
     check(
       !start || !end || start <= end,
       "Choose a start date before or equal to the end date.",
@@ -291,7 +291,7 @@ const analysisModel = (() => {
       );
     }
     return [
-      sample ? "SAMPLE ONLY — fictional data" : "Portfolio performance report",
+      "Portfolio performance report",
       "Generated " +
         new Date().toISOString().slice(0, 10) +
         " UTC · User-supplied CSV data",
@@ -312,7 +312,7 @@ if (typeof module !== "undefined") {
     };
   }, analysisModel);
 } else {
-  const { select, metrics, groups, account, format, count, names, demo } =
+  const { select, metrics, groups, account, format, count, names } =
     insightCharts;
   const get = (id) => document.getElementById(id),
     el = (id) => get("ins" + id);
@@ -326,7 +326,7 @@ if (typeof module !== "undefined") {
   let printable = "";
   function storageUI() {
     const saved = stored.get(profile.id),
-      real = files.length && !sample;
+      real = files.length;
     get("localTools").hidden = !saved && !real;
     get("keepData").hidden = !real || saved?.list === files;
     get("forgetData").hidden = !saved;
@@ -342,7 +342,6 @@ if (typeof module !== "undefined") {
     const id = profile.id;
     if (
       !files.length ||
-      sample ||
       !confirm(
         "Save all imported analytics for " +
           profile.name +
@@ -384,7 +383,6 @@ if (typeof module !== "undefined") {
   let missingAccount = null;
   let profile;
   let files = [],
-    sample = false,
     current,
     view,
     keys,
@@ -820,9 +818,7 @@ if (typeof module !== "undefined") {
     if (!current) return;
     const period = el("Period").value;
     range.hidden = !current.dated || period !== "custom";
-    status.textContent = sample
-      ? "Sample data · Fictional"
-      : "Imported data · Private";
+    status.textContent = "Imported data · Private";
     try {
       view = select(
         current,
@@ -838,7 +834,6 @@ if (typeof module !== "undefined") {
         [{ ...current, rows: view.rows }],
         "",
         "",
-        sample,
       );
       const result = reportTools.report(
         {
@@ -846,7 +841,7 @@ if (typeof module !== "undefined") {
           scope: el("Account").selectedOptions[0]?.text,
           kind: current.kind,
           view,
-          sample,
+
           keys,
         },
         insightCharts,
@@ -967,7 +962,7 @@ if (typeof module !== "undefined") {
     el("Group").hidden = social();
     el("Group").value = current.kind;
     el("Period").hidden = !current.dated;
-    el("Period").value = sample && current.dated ? "28" : "";
+    el("Period").value = "";
     keys = social()
       ? ["views", "actions", "rate", "posts"]
       : ["clicks", "impressions", "ctr", "position"];
@@ -982,15 +977,15 @@ if (typeof module !== "undefined") {
     el("Search").value = from.value = to.value = "";
     display();
   }
-  function load(list, isExample) {
+  function load(list) {
     const seen = new Set();
     for (const file of list) {
       if (seen.has(file.kind)) throw Error("Choose one file per breakdown.");
       seen.add(file.kind);
     }
-    datasets.set(profile.id, { list, isExample });
+    datasets.set(profile.id, { list });
     files = list;
-    sample = isExample;
+
     storageUI();
     el("Filters").hidden = false;
     const posts = list.find((x) => x.kind === "Social"),
@@ -1026,7 +1021,7 @@ if (typeof module !== "undefined") {
     files = [];
     current = null;
     view = null;
-    sample = false;
+
     storageUI();
     el("Filters").hidden = range.hidden = true;
     for (const k of [
@@ -1045,9 +1040,9 @@ if (typeof module !== "undefined") {
       el(k).replaceChildren();
     el("Search").value = from.value = to.value = "";
     csv.value = "";
-    status.textContent = "No data loaded";
+    status.textContent = "No CSV loaded";
     el("Note").textContent =
-      "Import search or social CSV files, or explore the sample dashboard.";
+      "Connect Google in Accounts or import your own CSV files.";
   }
   csv.onchange = async () => {
     const picked = Array.from(csv.files);
@@ -1055,7 +1050,7 @@ if (typeof module !== "undefined") {
     const id = ++version;
     const target =
       missingAccount ||
-      (current && social() && el("Account").value && !sample
+      (current && social() && el("Account").value
         ? JSON.parse(el("Account").value)
         : null);
     csv.value = "";
@@ -1070,7 +1065,6 @@ if (typeof module !== "undefined") {
         if (new Set(list.map((f) => f.kind)).size !== list.length)
           throw Error("Choose one file per breakdown.");
         if (
-          !sample &&
           files.some((f) =>
             list.some((x) => (x.kind === "Social") === (f.kind === "Social")),
           ) &&
@@ -1091,17 +1085,17 @@ if (typeof module !== "undefined") {
           return;
         }
         const incomingSocial = list.some((f) => f.kind === "Social");
-        if (!sample)
-          list.push(
-            ...files.filter(
-              (f) =>
-                !list.some(
-                  (x) => (x.kind === "Social") === (f.kind === "Social"),
-                ),
-            ),
-          );
+
+        list.push(
+          ...files.filter(
+            (f) =>
+              !list.some(
+                (x) => (x.kind === "Social") === (f.kind === "Social"),
+              ),
+          ),
+        );
         clear();
-        load(list, false);
+        load(list);
         if (!incomingSocial) window.profileReports.search();
         else if (target) window.profileReports.focusAccount(...target);
       }
@@ -1118,32 +1112,6 @@ if (typeof module !== "undefined") {
   get("clearReport").onclick = () => {
     clear();
     datasets.set(profile.id, null);
-  };
-  get("example").onclick = () => {
-    if (
-      files.length &&
-      !sample &&
-      !confirm(
-        "Replace the imported data for " + profile.name + " with examples?",
-      )
-    )
-      return;
-    clear();
-    const list = demo(analysisModel.socialHeader).map(analysisModel.parse);
-    const socialFile = list[0];
-    if (["personal", "bazup"].includes(profile.id)) {
-      socialFile.rows = socialFile.rows.filter(
-        (r) => r.account === profile.name,
-      );
-    } else {
-      for (const row of socialFile.rows) row.account = "Example";
-    }
-    load(
-      profile.id === "bazup"
-        ? [socialFile, ...reportTools.businessSearch(list[1], insightCharts)]
-        : list,
-      true,
-    );
   };
   el("Group").onchange = () =>
     switchView(files.find((f) => f.kind === el("Group").value));
@@ -1177,7 +1145,6 @@ if (typeof module !== "undefined") {
       }),
     );
     a.download =
-      (sample ? "sample-" : "") +
       "portfolio-report-" +
       profile.name.replace(/[^a-z0-9_-]+/gi, "-") +
       "-" +
@@ -1195,7 +1162,7 @@ if (typeof module !== "undefined") {
     "secondary",
   );
   el("Text").append(all);
-  all.onclick = () => save(analysisModel.generate(files, "", "", sample));
+  all.onclick = () => save(analysisModel.generate(files, "", ""));
   let width = 0;
   new ResizeObserver(([entry]) => {
     if (entry.contentRect.width !== width) {
@@ -1225,7 +1192,7 @@ if (typeof module !== "undefined") {
               const saved = await reportTools.storage("get", id);
               if (saved && !datasets.has(id)) {
                 stored.set(id, saved);
-                datasets.set(id, { list: saved.list, isExample: false });
+                datasets.set(id, { list: saved.list });
               }
             } catch {
               /* Private browsing can disable persistent storage. */
@@ -1268,7 +1235,6 @@ if (typeof module !== "undefined") {
       const data = datasets.get(id);
       return !!(
         data &&
-        !data.isExample &&
         accountRow(
           data.list.find((f) => f.kind === "Social"),
           platform,
@@ -1278,7 +1244,7 @@ if (typeof module !== "undefined") {
     },
     summary(id) {
       const data = datasets.get(id);
-      if (!data || data.isExample) return;
+      if (!data) return;
       const rows = data.list.find((f) => f.kind === "Social")?.rows;
       if (!rows?.length) return;
       const totals = metrics(rows);
@@ -1301,9 +1267,7 @@ if (typeof module !== "undefined") {
       }
       clear();
       const saved = datasets.get(owner.id);
-      if (saved) load(saved.list, saved.isExample);
-      else if (saved === undefined && ["personal", "bazup"].includes(owner.id))
-        get("example").onclick();
+      if (saved) load(saved.list);
     },
     overview() {
       if (!current) {
@@ -1314,7 +1278,7 @@ if (typeof module !== "undefined") {
     },
     focusAccount(platform, handle) {
       const posts = files.find((f) => f.kind === "Social");
-      const row = !sample && accountRow(posts, platform, handle);
+      const row = accountRow(posts, platform, handle);
       missingAccount = row ? null : [platform, handle];
       if (!row) {
         hide();

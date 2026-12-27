@@ -30,7 +30,7 @@
 
 ## Download a performance report
 
-1. Open Analytics. It starts in sample mode with fictional figures. Click **Import CSV** to replace them. Choose **Try sample data** to reset to the example.
+1. Analytics opens without fictional data. Connect YouTube or Search Console for Google reports, or choose **Import CSV** for file-based analysis.
 2. For your own report, export CSV from Google Search Console Performance. Unzip it. Select one or more English files together, one per dimension (Dates or Chart, Pages, Devices, Queries and Countries). Use a single site and reporting period.
 3. Optionally download the social CSV template. Fill in the publication date, platform, account alias, post label, views, likes, comments and shares for each post. Use comparable observation periods. Unknown counts should not be entered as zero. This is a manual import.
 4. Choose the files together, up to 1 MB each. Date filters apply to daily search rows and publication dates. Aggregated search files retain their original period. Include 14 consecutive dates for a weekly comparison.
@@ -42,7 +42,7 @@ The dashboard uses a local, rule-based analysis model. The optional Python comma
 python3 tools/analytics.py Pages.csv Chart.csv social.csv --out review.txt
 ```
 
-Omit files you do not have. Optional flags are `--start YYYY-MM-DD` and `--end YYYY-MM-DD`. Scheduling is a reserved section only. There are no posting jobs, connected accounts or automatic uploads.
+Omit files you do not have. Optional flags are `--start YYYY-MM-DD` and `--end YYYY-MM-DD`. Scheduling is a reserved section only. There are no posting jobs or automatic uploads.
 
 ## Reading the charts
 
@@ -54,7 +54,7 @@ Data is held in the current tab only. No account sync, scheduling, publishing or
 
 ## Connected accounts
 
-See [YouTube setup](YOUTUBE-SETUP.md). The authenticated editor uses a separate Firestore document at `portfolioRevision/accountDirectory` for profile names and public references. It is excluded from site exports, restores and public snapshots. Back it up separately if needed. Before using real client names, verify Firestore rules deny direct client reads and writes to this document. Use aliases and keep credentials out of the directory. The demo stores temporary samples in memory. This version makes no social API calls.
+See [YouTube setup](YOUTUBE-SETUP.md). The authenticated editor uses a separate Firestore document at `portfolioRevision/accountDirectory` for profile names and public references. It is excluded from site exports, restores and public snapshots. Back it up separately if needed. Before using real client names, verify Firestore rules deny direct client reads and writes to this document. Use aliases and keep credentials out of the directory. Google connections use encrypted refresh credentials in a separate private subcollection.
 
 ## Analytics by profile
 
@@ -74,7 +74,7 @@ Profiles without a background setting use the bundled sunrise. Choosing **Origin
 
 Use the expandable sidebar groups on desktop or the grouped dropdown on mobile. **Website → Skills, CV & more** holds skills, certifications, achievements, experience, education, internships and CV. Select a recent edit to open that record. **Pending drafts** lists new drafts and edits awaiting approval. Website counts refer to approved editor records. Check Publication separately for the deployed version.
 
-Personal, BazUp Media and client shortcuts open Analytics. The dashboard shows the number of saved references and clients. It excludes fictional sample results. When you import social data in this tab, the dashboard summarizes all dates for that profile, including views, engagement rate and the post with the most likes, comments and shares combined. Live synchronization is still off. Preferences stores only the dashboard color theme on your device.
+Personal, BazUp Media and client shortcuts open Analytics. The dashboard shows the number of saved references and clients. It excludes fictional sample results. When you import social data in this tab, the dashboard summarizes all dates for that profile, including views, engagement rate and the post with the most likes, comments and shares combined. Google reports refresh when opened. Preferences stores only the dashboard color theme on your device.
 
 ## Editing and uploading
 

@@ -44,7 +44,7 @@ async function request(path, body) {
     $("sign-in").hidden = false;
     main.hidden = true;
   }
-  if (path === "accounts" && response.status === 400)
+  if (["accounts", "google"].includes(path) && response.status === 400)
     throw Error((await response.json()).message);
   if (!response.ok)
     throw Error(
@@ -108,7 +108,7 @@ function show(next) {
     (state.updatedAt ? new Date(state.updatedAt).toLocaleString() : "—");
   $("release").textContent =
     "Approved edits sync automatically when visitors open or return to the site.";
-  navigate(current);
+  if (!googleView.resume()) navigate(current);
 }
 const searchable = new WeakMap();
 function list() {

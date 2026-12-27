@@ -22,62 +22,6 @@ const reportTools = (() => {
     });
   }
 
-  function businessSearch(daily, charts) {
-    const rows = daily.rows.map(({ date }, i) => {
-      const clicks = Math.round(10 + i * 0.5 + 6 * Math.sin(i * 0.86));
-      return {
-        name: date,
-        date,
-        clicks,
-        impressions: clicks * 17 + 130 + i * 5,
-        position: 12 - Math.floor(i / 8),
-      };
-    });
-    const totals = charts.metrics(rows);
-    function split(kind, labels) {
-      const part = (value, i) =>
-        Math.floor((value * (i + 1)) / labels.length) -
-        Math.floor((value * i) / labels.length);
-      const weights = {
-        Pages: [0.46, 0.29, 0.17],
-        Countries: [0.53, 0.22, 0.14],
-        Devices: [0.6, 0.34],
-        Queries: [0.37, 0.26, 0.21],
-      }[kind];
-      let remaining = totals.clicks;
-      return {
-        kind,
-        dated: false,
-        rows: labels.map((name, i) => {
-          const clicks =
-            i === labels.length - 1
-              ? remaining
-              : Math.floor(weights[i] * totals.clicks);
-          remaining -= clicks;
-          return {
-            name,
-            clicks,
-            impressions: part(totals.impressions, i),
-            date: null,
-            position: null,
-          };
-        }),
-      };
-    }
-    return [
-      { kind: "Dates", dated: true, rows },
-      split("Pages", ["/services", "/", "/work", "/contact"]),
-      split("Countries", [
-        "Pakistan",
-        "United Kingdom",
-        "United States",
-        "Canada",
-      ]),
-      split("Devices", ["Mobile", "Desktop", "Tablet"]),
-      split("Queries", ["Query 1", "Query 2", "Query 3", "Query 4"]),
-    ];
-  }
-
   function report({ name, scope, kind, view, sample, keys }, charts) {
     const { format, count, names, metrics } = charts;
     const social = kind === "Social",
@@ -195,6 +139,6 @@ const reportTools = (() => {
       "</p></body></html>";
     return { lead, tip, html };
   }
-  return { storage, businessSearch, report };
+  return { storage, report };
 })();
 if (typeof module !== "undefined") module.exports = reportTools;

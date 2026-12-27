@@ -238,7 +238,7 @@ function createDashboard() {
       root.replaceChildren();
       const total = groups.reduce((s, g) => s + g.items.length, 0);
       root.append(
-        element("p", total + " saved · 0 live connections · Sync off"),
+        element("p", total + " saved · Open Accounts to manage access"),
       );
       for (const g of groups) {
         const b = action("", () => navigate("analytics", g.id));

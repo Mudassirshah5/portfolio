@@ -198,6 +198,7 @@ const accountDirectory = (() => {
     const clients = directory.groups.slice(2);
     const owner = active();
     const analytics = screen === "analytics";
+    googleView.show(analytics ? owner : null);
     if (current === screen)
       for (const button of $("sections").querySelectorAll("[data-owner]")) {
         button.setAttribute(
@@ -218,6 +219,8 @@ const accountDirectory = (() => {
         const name = directory.providers[item.provider][0];
         const handle = handleOf(item);
         const label = name + " · " + (item.label || handle);
+        if (item.connected)
+          return button(label, () => googleView.show(owner, item.id));
         if (item.provider === "search")
           return button(label, () => window.profileReports.search());
         if (item.provider === "analytics") return element("span", label);
@@ -248,7 +251,10 @@ const accountDirectory = (() => {
     find("select").value = selected;
     find("owner").textContent = owner.name;
     find("status").textContent =
-      owner.items.length + " saved · No live connections";
+      owner.items.length +
+      " saved · " +
+      owner.items.filter((i) => i.connected).length +
+      " linked to Google";
     find("delete").disabled = owner.items.length > 0;
     find("delete").title = owner.items.length
       ? "Remove saved accounts first"
@@ -329,10 +335,27 @@ const accountDirectory = (() => {
         identity.append(
           element(
             "small",
-            matched ? "Imported results · Sync off" : "Saved only · Sync off",
+            item.connected
+              ? "Google linked · Read only"
+              : matched
+                ? "Imported results"
+                : "Saved link only",
           ),
         );
         line.append(identity);
+        if (youtube || key === "search") {
+          line.append(
+            button(
+              item.connected ? "Reconnect" : "Connect Google",
+              () => googleView.start(owner, item),
+              !item.connected,
+            ),
+          );
+          if (item.connected)
+            line.append(
+              button("Disconnect", () => googleView.remove(owner, item)),
+            );
+        }
         if (host || key === "search")
           line.append(
             button(host ? "Analytics" : "Profile search", () =>
@@ -516,7 +539,8 @@ const accountDirectory = (() => {
       find("new").disabled = false;
       if (accountId) {
         const item = active().items.find((x) => x.id === accountId);
-        if (item?.provider === "search") window.profileReports.search();
+        if (item?.connected) googleView.show(active(), item.id);
+        else if (item?.provider === "search") window.profileReports.search();
         else if (item)
           window.profileReports.focusAccount(
             directory.providers[item.provider][0],

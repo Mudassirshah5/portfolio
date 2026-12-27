@@ -3,9 +3,14 @@ const test = require("node:test"),
 const reports = require("../editor/reports"),
   charts = require("../editor/charts"),
   model = require("../editor/analytics");
-const files = charts.demo(model.socialHeader).map(model.parse);
+const files = require("./fixtures.cjs")
+  .demo(model.socialHeader)
+  .map(model.parse);
 test("BazUp search breakdowns reconcile to daily totals and stay separate from Personal", () => {
-  const [daily, ...dimensions] = reports.businessSearch(files[1], charts);
+  const [daily, ...dimensions] = require("./fixtures.cjs").businessSearch(
+    files[1],
+    charts,
+  );
   assert.notEqual(daily.rows[0].clicks, files[1].rows[0].clicks);
   assert.deepEqual(
     dimensions.map((f) => f.kind),

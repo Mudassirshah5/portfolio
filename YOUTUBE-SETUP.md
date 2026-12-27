@@ -1,26 +1,10 @@
-# YouTube setup for Personal, BazUp Media and clients
+# Read-only Google reports
 
-## Step 30.1 · Save a channel
-
-Use a sample name and public handle in the temporary preview. Preview edits disappear on restart. In your installed dashboard, only the admin manages the directory.
-
-1. Open **Connected accounts** below Analytics.
-2. Pick **Personal**, **BazUp Media** or **+ Add client**. For a client, use a short alias. Check the name above the YouTube card.
-3. Select **+ Add channel**. For Personal, try **Use website link**. Otherwise open YouTube, select your picture, switch to the right channel and choose **View your channel**. Copy the channel address or its @handle. For clients ask for the public link.
-4. Click **Save**. Open the saved link and check the channel name and picture. If you see the wrong channel, use **Edit**. Removing a link leaves the YouTube channel untouched.
-5. Repeat for the other profiles. You can save several channels under each name. To remove a client, remove their saved links first.
-
-**No live connections** is expected. Saving a link does not give access to analytics. The directory does not provide client logins or change your public website. Never share your admin login.
-
-## Prepare your own channel first
-
-1. Sign in to [Google Cloud](https://console.cloud.google.com/projectcreate) with your Google account. Create a project named **Portfolio Analytics**. Skip the paid trial and billing. Stop if asked for payment.
-2. Make sure **Portfolio Analytics** is selected at the top. Open [YouTube Data API v3](https://console.cloud.google.com/apis/library/youtube.googleapis.com) and click **Enable**. If you see **Manage**, it is already enabled.
-3. Do the same for [YouTube Analytics API](https://console.cloud.google.com/apis/library/youtubeanalytics.googleapis.com). Both services have usage limits.
-4. Pause here. You do not need an API key or password for this step.
-
-## Step 30.2 · Still to build
-
-A secure Google permission screen and server callback must be added before automatic reports can work. Start with your own channel and read-only access. Google test authorizations can expire after seven days. Before adding real clients, check Google's verification requirements and the app's privacy and data deletion controls.
-
-Each client should sign in directly with Google and approve their own channel access using a separate authorization flow. Never collect a client password, security code or access token. Do not put Google credentials in chat, GitHub or the preview.
+1. [Create a Google Cloud project](https://console.cloud.google.com/projectcreate) named Portfolio Analytics. Skip trials and billing. Enable [YouTube Data API v3](https://console.cloud.google.com/apis/library/youtube.googleapis.com), [YouTube Analytics API](https://console.cloud.google.com/apis/library/youtubeanalytics.googleapis.com) and [Search Console API](https://console.cloud.google.com/apis/library/searchconsole.googleapis.com).
+2. In [Google Auth Platform](https://console.cloud.google.com/auth/overview), click Get started, name the app, enter your support and contact email and select External. Under Audience add your Google email as a test user. Under Data Access select the read-only scopes youtube.readonly, yt-analytics.readonly and webmasters.readonly.
+3. Under Clients choose Create client → Web application. In Authorized redirect URIs add exactly `https://portfolio-7qpk.onrender.com/admin/` including the slash. Save. Copy the client ID and secret privately.
+4. In Render → portfolio → Environment add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET. Save and deploy. Keep the secret out of GitHub, screenshots and chats. Verify your Firestore rules prevent browser access to portfolioRevision and all nested documents.
+5. Open [the admin](https://portfolio-7qpk.onrender.com/admin/) → Accounts. Pick Personal, BazUp Media or an authorized client. Add your current YouTube @handle or channel ID. For Search Console save a verified domain or the exact HTTPS URL prefix such as `https://mudassirshah5.github.io/portfolio/`. Only use a Google account that has access. Never share admin credentials with clients.
+6. Click Connect Google for each saved account, choose the correct Google identity and grant read access. Open Analytics and select the account to fetch its latest available 28-day report, ending three days ago to allow for processing. Download Google report saves JSON with daily figures and totals. CSV reports are separate. No background posting or polling runs.
+7. External testing grants usually expire after seven days. Use Reconnect if needed. Before expanding to clients, review Google's consent, privacy and verification requirements. No paid upgrade is required for this test setup. Free quotas apply.
+8. Disconnect deletes the local encrypted refresh credential. To revoke the app at Google, visit [Google connections](https://myaccount.google.com/connections). This may affect multiple connections. Reconnect after rotating JWT_SECRET. The editor never sends Google tokens to the public site.

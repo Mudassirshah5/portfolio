@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="/admin/forms.css" />
     <script defer src="/admin/forms.js"></script>
     <script defer src="/admin/messages.js"></script>
+    <script defer src="/admin/google.js"></script>
     <script defer src="/admin/admin.js"></script>
     <script defer src="/admin/accounts.js"></script>
     <script defer src="/admin/charts.js"></script>
@@ -307,7 +308,7 @@
           </p>
           <div id="ac-platforms"></div>
           <details id="ac-guide">
-            <summary>YouTube setup guide</summary>
+            <summary>Google setup guide · YouTube and Search Console</summary>
             <ol>
               <li>
                 Choose the correct profile above. Open
@@ -353,14 +354,22 @@
                 >. Both have usage limits.
               </li>
               <li>
-                Stop here for now. Google sign-in and read-only analytics come
-                in the next step. For clients, wait for their permission. Keep
-                this dashboard private.
+                Enable Search Console API too if needed. Create a Web
+                application OAuth client in Google Auth Platform. Use the exact
+                redirect URI
+                <code>https://portfolio-7qpk.onrender.com/admin/</code>. Add
+                your Google email under Test users. In Render Environment set
+                GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET. After Render goes
+                live, select Connect Google next to your saved account. Choose
+                only accounts you have permission to manage. Testing mode may
+                require weekly reconnection.
               </li>
             </ol>
           </details>
         </div>
         <div id="analytics" hidden>
+          <section id="googleResults" class="panel-card" hidden></section>
+          <h2>CSV reports</h2>
           <p id="insHelp">
             Import only this profile’s files. Use public handles without @ in
             the Account column. Imports expire on refresh unless you save them
@@ -465,9 +474,6 @@
             </section>
           </div>
           <div class="ins-tools">
-            <button type="button" id="example" class="secondary">
-              Try sample data
-            </button>
             <a href="/admin/social-template.csv" download
               >Social CSV template ↓</a
             >
@@ -513,8 +519,7 @@
           <h2>Posts &amp; videos</h2>
           <p>
             This space is reserved for your future publishing calendar.
-            Scheduling is off. No accounts are connected and nothing will be
-            posted.
+            Scheduling is off. Nothing will be posted.
           </p>
         </div>
         <div id="library" hidden></div>

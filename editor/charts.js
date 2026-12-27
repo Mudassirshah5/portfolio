@@ -87,60 +87,6 @@ const insightCharts = (() => {
       length,
     };
   }
-  function demo(header) {
-    const social = [header],
-      daily = ["Date,Clicks,Impressions,CTR,Position"];
-    const channels = ["Instagram", "LinkedIn", "YouTube"];
-    const posts = [
-      "Launching BazUp",
-      "Market research",
-      "A week in economics",
-      "SQL in practice",
-      "My internship notes",
-      "AI for founders",
-      "Behind the dashboard",
-      "Project walkthrough",
-    ];
-    for (let i = 0; i < 56; i++) {
-      const date = shift("2026-05-01", i);
-      const wave = Math.sin(i * 1.27) + Math.sin(i * 0.52);
-      const clicks = Math.round(24 + i * 0.6 + wave * 10);
-      daily.push(
-        [
-          date,
-          clicks,
-          clicks * 18 + i * 3 + 130,
-          "",
-          Math.round(15 - i * 0.14),
-        ].join(","),
-      );
-      for (let j = 0; j < 3; j++) {
-        const views = Math.round(
-          (1150 + i * 24 + wave * 330 + ((i * 13 + j * 11) % 17) * 46) *
-            (1 - j * 0.22),
-        );
-        social.push(
-          [
-            date,
-            channels[j],
-            j === 1 ? "Personal" : "BazUp Media",
-            posts[(i + j) % 8] + " " + (i + 1),
-            views,
-            Math.round(views * (0.034 + (i % 6) * 0.003)),
-            Math.round(views * 0.008),
-            Math.round(views * 0.012),
-          ].join(","),
-        );
-      }
-    }
-    return [
-      social.join("\n"),
-      daily.join("\n"),
-      "Top pages,Clicks,Impressions,CTR,Position\n/portfolio/,670,13420,,4\n/portfolio/projects,230,8600,,8\n/portfolio/cv,164,2400,,7\n/portfolio/blog,236,7200,,9",
-      "Device,Clicks,Impressions\nMobile,730,18600\nDesktop,515,11320\nTablet,55,1700",
-      "Country,Clicks,Impressions\nPakistan,615,15200\nUnited States,305,8500\nUnited Kingdom,235,5400\nCanada,145,2520",
-    ];
-  }
-  return { select, metrics, groups, account, format, count, names, demo };
+  return { select, metrics, groups, account, format, count, names };
 })();
 if (typeof module !== "undefined") module.exports = insightCharts;

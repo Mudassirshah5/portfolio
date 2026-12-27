@@ -1408,3 +1408,25 @@ html {
 #login output {
   overflow-wrap: anywhere;
 }
+#googleResults {
+  margin-block: 1rem;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+#googleResults select {
+  max-width: 100%;
+  margin-block: 0.65rem;
+}
+.daily-google {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.35rem 0.8rem;
+  align-items: center;
+  max-height: 19rem;
+  overflow: auto;
+  margin: 1rem 0;
+}
+.daily-google progress {
+  width: 100%;
+  accent-color: #008779;
+}

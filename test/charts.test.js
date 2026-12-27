@@ -1,6 +1,6 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { select, metrics, groups, account, demo } = require("../editor/charts");
+const { select, metrics, groups, account } = require("../editor/charts");
 const { parse, socialHeader } = require("../editor/analytics");
 
 test("social cards aggregate by account, post date and weighted engagement", () => {
@@ -15,7 +15,9 @@ test("social cards aggregate by account, post date and weighted engagement", () 
   assert.equal(metrics([{ views: 0, actions: 0 }]).rate, null);
 });
 test("compare only complete consecutive periods and keep filters inclusive", () => {
-  const [posts, daily] = demo(socialHeader).map(parse);
+  const [posts, daily] = require("./fixtures.cjs")
+    .demo(socialHeader)
+    .map(parse);
   const range = select(posts, "", "28");
   assert.equal(range.rows.length, 84);
   assert.equal(range.previous.posts, 84);

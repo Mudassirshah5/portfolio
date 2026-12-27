@@ -74,6 +74,7 @@ function createApp(db, env, { readRelease = deployed, uploader, notify } = {}) {
   auth(app, store.doc("account"), env);
   require("./lib/messages").mount(app, db, env, notify);
   require("./lib/accounts").mount(app, db, store);
+  require("./lib/google").mount(app, db, store, env);
   require("./lib/media")(app, env, uploader);
   let cached,
     loading,
