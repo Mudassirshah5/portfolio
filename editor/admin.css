@@ -1566,3 +1566,116 @@ html {
   aspect-ratio: 16/9;
   object-fit: cover;
 }
+#googleResults .yt-cards button {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  align-content: space-between;
+  justify-items: start;
+  gap: 0.35rem;
+  padding: 1rem;
+  box-shadow: 0 3px 12px #10383508;
+}
+.yt-cards svg {
+  width: 22px;
+  height: 22px;
+  grid-area: 1/2;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.yt-cards small:first-of-type {
+  grid-area: 1/1;
+}
+.yt-cards strong,
+.yt-cards small:last-child {
+  grid-column: 1/-1;
+}
+.yt-cards strong {
+  font-size: 1.85rem;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.yt-cards small:last-child {
+  font-weight: 500;
+}
+#googleResults .yt-cards button[aria-pressed="true"] {
+  background: linear-gradient(130deg, #073b3e, #00665c);
+  color: white;
+  border-color: #095652;
+  box-shadow: 0 5px 15px #00665c29;
+}
+#googleResults .yt-cards button[aria-pressed="true"] small {
+  color: #bdf6e4;
+}
+#googleResults .yt-advice {
+  background: var(--tint);
+  border: 0;
+  padding: clamp(0.85rem, 3cqw, 1.7rem);
+  margin: 1.5rem 0;
+}
+.yt-advice h3 {
+  font: 600 1.65rem var(--serif);
+  margin: 0;
+}
+.yt-tips {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.65rem;
+}
+.yt-tips > div {
+  background: var(--card);
+  border-radius: 13px;
+  padding: 1rem;
+  box-shadow: 0 2px 6px #073b3e08;
+}
+.yt-tips small {
+  font-weight: 750;
+  color: var(--teal);
+}
+.yt-tips p {
+  font-size: 0.94rem;
+  line-height: 1.55;
+  margin-bottom: 0;
+}
+.yt-report progress {
+  height: 0.55rem;
+  border: none;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: var(--tint);
+}
+.yt-report progress::-webkit-progress-bar {
+  background: var(--tint);
+}
+.yt-report progress::-webkit-progress-value {
+  background: var(--teal);
+  border-radius: 1rem;
+}
+.yt-plot p {
+  background: var(--tint);
+  color: var(--ink);
+  padding: 0.6rem 0.85rem;
+  border-radius: 10px;
+  font-variant-numeric: tabular-nums;
+}
+@container (min-width:600px) {
+  .yt-tips {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .yt-tips > div:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+  }
+}
+@container (max-width:480px) {
+  .yt-cards svg {
+    display: none;
+  }
+  .yt-cards small:first-of-type {
+    grid-column: 1/-1;
+  }
+  #googleResults .yt-cards button {
+    padding: 0.65rem;
+  }
+}

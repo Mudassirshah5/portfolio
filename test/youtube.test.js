@@ -65,3 +65,18 @@ test("engagement benchmark excludes tiny samples and ranks by rate", () => {
     result.tips.some((t) => t.includes("clip4") && t.includes("2% median")),
   );
 });
+test("advice responds to changes in reach, subscribers and traffic", () => {
+  const insights = (views, gained, source) =>
+    analyse({
+      rows: [["today", 349, 6, 0, 0, 30, gained]],
+      previous: [],
+      videos: [{ title: "Short", views, likes: 6, comments: 0, shares: 0 }],
+      breakdowns: { "Traffic sources": [[source, 300]] },
+    });
+  const first = insights(328, 0, "SHORTS"),
+    next = insights(165, 3, "YT_SEARCH");
+  assert.match(first.tips.join(" "), /93.98%/);
+  assert.match(next.tips.join(" "), /which videos gained subscribers/);
+  assert.doesNotMatch(next.tips.join(" "), /One video accounts/);
+  assert.equal(first.topics.length, first.tips.length);
+});
