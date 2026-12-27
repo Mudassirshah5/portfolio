@@ -155,7 +155,8 @@ const youtubeDashboard = (() => {
     if (cls) e.className = cls;
     return e;
   };
-  function buckets(d, mode) {
+  function buckets(d, mode, aggregate = totals) {
+    const activity = aggregate === totals ? 1 : 2;
     const day = 86400000,
       start = Date.parse(d.startDate);
     const lookup = (rows) => new Map(rows.map((r) => [r[0], r]));
@@ -167,7 +168,7 @@ const youtubeDashboard = (() => {
     for (let i = 0; i < d.length; i++) {
       const at = date(start, i),
         row = current.get(at);
-      if (mode === "Active days" && !(row?.[1] > 0)) continue;
+      if (mode === "Active days" && !(row?.[activity] > 0)) continue;
       const key =
         mode === "Monthly"
           ? at.slice(0, 7)
@@ -187,13 +188,17 @@ const youtubeDashboard = (() => {
     }
     return result.map((b) => ({
       ...b,
-      values: totals(b.rows),
-      comparison: b.previous.length === b.days ? totals(b.previous) : null,
+      values: aggregate(b.rows),
+      comparison: b.previous.length === b.days ? aggregate(b.previous) : null,
     }));
   }
-  function graph(root, d, index, label) {
+  function graph(root, d, index, label, aggregate = totals) {
+    const search = aggregate !== totals,
+      percent = search ? index === 2 : index >= 6,
+      lower = search && index === 3;
+    const noun = search ? "impressions" : "views";
     root.replaceChildren();
-    const active = d.rows.filter((r) => r[1] > 0).length;
+    const active = d.rows.filter((r) => r[search ? 2 : 1] > 0).length;
     const select = node("select"),
       head = node("div", null, "trend-header"),
       title = node("h3"),
@@ -220,7 +225,7 @@ const youtubeDashboard = (() => {
         day: "numeric",
         ...(year ? { year: "numeric" } : {}),
       });
-    const value = (v) => (v == null ? "—" : fmt(v) + (index >= 6 ? "%" : ""));
+    const value = (v) => (v == null ? "—" : fmt(v) + (percent ? "%" : ""));
     const svgEl = (name, attrs) => {
       const e = document.createElementNS("http://www.w3.org/2000/svg", name);
       for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
@@ -229,11 +234,17 @@ const youtubeDashboard = (() => {
     function draw() {
       const mode = select.value,
         focus = mode === "Active days",
-        points = buckets(d, mode);
+        points = buckets(d, mode, aggregate);
       title.textContent = label + " · " + mode;
       const peak = points.reduce(
         (best, b, i) =>
-          (b.values?.[index] ?? -1) > (points[best]?.values?.[index] ?? -1)
+          (
+            lower
+              ? (b.values?.[index] ?? Infinity) <
+                (points[best]?.values?.[index] ?? Infinity)
+              : (b.values?.[index] ?? -1) >
+                (points[best]?.values?.[index] ?? -1)
+          )
             ? i
             : best,
         0,
@@ -243,22 +254,28 @@ const youtubeDashboard = (() => {
         "small",
         active +
           (active === 1
-            ? " day with views out of "
-            : " days with views out of ") +
+            ? " day with " + noun + " out of "
+            : " days with " + noun + " out of ") +
           d.length +
           (focus
-            ? " · Only dates with views are shown, equally spaced."
+            ? " · Only dates with " + noun + " are shown, equally spaced."
             : mode === "Weekly"
               ? " · Seven-day groups from the start date."
               : "") +
-          (index >= 6 ? " Rates use total views in each group." : ""),
+          (search
+            ? ""
+            : index >= 6
+              ? " Rates use total views in each group."
+              : ""),
       );
       body.replaceChildren(desc);
       if (!points.some((b) => b.values?.[index] != null)) {
         body.append(
           node(
             "p",
-            "No rate available without views. Try Channel history or choose another period.",
+            search
+              ? "No data for this metric."
+              : "No rate available without views. Try Channel history or choose another period.",
           ),
         );
         return;
@@ -276,7 +293,11 @@ const youtubeDashboard = (() => {
       };
       const back = button("‹", "Previous point", () => inspect(position - 1)),
         forward = button("›", "Next point", () => inspect(position + 1)),
-        jump = button("Peak", "Jump to highest value", () => inspect(peak));
+        jump = button(
+          lower ? "Best" : "Peak",
+          lower ? "Best position" : "Jump to highest value",
+          () => inspect(peak),
+        );
       nav.append(output, back, forward, jump);
       body.append(nav, chart);
       const scale = Math.max(
@@ -288,7 +309,10 @@ const youtubeDashboard = (() => {
       );
       const unit =
         10 **
-        Math.max(index < 6 ? 0 : -2, Math.floor(Math.log10(scale / 4)) - 1);
+        Math.max(
+          percent || lower ? -2 : 0,
+          Math.floor(Math.log10(scale / 4)) - 1,
+        );
       const max = 4 * unit * Math.ceil(scale / (4 * unit));
       const legend = node("small", null, "trend-key");
       legend.append(node("span", "Selected period"));
@@ -340,7 +364,7 @@ const youtubeDashboard = (() => {
             Intl.NumberFormat("en", {
               notation: "compact",
               maximumFractionDigits: 2,
-            }).format(v) + (index >= 6 ? "%" : ""),
+            }).format(v) + (percent ? "%" : ""),
           ),
         );
       }
@@ -423,12 +447,17 @@ const youtubeDashboard = (() => {
           (b.to !== b.from ? " – " + short(b.to, true) : "");
         output.replaceChildren(node("strong", value(v)), node("span", period));
         info.textContent =
-          (b.values
+          (search && b.values
             ? fmt(b.values[0]) +
-              " views · " +
-              fmt(b.values[1] + b.values[2] + b.values[3]) +
-              " interactions"
-            : "No data") +
+              " clicks · " +
+              fmt(b.values[1]) +
+              " impressions"
+            : b.values
+              ? fmt(b.values[0]) +
+                " views · " +
+                fmt(b.values[1] + b.values[2] + b.values[3]) +
+                " interactions"
+              : "No data") +
           (b.rows.length < b.days ? " · Partial coverage" : "") +
           (hasPrior
             ? " · Prior " +
@@ -734,6 +763,6 @@ const youtubeDashboard = (() => {
       ),
     );
   }
-  return { render, analyse, totals, buckets };
+  return { render, analyse, totals, buckets, graph };
 })();
 if (typeof module !== "undefined") module.exports = youtubeDashboard;

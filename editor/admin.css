@@ -1813,3 +1813,154 @@ html {
 .trend-key span + span::before {
   background: #be812a;
 }
+.seo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  scroll-margin-top: 5rem;
+}
+.seo-head {
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at top right, #127068, transparent 70%), #0b3336;
+  padding: clamp(16px, 3cqw, 32px);
+  color: #fff;
+  line-height: 1.7;
+  font-size: 0.9rem;
+}
+.seo .seo-head h3,
+.seo .seo-head small {
+  color: #fff;
+}
+.seo .seo-head h3 {
+  font: 600 clamp(1.12rem, 3cqw, 1.7rem) var(--serif);
+  margin: 0.5rem 0;
+}
+.seo .seo-head small {
+  letter-spacing: 0.12em;
+  color: #97ebd6;
+  font-weight: bold;
+  font-size: 0.75rem;
+}
+.seo-tools {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 0.3rem 0;
+}
+#googleResults .seo-tools > * {
+  width: auto;
+  max-width: 100%;
+  margin: 0;
+  min-width: 0;
+}
+#googleResults .seo-tools button,
+.seo-head button {
+  padding: 0.55rem 0.95rem;
+  font-size: 0.85rem;
+  background: var(--card);
+  color: var(--teal);
+  border: 1px solid var(--rule);
+}
+#googleResults .seo-tools button:is([aria-pressed="true"], :hover) {
+  background: var(--teal);
+  color: var(--card);
+}
+.seo .yt-cards,
+.seo .yt-advice {
+  margin: 0;
+}
+.seo-maps {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  padding: 1rem;
+  border-radius: 16px;
+}
+.seo-wrap {
+  overflow: auto;
+  max-width: 100%;
+  margin: 1rem 0;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+}
+.seo table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  min-width: 700px;
+  font-variant-numeric: tabular-nums;
+}
+.seo td,
+.seo th {
+  padding: 0.8rem 0.55rem;
+  text-align: right;
+  border-bottom: 1px solid var(--rule);
+  white-space: nowrap;
+}
+.seo th {
+  background: var(--tint);
+}
+.seo tr:hover {
+  background: var(--tint);
+}
+.seo :is(td, th):first-child {
+  text-align: left;
+  white-space: normal;
+  min-width: 155px;
+  max-width: 260px;
+}
+#googleResults .seo td button {
+  background: none;
+  border: none;
+  color: var(--teal);
+  text-align: left;
+  padding: 0;
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.seo-up {
+  color: var(--teal);
+  font-weight: bold;
+}
+.seo-down {
+  color: light-dark(#ad392d, #ffab94);
+  font-weight: bold;
+}
+@media print {
+  body:has(.seo) :not(:has(.seo), .seo, .seo *) {
+    display: none !important;
+  }
+  body:has(.seo)
+    :is(.seo-tools, .trend-nav button, .trend-header select, .seo-head button) {
+    display: none !important;
+  }
+  body:has(.seo),
+  body:has(.seo) :has(.seo) {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    max-height: none !important;
+  }
+  .seo .seo-head,
+  .seo .seo-head * {
+    color: black !important;
+  }
+  .seo .yt-plot,
+  .seo .yt-advice,
+  .seo-maps {
+    break-inside: avoid;
+  }
+  .seo table {
+    font-size: 8pt;
+    min-width: 0;
+  }
+  .seo :is(td, th):first-child {
+    min-width: 0;
+  }
+}

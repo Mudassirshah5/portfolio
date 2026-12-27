@@ -184,7 +184,7 @@ const accountDirectory = (() => {
   }
   let screen,
     generation = 0;
-  function render() {
+  function render(accountId) {
     if (screen === "clients") {
       find("profiles").replaceChildren(
         button("Personal", () => navigate("accounts", "personal")),
@@ -198,7 +198,7 @@ const accountDirectory = (() => {
     const clients = directory.groups.slice(2);
     const owner = active();
     const analytics = screen === "analytics";
-    googleView.show(analytics ? owner : null);
+    googleView.show(analytics ? owner : null, accountId);
     if (current === screen)
       for (const button of $("sections").querySelectorAll("[data-owner]")) {
         button.setAttribute(
@@ -535,11 +535,11 @@ const accountDirectory = (() => {
         return;
       }
       if (!active()) selected = "personal";
-      render();
+      render(accountId);
       find("new").disabled = false;
       if (accountId) {
         const item = active().items.find((x) => x.id === accountId);
-        if (item?.connected) googleView.show(active(), item.id);
+        if (item?.connected) return;
         else if (item?.provider === "search") window.profileReports.search();
         else if (item)
           window.profileReports.focusAccount(

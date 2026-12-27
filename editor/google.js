@@ -120,7 +120,7 @@ const googleView = (() => {
       end = element("input"),
       controls = element("div");
     controls.className = "yt-controls";
-    period.setAttribute("aria-label", "YouTube period");
+    period.setAttribute("aria-label", "Report period");
     for (const n of [7, 28, 90, 365])
       period.add(new Option("Last " + n + " days", n));
     period.add(new Option("Channel history", "all"));
@@ -139,8 +139,13 @@ const googleView = (() => {
     const apply = btn("Apply dates", read);
     controls.append(period, start, end, apply);
     function sync() {
-      controls.hidden =
-        accounts.find((i) => i.id === picker.value).provider !== "youtube";
+      const search =
+        accounts.find((i) => i.id === picker.value).provider === "search";
+      period.options[4].hidden = search;
+      if (controls.dataset.provider !== String(search)) {
+        period.value = search ? "28" : "365";
+        controls.dataset.provider = String(search);
+      }
       start.hidden = end.hidden = apply.hidden = period.value !== "custom";
     }
     period.onchange = () => {
@@ -156,6 +161,7 @@ const googleView = (() => {
         end: end.value,
       };
       const seq = ++turn;
+      out.className = "";
       out.textContent = "Loading Google results…";
       try {
         const data = await request("google", {
@@ -167,76 +173,14 @@ const googleView = (() => {
         if (seq !== turn || !out.isConnected) return;
         if (data.breakdowns)
           return youtubeDashboard.render(out, data, owner.name, btn);
-        const { title, startDate, endDate, labels, rows } = data;
-        out.replaceChildren(
-          element("h3", title),
-          element(
-            "p",
-            startDate +
-              " – " +
-              endDate +
-              " · Google may delay the latest data.",
-          ),
-        );
-        if (!rows.length) {
-          out.append(element("p", "Google returned no data for these dates."));
-          return;
-        }
-        const totals = labels.map((_, i) =>
-          rows.reduce((n, r) => n + r[i + 1], 0),
-        );
-        const metric = element("select"),
-          graph = element("div");
-        metric.setAttribute("aria-label", "Daily metric");
-        labels.forEach((l, i) =>
-          metric.add(new Option(l + " · " + totals[i].toLocaleString(), i)),
-        );
-        function plot() {
-          const i = +metric.value + 1;
-          const max = Math.max(1, ...rows.map((r) => r[i]));
-          graph.replaceChildren();
-          for (const r of rows) {
-            const bar = element("progress");
-            bar.max = max;
-            bar.value = r[i];
-            bar.setAttribute("aria-label", r[0] + " " + labels[i - 1]);
-            graph.append(
-              element("small", r[0]),
-              bar,
-              element("small", r[i].toLocaleString()),
-            );
-          }
-        }
-        graph.className = "daily-google";
-        metric.onchange = plot;
-        plot();
-        out.append(
-          metric,
-          graph,
-          btn("Download Google report", () => {
-            const a = element("a");
-            a.href = URL.createObjectURL(
-              new Blob(
-                [
-                  JSON.stringify(
-                    {
-                      profile: owner.name,
-                      ...data,
-                      totals,
-                      columns: ["Date", ...labels],
-                    },
-                    null,
-                    2,
-                  ),
-                ],
-                { type: "application/json" },
-              ),
-            );
-            a.download = "analytics-" + endDate + ".json";
-            a.click();
-            setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-          }),
-        );
+        searchDashboard.render(out, data, owner.name, btn, async (term) => {
+          return request("google", {
+            action: "read",
+            group: owner.id,
+            id: picker.value,
+            range: { ...range, term },
+          });
+        });
       } catch (e) {
         if (seq === turn) out.textContent = e.message;
       }
