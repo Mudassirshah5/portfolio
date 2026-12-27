@@ -155,154 +155,328 @@ const youtubeDashboard = (() => {
     if (cls) e.className = cls;
     return e;
   };
+  function buckets(d, mode) {
+    const day = 86400000,
+      start = Date.parse(d.startDate);
+    const lookup = (rows) => new Map(rows.map((r) => [r[0], r]));
+    const current = lookup(d.rows),
+      prior = lookup(d.previous);
+    const date = (base, i) =>
+      new Date(base + i * day).toISOString().slice(0, 10);
+    const result = [];
+    for (let i = 0; i < d.length; i++) {
+      const at = date(start, i),
+        row = current.get(at);
+      if (mode === "Active days" && !(row?.[1] > 0)) continue;
+      const key =
+        mode === "Monthly"
+          ? at.slice(0, 7)
+          : mode === "Weekly"
+            ? Math.floor(i / 7)
+            : i;
+      const before = d.previousStart
+        ? date(Date.parse(d.previousStart), i)
+        : null;
+      if (result.at(-1)?.key !== key)
+        result.push({ key, from: at, before, rows: [], previous: [], days: 0 });
+      const b = result.at(-1);
+      b.to = at;
+      b.days++;
+      if (row) b.rows.push(row);
+      if (prior.has(before)) b.previous.push(prior.get(before));
+    }
+    return result.map((b) => ({
+      ...b,
+      values: totals(b.rows),
+      comparison: b.previous.length === b.days ? totals(b.previous) : null,
+    }));
+  }
   function graph(root, d, index, label) {
     root.replaceChildren();
-    const svg = nodeNS("svg", {
-      viewBox: "0 0 720 225",
-      role: "img",
-      "aria-label": label + " over time",
-    });
-    function nodeNS(tag, attrs) {
-      const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    const active = d.rows.filter((r) => r[1] > 0).length;
+    const select = node("select"),
+      head = node("div", null, "trend-header"),
+      title = node("h3"),
+      body = node("div", null, "trend-body");
+    select.setAttribute("aria-label", "Chart grouping");
+    const modes = ["Active days", "Daily", "Weekly", "Monthly"];
+    modes.forEach((m) => select.add(new Option(m, m)));
+    select.options[0].disabled = !active;
+    select.value =
+      root.dataset.mode ||
+      (active && active <= 31 && active < d.length / 2
+        ? "Active days"
+        : d.length > 120
+          ? "Monthly"
+          : d.length > 31
+            ? "Weekly"
+            : "Daily");
+    head.append(title, select);
+    root.append(head, body);
+    const short = (s, year = false) =>
+      new Date(s).toLocaleDateString("en-GB", {
+        timeZone: "UTC",
+        month: "short",
+        day: "numeric",
+        ...(year ? { year: "numeric" } : {}),
+      });
+    const value = (v) => (v == null ? "—" : fmt(v) + (index >= 6 ? "%" : ""));
+    const svgEl = (name, attrs) => {
+      const e = document.createElementNS("http://www.w3.org/2000/svg", name);
       for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
       return e;
-    }
-    const points = (rows, start) =>
-      rows.map((r) => ({
-        day: (Date.parse(r[0]) - Date.parse(start)) / 86400000,
-        date: r[0],
-        v: totals([r])[index],
-      }));
-    const a = points(d.rows, d.startDate),
-      b = points(d.previous, d.previousStart);
-    const peak = Math.max(1, ...a.concat(b).map((p) => p.v || 0));
-    const step =
-      10 ** Math.max(index < 6 ? 0 : -2, Math.floor(Math.log10(peak / 4)));
-    const max = 4 * step * Math.ceil(peak / (4 * step));
-    const x = (i) => 68 + (640 * i) / Math.max(1, d.length - 1),
-      y = (v) => 195 - (175 * v) / max;
-    for (let i = 0; i <= 4; i++) {
-      const h = y((max * i) / 4);
-      svg.append(
-        nodeNS("line", {
-          x1: 68,
-          x2: 708,
-          y1: h,
-          y2: h,
-          stroke: "var(--rule)",
-          "stroke-dasharray": "4 5",
-        }),
+    };
+    function draw() {
+      const mode = select.value,
+        focus = mode === "Active days",
+        points = buckets(d, mode);
+      title.textContent = label + " · " + mode;
+      const peak = points.reduce(
+        (best, b, i) =>
+          (b.values?.[index] ?? -1) > (points[best]?.values?.[index] ?? -1)
+            ? i
+            : best,
+        0,
       );
-      const text = nodeNS("text", {
-        x: 60,
-        y: h + 5,
-        "text-anchor": "end",
-        fill: "currentColor",
-        "font-size": 13,
-      });
-      text.textContent = Intl.NumberFormat("en", {
-        notation: "compact",
-        maximumFractionDigits: 2,
-      }).format((max * i) / 4);
-      svg.append(text);
-    }
-    for (const [series, color] of [
-      [b, "#ba802e"],
-      [a, "var(--teal)"],
-    ]) {
-      let path = "",
-        last = -2;
-      for (const p of series) {
-        if (p.v == null) continue;
-        path +=
-          (p.day === last + 1 ? "L" : "M") + x(p.day) + " " + y(p.v) + " ";
-        last = p.day;
-      }
-      svg.append(
-        nodeNS("path", {
-          d: path,
-          fill: "none",
-          stroke: color,
-          "stroke-width": 3,
-          "stroke-linecap": "round",
-          "stroke-dasharray": series === b ? "6 5" : "none",
-        }),
+      const hasPrior = points.some((b) => b.comparison?.[index] != null);
+      const desc = node(
+        "small",
+        active +
+          (active === 1
+            ? " day with views out of "
+            : " days with views out of ") +
+          d.length +
+          (focus
+            ? " · Only dates with views are shown, equally spaced."
+            : mode === "Weekly"
+              ? " · Seven-day groups from the start date."
+              : "") +
+          (index >= 6 ? " Rates use total views in each group." : ""),
       );
-    }
-    const marker = nodeNS("line", {
-      y1: 12,
-      y2: 201,
-      stroke: "currentColor",
-      opacity: 0.45,
-    });
-    const dot = nodeNS("circle", {
-      r: 5,
-      fill: "var(--teal)",
-      stroke: "var(--card)",
-      "stroke-width": 2,
-    });
-    svg.append(marker, dot);
-    const slider = node("input"),
-      readout = node("p"),
-      dates = node("div", null, "yt-dates");
-    dates.append(node("small", d.startDate), node("small", d.endDate));
-    slider.type = "range";
-    slider.min = 0;
-    slider.max = d.length - 1;
-    slider.setAttribute("aria-label", "Inspect daily " + label);
-    const map = (s) => new Map(s.map((p) => [p.day, p]));
-    const current = map(a),
-      previous = map(b);
-    function inspect(i) {
-      slider.value = i;
-      const v = current.get(i)?.v;
-      dot.setAttribute("cx", x(i));
-      dot.setAttribute("cy", v == null ? -50 : y(v));
-      dot.setAttribute("visibility", v == null ? "hidden" : "visible");
-      marker.setAttribute("x1", x(i));
-      marker.setAttribute("x2", x(i));
-      const display = (m, start) =>
-        new Date(Date.parse(start) + 86400000 * i).toISOString().slice(0, 10) +
-        " · " +
-        fmt(m.get(i)?.v) +
-        (index >= 6 && m.get(i)?.v != null ? "%" : "");
-      readout.textContent =
-        display(current, d.startDate) +
-        (b.length
-          ? "   /   Previous " + display(previous, d.previousStart)
-          : "");
-      slider.setAttribute("aria-valuetext", readout.textContent);
-    }
-    slider.oninput = () => inspect(+slider.value);
-    svg.onpointermove = (e) => {
-      const r = svg.getBoundingClientRect();
-      inspect(
-        Math.max(
-          0,
-          Math.min(
-            d.length - 1,
-            Math.round(
-              ((((e.clientX - r.left) * 720) / r.width - 68) / 640) *
-                (d.length - 1),
-            ),
+      body.replaceChildren(desc);
+      if (!points.some((b) => b.values?.[index] != null)) {
+        body.append(
+          node(
+            "p",
+            "No rate available without views. Try Channel history or choose another period.",
           ),
+        );
+        return;
+      }
+      let position = peak;
+      const nav = node("div", null, "trend-nav"),
+        output = node("div", null, "trend-reading"),
+        chart = node("div", null, "trend-chart");
+      const button = (text, tooltip, fn) => {
+        const el = node("button", text);
+        el.type = "button";
+        el.setAttribute("aria-label", tooltip);
+        el.onclick = fn;
+        return el;
+      };
+      const back = button("‹", "Previous point", () => inspect(position - 1)),
+        forward = button("›", "Next point", () => inspect(position + 1)),
+        jump = button("Peak", "Jump to highest value", () => inspect(peak));
+      nav.append(output, back, forward, jump);
+      body.append(nav, chart);
+      const scale = Math.max(
+        1,
+        ...points.flatMap((b) => [
+          b.values?.[index] || 0,
+          b.comparison?.[index] || 0,
+        ]),
+      );
+      const unit =
+        10 **
+        Math.max(index < 6 ? 0 : -2, Math.floor(Math.log10(scale / 4)) - 1);
+      const max = 4 * unit * Math.ceil(scale / (4 * unit));
+      const legend = node("small", null, "trend-key");
+      legend.append(node("span", "Selected period"));
+      if (hasPrior)
+        legend.append(node("span", "Previous period · aligned by day"));
+      body.append(
+        legend,
+        node(
+          "small",
+          "Tap or hover to inspect · Use ← and → for precise dates. Gaps indicate unavailable values.",
         ),
       );
+      const info = node("div", null, "trend-detail");
+      body.append(info);
+      const w = 800,
+        left = 4,
+        span = w - 8,
+        step = span / points.length,
+        x = (i) => left + step * (i + 0.5),
+        y = (v) => 196 - (180 * v) / max;
+      const svg = svgEl("svg", {
+        viewBox: "0 0 800 208",
+        preserveAspectRatio: "none",
+        "aria-hidden": "true",
+      });
+      chart.append(svg);
+      chart.tabIndex = 0;
+      chart.setAttribute("role", "slider");
+      chart.setAttribute("aria-label", label + " trend");
+      chart.setAttribute("aria-valuemin", "1");
+      chart.setAttribute("aria-valuemax", String(points.length));
+      const axis = node("div", null, "trend-axis");
+      chart.append(axis);
+      for (let i = 4; i >= 0; i--) {
+        const v = (max * i) / 4;
+        svg.append(
+          svgEl("line", {
+            x1: 0,
+            x2: w,
+            y1: y(v),
+            y2: y(v),
+            stroke: "var(--rule)",
+            "stroke-dasharray": i ? "4 5" : "none",
+          }),
+        );
+        axis.append(
+          node(
+            "span",
+            Intl.NumberFormat("en", {
+              notation: "compact",
+              maximumFractionDigits: 2,
+            }).format(v) + (index >= 6 ? "%" : ""),
+          ),
+        );
+      }
+      const labels = node("div", null, "trend-labels");
+      const ticks = Math.min(points.length, root.clientWidth < 500 ? 3 : 5);
+      for (let i = 0; i < ticks; i++) {
+        const b =
+          points[
+            Math.round((i * (points.length - 1)) / Math.max(1, ticks - 1))
+          ];
+        labels.append(node("span", mode === "Monthly" ? b.key : short(b.from)));
+      }
+      chart.append(labels);
+      const cursor = svgEl("line", {
+        y1: 4,
+        y2: 196,
+        stroke: "var(--muted)",
+        "stroke-dasharray": "3 4",
+      });
+      svg.append(cursor);
+      const bars = points.length <= 36 || focus;
+      const width = Math.min(68, step * 0.66);
+      for (const field of ["comparison", "values"]) {
+        if (field === "comparison" && !hasPrior) continue;
+        const prior = field === "comparison",
+          color = prior ? "#be812a" : "var(--teal)";
+        let path = "",
+          last = -2;
+        points.forEach((b, i) => {
+          const v = b[field]?.[index];
+          if (v == null) return;
+          if (bars) {
+            const bw = hasPrior ? width * 0.46 : width;
+            svg.append(
+              svgEl("rect", {
+                x:
+                  x(i) +
+                  (hasPrior ? (prior ? width * 0.04 : -width / 2) : -bw / 2),
+                width: bw,
+                y: Math.min(194, y(v)),
+                height: Math.max(2, 196 - y(v)),
+                rx: Math.min(6, bw * 0.15),
+                fill: color,
+                opacity: prior ? 0.8 : 1,
+              }),
+            );
+          } else {
+            path += (last + 1 === i ? "L" : "M") + x(i) + " " + y(v) + " ";
+            if (last + 1 !== i)
+              svg.append(
+                svgEl("circle", { cx: x(i), cy: y(v), r: 3, fill: color }),
+              );
+            last = i;
+          }
+        });
+        if (path)
+          svg.append(
+            svgEl("path", {
+              d: path,
+              fill: "none",
+              stroke: color,
+              "stroke-width": 3,
+              "stroke-dasharray": prior ? "5 4" : "none",
+            }),
+          );
+      }
+      const dot = svgEl("circle", {
+        r: 6,
+        fill: "var(--teal)",
+        stroke: "var(--card)",
+        "stroke-width": 3,
+      });
+      svg.append(dot);
+      function inspect(i) {
+        position = Math.min(points.length - 1, Math.max(0, i));
+        const b = points[position],
+          v = b.values?.[index];
+        const period =
+          short(b.from, true) +
+          (b.to !== b.from ? " – " + short(b.to, true) : "");
+        output.replaceChildren(node("strong", value(v)), node("span", period));
+        info.textContent =
+          (b.values
+            ? fmt(b.values[0]) +
+              " views · " +
+              fmt(b.values[1] + b.values[2] + b.values[3]) +
+              " interactions"
+            : "No data") +
+          (b.rows.length < b.days ? " · Partial coverage" : "") +
+          (hasPrior
+            ? " · Prior " +
+              short(b.before, true) +
+              " (" +
+              b.days +
+              "d) · " +
+              value(b.comparison?.[index])
+            : "");
+        back.disabled = !position;
+        forward.disabled = position === points.length - 1;
+        chart.setAttribute("aria-valuenow", String(position + 1));
+        chart.setAttribute("aria-valuetext", period + " " + value(v));
+        cursor.setAttribute("x1", x(position));
+        cursor.setAttribute("x2", x(position));
+        dot.setAttribute(
+          "cx",
+          x(position) - (bars && hasPrior ? width * 0.27 : 0),
+        );
+        dot.setAttribute("cy", v == null ? -30 : y(v));
+      }
+      chart.onkeydown = (e) => {
+        const next = {
+          ArrowRight: position + 1,
+          ArrowLeft: position - 1,
+          ArrowUp: position + 1,
+          ArrowDown: position - 1,
+          Home: 0,
+          End: points.length - 1,
+        }[e.key];
+        if (next != null) {
+          e.preventDefault();
+          inspect(next);
+        }
+      };
+      svg.onpointermove = svg.onpointerdown = (e) => {
+        const r = svg.getBoundingClientRect();
+        inspect(
+          Math.floor((((e.clientX - r.left) * w) / r.width - left) / step),
+        );
+      };
+      inspect(peak);
+    }
+    select.onchange = () => {
+      root.dataset.mode = select.value;
+      draw();
     };
-    inspect(a.reduce((p, c) => ((c.v ?? -1) > (p.v ?? -1) ? c : p)).day);
-    root.append(
-      node("h3", label + " by day"),
-      node(
-        "small",
-        "Solid · Selected dates" +
-          (b.length ? "     /     Dashed · Previous period" : "") +
-          "     /     — No figure",
-      ),
-      svg,
-      dates,
-      slider,
-      readout,
-    );
+    draw();
   }
   function render(root, d, profile, btn) {
     const { now, prior, tips, topics, videos } = analyse(d);
@@ -560,6 +734,6 @@ const youtubeDashboard = (() => {
       ),
     );
   }
-  return { render, analyse, totals };
+  return { render, analyse, totals, buckets };
 })();
 if (typeof module !== "undefined") module.exports = youtubeDashboard;

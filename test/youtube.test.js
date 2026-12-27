@@ -80,3 +80,23 @@ test("advice responds to changes in reach, subscribers and traffic", () => {
   assert.doesNotMatch(next.tips.join(" "), /One video accounts/);
   assert.equal(first.topics.length, first.tips.length);
 });
+test("active dates retain true zeros and grouped engagement is weighted", () => {
+  const { buckets } = require("../editor/youtube");
+  const d = {
+    startDate: "2026-01-30",
+    length: 4,
+    rows: [
+      ["2026-01-30", 1, 1, 0, 0, 0, 0],
+      ["2026-01-31", 99, 0, 0, 0, 0, 0],
+      ["2026-02-01", 0, 0, 0, 0, 0, 0],
+    ],
+    previous: [],
+  };
+  assert.deepEqual(
+    buckets(d, "Active days").map((b) => b.values[6]),
+    [100, 0],
+  );
+  assert.equal(buckets(d, "Monthly")[0].values[6], 1);
+  assert.equal(buckets(d, "Weekly")[0].values[6], 1);
+  assert.equal(buckets(d, "Daily")[3].values, null);
+});

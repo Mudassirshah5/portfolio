@@ -1679,3 +1679,137 @@ html {
     padding: 0.65rem;
   }
 }
+.yt-plot {
+  grid-template-columns: minmax(0, 1fr);
+}
+.trend-header,
+.trend-nav,
+.trend-reading,
+.trend-labels {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.trend-header,
+.trend-labels {
+  justify-content: space-between;
+}
+.trend-header select {
+  width: auto;
+}
+.trend-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.45rem;
+}
+.trend-nav {
+  background: var(--tint);
+  border-radius: 14px;
+  padding: 0.7rem 0.9rem;
+  margin: 0.35rem 0;
+}
+.trend-reading {
+  flex: 1 1 190px;
+  font-size: 0.88rem;
+}
+.trend-reading strong {
+  font-size: 1.55rem;
+  color: var(--teal);
+  font-variant-numeric: tabular-nums;
+}
+#googleResults .trend-nav button {
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  padding: 0.4rem 0.65rem;
+  min-width: 38px;
+  min-height: 38px;
+}
+#googleResults .trend-nav button:disabled {
+  opacity: 0.45;
+}
+.trend-chart {
+  position: relative;
+  margin: 0 0 0.5rem;
+  padding-left: 56px;
+  outline-offset: 3px;
+}
+.yt-plot .trend-chart svg {
+  height: 208px;
+  aspect-ratio: auto;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.trend-axis {
+  position: absolute;
+  left: 0;
+  top: 6px;
+  height: 200px;
+  width: 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: right;
+}
+.trend-axis,
+.trend-labels {
+  font-size: 0.76rem;
+  line-height: 20px;
+  color: var(--muted);
+}
+.trend-labels {
+  flex-wrap: nowrap;
+  gap: 2px;
+}
+.trend-labels span:only-child {
+  margin: auto;
+}
+.trend-body > small:first-of-type {
+  color: var(--muted);
+}
+.trend-body > small:nth-of-type(2) {
+  white-space: pre-wrap;
+}
+.trend-detail {
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--rule);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+@container (max-width:450px) {
+  .trend-reading {
+    flex-basis: 100%;
+  }
+  .trend-labels span:nth-child(even):not(:last-child) {
+    display: none;
+  }
+  .trend-axis,
+  .trend-labels {
+    font-size: 0.68rem;
+  }
+  .trend-chart {
+    padding-left: 43px;
+  }
+  .trend-axis {
+    width: 40px;
+  }
+}
+.trend-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
+}
+.trend-key span::before {
+  content: "";
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.65rem;
+  border-radius: 3px;
+  background: var(--teal);
+  margin-right: 0.35rem;
+}
+.trend-key span + span::before {
+  background: #be812a;
+}
