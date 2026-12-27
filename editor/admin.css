@@ -1965,7 +1965,168 @@ html {
   }
 }
 
-.ga-trend { display:flex; align-items:flex-end; gap:4px; height:185px; overflow-x:auto; min-width:0; padding:6px; border-bottom:1px solid var(--rule) }
-#googleResults .ga-trend button { background:var(--teal); min-height:0; flex:1 0 14px; max-width:55px; padding:0; border:0; border-radius:5px 5px 0 0 }
-#googleResults .ga-trend button:is(:hover,:focus) { background:#be7926 }
-#googleResults .yt-panels section small { overflow-wrap:anywhere }
+.ga-board {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 20px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.ga-head,
+.ga-read {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ga-head {
+  padding: clamp(18px, 3vw, 32px);
+  border-radius: 21px;
+  background:
+    radial-gradient(ellipse at 90% 120%, #06796e, transparent 72%), #0c3438;
+  color: white;
+  flex-wrap: wrap;
+}
+.ga-board .ga-head h3 {
+  color: white;
+  margin: 8px 0;
+  font: 600 clamp(24px, 3vw, 36px) var(--serif, Georgia);
+}
+.ga-board .ga-head small {
+  color: #9ce9d6;
+  letter-spacing: 0.07em;
+}
+.ga-live {
+  display: grid;
+  gap: 3px;
+  padding-left: 18px;
+  border-left: 2px solid #72e4cb;
+}
+.ga-live strong,
+.ga-metrics strong {
+  font-size: 1.8rem;
+  line-height: 1.25;
+}
+.ga-metrics,
+.ga-grid,
+.ga-goals {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ga-metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.ga-box,
+#googleResults .ga-metrics button {
+  min-width: 0;
+  padding: clamp(14px, 2vw, 22px);
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--ink);
+  text-align: left;
+}
+#googleResults .ga-metrics button {
+  display: grid;
+  gap: 6px;
+  align-content: space-between;
+  white-space: normal;
+  font-size: 0.93rem;
+}
+#googleResults .ga-metrics button[aria-pressed="true"],
+#googleResults .ga-metrics button:hover {
+  background: #00665f;
+  color: white;
+}
+.ga-board h4 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+}
+.ga-read {
+  margin-top: 12px;
+  font-size: 0.94rem;
+}
+.ga-read output {
+  color: var(--teal);
+  font-weight: 700;
+}
+.ga-canvas {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  margin: 22px 8px 0 0;
+}
+.ga-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin: -9px 0;
+}
+.ga-line {
+  position: relative;
+  cursor: crosshair;
+  height: 210px;
+  touch-action: pan-y;
+  background: linear-gradient(var(--rule) 1px, transparent 1px) 0 0/100% 25%;
+  border-bottom: 1px solid var(--rule);
+}
+.ga-line svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.ga-point {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  transform: translate(-50%, 50%);
+  border: 3px solid var(--card);
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 0 4px #15a79838;
+}
+.ga-board input[type="range"],
+.ga-board progress {
+  width: 100%;
+  min-width: 0;
+  accent-color: var(--teal);
+  padding: 0;
+}
+.ga-board progress {
+  height: 9px;
+  display: block;
+  margin: 6px 0 15px;
+}
+.ga-goals {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 12px;
+}
+.ga-goals div {
+  display: grid;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--tint);
+  font-size: 0.9rem;
+}
+.ga-goals strong {
+  font-size: 1.3rem;
+}
+.ga-tips {
+  background: var(--tint);
+}
+.ga-tips p {
+  margin: 12px 0 0;
+  padding-left: 14px;
+  border-left: 3px solid var(--teal);
+}
+@media (max-width: 950px) {
+  .ga-metrics,
+  .ga-goals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ga-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

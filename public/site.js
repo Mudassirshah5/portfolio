@@ -18,6 +18,29 @@ const portfolioAnalytics = (() => {
     function tag() {
       window.dataLayer.push(arguments);
     }
+    // Fixed event names only. Never forward form values or link destinations.
+    const record = (name) => {
+      if (active && !window["ga-disable-" + id])
+        tag("event", name, { send_to: id });
+    };
+    document.addEventListener(
+      "click",
+      (e) => {
+        const el = e.target.closest("button,a");
+        if (!el) return;
+        if (el.matches("#ats,.cv .actions a.btn")) record("cv_download");
+        else if (el.matches("#print")) record("cv_print");
+        else if (el.matches('a[href^="https://wa.me/"],#inquiry [value="wa"]'))
+          record("whatsapp_click");
+        else if (el.matches('a[href^="mailto:"],#inquiry [value="mail"]'))
+          record("email_click");
+        else if (el.matches('a[href$="#contact"]')) record("contact_click");
+      },
+      true,
+    );
+    document.addEventListener("portfolio:inquiry-saved", () =>
+      record("inquiry_sent"),
+    );
     tag("consent", "default", {
       analytics_storage: "granted",
       ad_storage: "denied",
@@ -414,6 +437,8 @@ function mountPage() {
             return;
           }
           if (!response.ok || !(await response.json()).saved) throw Error();
+          if (!preview)
+            document.dispatchEvent(new Event("portfolio:inquiry-saved"));
           last = "";
           form.reset();
           output.textContent = preview
