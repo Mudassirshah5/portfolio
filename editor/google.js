@@ -98,7 +98,7 @@ const googleView = (() => {
     box.hidden = !owner;
     if (!owner) return;
     const accounts = owner.items.filter((i) => i.connected);
-    box.append(element("h2", "Google analytics · " + owner.name));
+    box.append(element("h2", "Connected reports · " + owner.name));
     if (!accounts.length) {
       box.append(
         element(
@@ -115,8 +115,46 @@ const googleView = (() => {
     for (const i of accounts)
       picker.add(new Option((i.label ? i.label + " · " : "") + i.ref, i.id));
     if (accounts.some((i) => i.id === id)) picker.value = id;
+    const period = element("select"),
+      start = element("input"),
+      end = element("input"),
+      controls = element("div");
+    controls.className = "yt-controls";
+    period.setAttribute("aria-label", "YouTube period");
+    for (const n of [7, 28, 90, 365])
+      period.add(new Option("Last " + n + " days", n));
+    period.add(new Option("Channel history", "all"));
+    period.add(new Option("Custom dates", "custom"));
+    period.value = "365";
+    start.type = end.type = "date";
+    start.setAttribute("aria-label", "Start date");
+    end.setAttribute("aria-label", "End date");
+    start.max = end.max = new Date(Date.now() - 259200000)
+      .toISOString()
+      .slice(0, 10);
+    end.value = end.max;
+    start.value = new Date(Date.now() - 30 * 86400000)
+      .toISOString()
+      .slice(0, 10);
+    const apply = btn("Apply dates", read);
+    controls.append(period, start, end, apply);
+    function sync() {
+      controls.hidden =
+        accounts.find((i) => i.id === picker.value).provider !== "youtube";
+      start.hidden = end.hidden = apply.hidden = period.value !== "custom";
+    }
+    period.onchange = () => {
+      sync();
+      if (period.value !== "custom") read();
+    };
     let turn = 0;
     async function read() {
+      sync();
+      const range = {
+        days: Number(period.value) || period.value,
+        start: start.value,
+        end: end.value,
+      };
       const seq = ++turn;
       out.textContent = "Loading Google results…";
       try {
@@ -124,8 +162,11 @@ const googleView = (() => {
           action: "read",
           group: owner.id,
           id: picker.value,
+          range,
         });
         if (seq !== turn || !out.isConnected) return;
+        if (data.breakdowns)
+          return youtubeDashboard.render(out, data, owner.name, btn);
         const { title, startDate, endDate, labels, rows } = data;
         out.replaceChildren(
           element("h3", title),
@@ -201,7 +242,7 @@ const googleView = (() => {
       }
     }
     picker.onchange = read;
-    box.append(picker, btn("Refresh results", read), out);
+    box.append(picker, btn("Refresh results", read), controls, out);
     read();
   }
   return { show, start, resume, remove };

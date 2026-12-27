@@ -1430,3 +1430,139 @@ html {
   width: 100%;
   accent-color: #008779;
 }
+.yt-controls,
+.yt-dates,
+.yt-video {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+.yt-controls > * {
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+}
+.yt-dates {
+  justify-content: space-between;
+}
+.yt-report {
+  margin-top: 1rem;
+  min-width: 0;
+}
+.yt-report h3 {
+  margin: 1.2rem 0 0.6rem;
+}
+.yt-report small {
+  font-size: 0.85rem;
+}
+.yt-cards,
+.yt-panels {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1rem 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+}
+.yt-panels {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr));
+}
+#googleResults .yt-cards button,
+.yt-panels section,
+.yt-plot,
+.yt-advice {
+  display: grid;
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  color: var(--ink);
+  padding: 1rem;
+  gap: 0.45rem;
+  min-width: 0;
+  align-content: start;
+  white-space: normal;
+}
+#googleResults .yt-cards button[aria-pressed="true"],
+#googleResults .yt-cards button:hover,
+.yt-advice {
+  background: var(--tint);
+  border-color: var(--teal);
+}
+.yt-report h3:first-child {
+  margin-top: 0;
+}
+.yt-cards strong {
+  font-size: 1.55rem;
+}
+.yt-plot svg,
+.yt-report progress,
+.yt-report input {
+  width: 100%;
+  min-width: 0;
+  accent-color: var(--teal);
+}
+.yt-plot svg {
+  height: auto;
+  display: block;
+  max-width: 100%;
+  aspect-ratio: 720/225;
+}
+.yt-report input[type="range"] {
+  padding: 0;
+}
+.yt-advice,
+.yt-video {
+  margin: 1rem 0;
+}
+.yt-video {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+.yt-video img {
+  width: 135px;
+  border-radius: 10px;
+}
+.yt-video div {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+.yt-report p {
+  margin: 0.4rem 0;
+}
+.yt-report > button {
+  margin: 0.6rem 0.4rem 0 0;
+}
+@media (max-width: 560px) {
+  .yt-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #googleResults .yt-cards button {
+    padding: 0.65rem;
+  }
+  .yt-cards strong {
+    font-size: 1.15rem;
+  }
+  .yt-cards small {
+    font-size: 0.75rem;
+  }
+  #googleResults {
+    padding: 12px;
+  }
+}
+#googleResults {
+  container-type: inline-size;
+}
+@container (min-width:680px) {
+  .yt-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .yt-panels {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.yt-video img {
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}

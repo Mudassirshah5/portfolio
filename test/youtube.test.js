@@ -1,0 +1,67 @@
+const test = require("node:test"),
+  assert = require("node:assert/strict");
+const { period, youtube } = require("../lib/youtube");
+const { analyse, totals } = require("../editor/youtube");
+test("custom reports use equal inclusive windows across leap day", () => {
+  const r = period({ days: "custom", start: "2024-02-28", end: "2024-03-01" });
+  assert.equal(r.length, 3);
+  assert.equal(r.previousStart, "2024-02-25");
+  assert.throws(() =>
+    period({ days: "custom", start: "2024-02-30", end: "2024-03-01" }),
+  );
+  assert.equal(
+    period({ days: "all" }, "2019-04-05T04:00:00Z").previousStart,
+    null,
+  );
+  assert.equal(period({ days: 365 }).length, 365);
+});
+test("zero activity is distinct from missing dates, rates weighted by views", () => {
+  assert.equal(totals([]), null);
+  assert.equal(totals([["day", 0, 0, 0, 0, 0, 0]])[6], null);
+  assert.equal(
+    totals([
+      ["x", 10, 2, 0, 1, 0, 0],
+      ["y", 90, 1, 1, 0, 0, 1],
+    ])[6],
+    5,
+  );
+});
+test("missing optional breakdowns preserve historical and prior analytics", async () => {
+  const data = await youtube(
+    { id: "test", snippet: { publishedAt: "2015-01-01", title: "Channel" } },
+    { days: "custom", start: "2024-01-02", end: "2024-01-02" },
+    async (url) => {
+      if (new URL(url).searchParams.get("dimensions") !== "day") throw Error();
+      return {
+        rows: [
+          ["2024-01-01", 50, 0, 1, 2, 15, 1],
+          ["2024-01-02", 0, 0, 0, 0, 0, 0],
+        ],
+      };
+    },
+    {},
+  );
+  assert.equal(data.previous[0][1], 50);
+  assert.equal(data.videos, null);
+  const a = analyse(data);
+  assert.match(a.tips[0], /Channel history/);
+  assert.equal(a.now[0], 0);
+});
+test("engagement benchmark excludes tiny samples and ranks by rate", () => {
+  const videos = [1, 2, 4, 8].map((likes, i) => ({
+    views: i === 3 ? 8 : 100,
+    likes,
+    comments: 0,
+    shares: 0,
+    title: "clip" + likes,
+  }));
+  const result = analyse({
+    videos,
+    rows: [["today", 308, 15, 0, 0, 2, 0]],
+    previous: [],
+    breakdowns: {},
+  });
+  assert(
+    result.tips.some((t) => t.includes("clip4") && t.includes("2% median")),
+  );
+});
